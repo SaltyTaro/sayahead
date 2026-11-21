@@ -26,3 +26,4 @@ web/.env.*.local
 service-account*.json
 .DS_Store
 Thumbs.db
+*.tsbuildinfo
