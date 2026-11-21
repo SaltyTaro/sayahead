@@ -25,8 +25,9 @@ Both apps implement the same rules from `shared/guard-config.json`. The same vec
   - If `alt` starts with `n't`, it is a plain substring match, so contractions like "isn't" and
     "don't" match.
   - Otherwise it matches on word boundaries, where a boundary is the start or end of the text or
-    any character that is not `a-z0-9` or `'`. Spaces in `alt` match one or more whitespace
-    characters.
+    any character that is not `a-z0-9`. An apostrophe counts as part of a word only between two
+    letters or digits, so "can" doesn't match inside "can't", but a quoted 'scan' still matches
+    "scan".
 - **Content tokens** of a phrase: split it on characters that are not `a-z0-9'`, drop the
   stopwords, and keep tokens of length ≥ 2.
 - **Token match**: token `t` matches if the draft contains `t`, `t+"s"` or `t+"es"`, or `t` without

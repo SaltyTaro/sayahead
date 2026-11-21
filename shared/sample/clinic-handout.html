@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your visit: check-up, cleaning and 3D scan</title>
+<!-- Source for clinic-handout.pdf. A fictional clinic written for the SayAhead demo. Not medical advice.
+     Render: chrome --headless --print-to-pdf=clinic-handout.pdf --no-pdf-header-footer clinic-handout.html -->
+<style>
+  @page { size: A4; margin: 18mm 18mm 20mm; }
+  * { box-sizing: border-box; }
+  body { font: 11.5pt/1.5 "Segoe UI", system-ui, sans-serif; color: #1d2733; margin: 0; }
+  .page { page-break-after: always; min-height: 250mm; position: relative; }
+  .page:last-child { page-break-after: auto; }
+  header { display: flex; justify-content: space-between; align-items: baseline;
+           border-bottom: 3px solid #2f7d6d; padding-bottom: 6px; margin-bottom: 14px; }
+  .clinic { font-weight: 700; color: #2f7d6d; letter-spacing: .02em; }
+  .pageno { color: #6b7785; font-size: 10pt; }
+  h1 { font-size: 20pt; margin: 4px 0 6px; }
+  h2 { font-size: 14pt; color: #2f7d6d; margin: 18px 0 4px; }
+  .lead { font-size: 12.5pt; color: #34424f; }
+  .box { background: #eef6f4; border-left: 4px solid #2f7d6d; padding: 8px 12px; margin: 10px 0; }
+  .say { background: #fff7e8; border-left: 4px solid #d99a2b; padding: 8px 12px; margin: 10px 0; }
+  ul { margin: 4px 0 8px 18px; padding: 0; }
+  li { margin: 2px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+  td, th { border: 1px solid #c9d3dc; padding: 6px 8px; text-align: left; }
+  th { background: #f2f5f8; }
+  footer { position: absolute; bottom: 0; left: 0; right: 0; font-size: 8.5pt; color: #7b8794;
+           border-top: 1px solid #d5dde5; padding-top: 4px; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <header><span class="clinic">Larkfield Dental Studio</span><span class="pageno">Page 1 of 4</span></header>
+  <h1>Your visit: check-up, cleaning and 3D scan</h1>
+  <p class="lead">Your appointment is about 60 minutes long. This leaflet explains each part, so you
+  know what to expect and can tell us what you need.</p>
+
+  <h2>1. Check-up</h2>
+  <p>The dentist looks at your teeth and gums with a small mirror and a light. You lie back in the
+  chair. We may ask you to open wide, bite together or turn your head. If the chair is too far
+  back, or the light is too bright, tell us and we will change it.</p>
+
+  <h2>2. Cleaning</h2>
+  <p>A hygienist removes hard buildup (tartar) from your teeth. We use a small buzzing tool that
+  vibrates and sprays a little water, and a suction tube that removes the water from your mouth.
+  The buzzing tool can be loud. At the end we polish your teeth with a gritty paste.</p>
+  <ul>
+    <li>Cleaning usually takes 20 to 30 minutes.</li>
+    <li>Your gums may bleed a little. This is common.</li>
+    <li>You can have a break at any time. Raise your hand and we will stop.</li>
+  </ul>
+
+  <div class="say"><strong>You can always ask us to stop, slow down, or explain.</strong> If you use
+  a communication app or prefer to write, let us know at the start and we will give you time.</div>
+
+  <footer>Sample document created for the SayAhead demo. Larkfield Dental Studio is fictional. Not medical advice.</footer>
+</section>
+
+<section class="page">
+  <header><span class="clinic">Larkfield Dental Studio</span><span class="pageno">Page 2 of 4</span></header>
+  <h1>Your 3D scan</h1>
+  <p class="lead">Your dentist has asked for a 3D scan (also called a cone beam CT, or CBCT) to plan
+  care for a wisdom tooth.</p>
+
+  <h2>What the machine does</h2>
+  <p>The scanner is a machine you stand or sit in. A part of the machine turns slowly around your
+  head, taking many X-ray pictures. A computer puts them together into a 3D picture of your teeth
+  and jaw.</p>
+
+  <h2>What you will do</h2>
+  <ul>
+    <li>Take off earrings, glasses, hair clips and anything metal near your head.</li>
+    <li>We may put a soft collar around your neck.</li>
+    <li>You gently bite on a small plastic bite block, which helps keep your head still.</li>
+    <li>You stand still for about 20 seconds while the machine turns.</li>
+  </ul>
+
+  <h2>What you might notice</h2>
+  <ul>
+    <li>A whirring or humming noise while the machine moves.</li>
+    <li>The machine comes close to your face, but it does not touch you.</li>
+    <li>A small light may shine on your face to line up the scan.</li>
+  </ul>
+
+  <div class="box">If you would like to see the machine before the scan, or hear the noise first,
+  please ask. You can also ask to stop. We will not start until you are ready.</div>
+
+  <footer>Sample document created for the SayAhead demo. Larkfield Dental Studio is fictional. Not medical advice.</footer>
+</section>
+
+<section class="page">
+  <header><span class="clinic">Larkfield Dental Studio</span><span class="pageno">Page 3 of 4</span></header>
+  <h1>Numbing and your wisdom tooth</h1>
+
+  <h2>Numbing (local anaesthetic)</h2>
+  <p>Some care needs part of your mouth to be numb. We give a small injection near the tooth. You may
+  feel a pinch for a few seconds. We can put numbing gel on your gum first so the needle is less
+  noticeable.</p>
+  <ul>
+    <li>Your lip, cheek or tongue may feel numb for 2 to 4 hours.</li>
+    <li>Be careful not to bite your lip or cheek while it is numb.</li>
+    <li>Today's cleaning does not usually need numbing, but ask if you would like it.</li>
+  </ul>
+
+  <h2>Your wisdom tooth</h2>
+  <p>Wisdom teeth are the teeth furthest back in your mouth. Your scan helps us see the position of
+  your lower wisdom tooth. Depending on the scan, the dentist may talk with you about:</p>
+  <ul>
+    <li>keeping the tooth and checking it at your next visit, or</li>
+    <li>removal, which may mean a referral to an oral surgeon.</li>
+  </ul>
+  <p>You do not need to decide today. You can take time to think, ask questions, and talk with
+  people you trust.</p>
+
+  <footer>Sample document created for the SayAhead demo. Larkfield Dental Studio is fictional. Not medical advice.</footer>
+</section>
+
+<section class="page">
+  <header><span class="clinic">Larkfield Dental Studio</span><span class="pageno">Page 4 of 4</span></header>
+  <h1>After your visit</h1>
+
+  <h2>Aftercare</h2>
+  <ul>
+    <li>If you were numbed, wait until the feeling comes back before eating.</li>
+    <li>You can brush as normal tonight. Your gums may feel a little tender after cleaning.</li>
+    <li>We will book your next visit before you leave, or you can call us.</li>
+  </ul>
+
+  <h2>Costs</h2>
+  <table>
+    <tr><th>Item</th><th>Price</th></tr>
+    <tr><td>Check-up</td><td>£40</td></tr>
+    <tr><td>Cleaning</td><td>£55</td></tr>
+    <tr><td>3D scan</td><td>£120</td></tr>
+  </table>
+  <p>We can check what your insurance covers. A payment plan is available for the 3D scan. Ask at
+  the front desk for a receipt.</p>
+
+  <div class="box">Questions after your visit? Call the front desk on 0100 000 0000 (example number).</div>
+
+  <footer>Sample document created for the SayAhead demo. Larkfield Dental Studio is fictional. Not medical advice.</footer>
+</section>
+
+</body>
+</html>
