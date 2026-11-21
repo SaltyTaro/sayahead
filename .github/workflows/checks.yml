@@ -46,6 +46,7 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: web/package-lock.json
-      - run: npm ci
+      # npm ci rejects a lock file written on Windows (platform-specific optional deps are missing).
+      - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
