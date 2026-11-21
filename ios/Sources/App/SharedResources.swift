@@ -18,6 +18,7 @@ struct SharedResources {
     let sampleBoard: VisitBoard
     let composeInstructions: String
     let composePrompt: String
+    let composeRepair: String
     let boardInstructions: String
     let recapInstructions: String
     let probe: Probe
@@ -49,6 +50,7 @@ struct SharedResources {
             sampleBoard: try VisitBoard.decode(data("sample/sample-board.json")),
             composeInstructions: try text("prompts/compose.instructions.txt"),
             composePrompt: try text("prompts/compose.prompt.txt"),
+            composeRepair: try text("prompts/compose.repair.txt"),
             boardInstructions: try text("prompts/board.instructions.txt"),
             recapInstructions: try text("prompts/recap.instructions.txt"),
             probe: try JSONDecoder().decode(Probe.self, from: data("eval/guardrail-probe.json"))

@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct SayAheadApp: App {
     @StateObject private var app = AppModel()
+    @StateObject private var log = VisitLog()
 
     init() {
         FirebaseSetup.configureIfPossible()
@@ -12,6 +13,7 @@ struct SayAheadApp: App {
         WindowGroup {
             ContentView()
                 .environmentObject(app)
+                .environmentObject(log)
         }
     }
 }

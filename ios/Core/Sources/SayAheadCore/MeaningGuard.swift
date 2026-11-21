@@ -9,6 +9,7 @@ public struct MeaningGuard: Sendable {
         case asksQuestion = "asks-question"
         case noAddedRefusal = "no-added-refusal"
         case noAddedFeeling = "no-added-feeling"
+        case noAddedQuestion = "no-added-question"
         case length
     }
 
@@ -27,11 +28,13 @@ public struct MeaningGuard: Sendable {
     public let config: GuardConfig
     public let tiles: CoreTileSet
     private let stopwords: Set<String>
+    private let questionWords: Set<String>
 
     public init(config: GuardConfig, tiles: CoreTileSet) {
         self.config = config
         self.tiles = tiles
         stopwords = Set(config.stopwords)
+        questionWords = Set(config.questionWords)
     }
 
     public func check(chosen: [ChosenItem], typed: String, draft: String) -> Result {
@@ -70,9 +73,14 @@ public struct MeaningGuard: Sendable {
             case .question: return true
             case .term: return false
             }
-        } || typed.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix("?")
+        } || TextMatch.looksLikeQuestion(typed, questionWords: questionWords)
         if wantsQuestion && !draft.contains("?") {
             failures.append(Failure(rule: .asksQuestion, tile: nil))
+        }
+
+        // 3b. no-added-question: nobody chose a question, so the draft must not ask one.
+        if !wantsQuestion && draft.contains("?") {
+            failures.append(Failure(rule: .noAddedQuestion, tile: nil))
         }
 
         // 4. no-added-refusal

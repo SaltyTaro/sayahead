@@ -7,7 +7,9 @@ import boardJson from '@shared/sample/sample-board.json';
 import { allTiles, type ChosenItem, type CoreTileSet, type GuardConfig, type VisitBoard } from './models';
 import { MeaningGuard } from './guard';
 import { templateSentence } from './template';
-import { composePrompt } from './prompt';
+import { composePrompt, problemsFrom, repairPrompt } from './prompt';
+import composeTemplate from '@shared/prompts/compose.prompt.txt?raw';
+import repairTemplate from '@shared/prompts/compose.repair.txt?raw';
 import { has, normalize, sentenceCount } from './textMatch';
 
 const tiles = tilesJson as unknown as CoreTileSet;
@@ -29,7 +31,7 @@ function toChosen(raw: Record<string, string>[]): ChosenItem[] {
 describe('meaning guard: shared vectors', () => {
   for (const c of casesJson.cases) {
     it(`${c.id}: ${c.draft}`, () => {
-      const chosen = toChosen(c.chosen as Record<string, string>[]);
+      const chosen = toChosen(c.chosen as unknown as Record<string, string>[]);
       const result = guard.check(chosen, c.typed, c.draft);
       expect([...new Set(result.failures.map((f) => f.rule))].sort()).toEqual([...c.expectFail].sort());
       if ('template' in c && c.template) expect(templateSentence(chosen, c.typed)).toBe(c.template);
@@ -64,14 +66,28 @@ describe('text matching', () => {
     expect(sentenceCount('One... two')).toBe(2);
   });
 
-  it('renders the compose prompt', () => {
-    const notYet = allTiles(tiles).find((t) => t.id === 'not-yet')!;
+  it('renders the compose and repair prompts', () => {
+    const tile = (id: string) => allTiles(tiles).find((t) => t.id === id)!;
     const prompt = composePrompt(
-      'Visit: {{visitTitle}}\nThey tapped, in order: {{tiles}}\nThey also typed: {{typed}}\n',
+      composeTemplate,
       'Dental',
-      [{ type: 'core', tile: notYet }, { type: 'term', text: '3D scan' }],
+      [{ type: 'core', tile: tile('not-yet') }, { type: 'term', text: '3D scan' }, { type: 'core', tile: tile('noise') }],
       ' ',
+      'We can do the 3D scan now.',
     );
-    expect(prompt).toBe('Visit: Dental\nThey tapped, in order: [Not yet] [3D scan]\nThey also typed: (nothing)\n');
+    expect(prompt).toBe(
+      'Visit: Dental\nStaff just said: "We can do the 3D scan now."\n' +
+        'Use ALL of these, in this order:\n1. Not yet (refusal)\n2. 3D scan (thing at this visit)\n' +
+        '3. Noise (feeling or need)\nTheir own typed words: (nothing)\nDrafts:\n',
+    );
+    const problems = problemsFrom([
+      { rule: 'keeps-tile', tile: 'Noise' },
+      { rule: 'keeps-tile', tile: 'Noise' },
+      { rule: 'no-added-question' },
+    ]);
+    expect(problems).toEqual(['they left out "Noise"', 'they asked a question nobody chose']);
+    expect(repairPrompt(repairTemplate, prompt, problems)).toContain(
+      'Your last drafts were wrong: they left out "Noise"; they asked a question nobody chose.',
+    );
   });
 });

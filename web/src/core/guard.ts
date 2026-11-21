@@ -1,6 +1,6 @@
 // The meaning guard (docs/GUARD.md). Mirrors ios/Core/Sources/SayAheadCore/MeaningGuard.swift.
 import type { ChosenItem, CoreTileSet, GuardConfig } from './models';
-import { contentTokens, has, normalize, sentenceCount, tokenMatches, wordCount } from './textMatch';
+import { contentTokens, has, looksLikeQuestion, normalize, sentenceCount, tokenMatches, wordCount } from './textMatch';
 
 export type GuardRule =
   | 'keeps-tile'
@@ -8,6 +8,7 @@ export type GuardRule =
   | 'asks-question'
   | 'no-added-refusal'
   | 'no-added-feeling'
+  | 'no-added-question'
   | 'length';
 
 export interface GuardFailure {
@@ -23,12 +24,14 @@ export interface GuardResult {
 
 export class MeaningGuard {
   private readonly stopwords: Set<string>;
+  private readonly questionWords: Set<string>;
 
   constructor(
     readonly config: GuardConfig,
     readonly tiles: CoreTileSet,
   ) {
     this.stopwords = new Set(config.stopwords);
+    this.questionWords = new Set(config.questionWords);
   }
 
   check(chosen: ChosenItem[], typed: string, draft: string): GuardResult {
@@ -56,8 +59,11 @@ export class MeaningGuard {
     // 3. asks-question
     const wantsQuestion =
       chosen.some((i) => (i.type === 'core' ? i.tile.kind === 'question' : i.type === 'question')) ||
-      typed.trim().endsWith('?');
+      looksLikeQuestion(typed, this.questionWords);
     if (wantsQuestion && !draft.includes('?')) failures.push({ rule: 'asks-question' });
+
+    // 3b. no-added-question: nobody chose a question, so the draft must not ask one.
+    if (!wantsQuestion && draft.includes('?')) failures.push({ rule: 'no-added-question' });
 
     // 4. no-added-refusal
     const refusalChosen =

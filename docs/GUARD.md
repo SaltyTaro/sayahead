@@ -30,8 +30,11 @@ Both apps implement the same rules from `shared/guard-config.json`. The same vec
     "scan".
 - **Content tokens** of a phrase: split it on characters that are not `a-z0-9'`, drop the
   stopwords, and keep tokens of length ≥ 2.
-- **Token match**: token `t` matches if the draft contains `t`, `t+"s"` or `t+"es"`, or `t` without
-  a trailing `s`, as a whole word.
+- **Token match**: token `t` matches if the draft contains, as a whole word, `t` or one of its
+  simple inflections: `t+s`, `t+es`, `t+ed`, `t+d`, `t+ing`, and `t` with a final `e` swapped for
+  `ing`. It works backwards too: a trailing `s` dropped, and `-ing` (on tokens of 6+ characters) or
+  `-ed` (on tokens of 5+ characters) removed, with or without a final `e` added back. So "polish"
+  matches "polished", and "Numbing" matches "numb".
 
 ## Rules (a draft passes only if every rule passes)
 
@@ -43,7 +46,12 @@ Both apps implement the same rules from `shared/guard-config.json`. The same vec
 2. **keeps-typed.** At least `phraseCoverage` of the typed text's content tokens match, rounded up.
    The rule is skipped when the typed text has no content tokens.
 3. **asks-question.** If any chosen tile is a core `question` or a board question, or the typed text
-   ends with `?`, the draft contains `?`.
+   reads as a question, the draft must contain `?`. Typed text reads as a question if it ends with
+   `?` or its first word is in `questionWords`.
+3b. **no-added-question.** If none of the triggers in rule 3 apply, the draft must not contain `?`.
+   This catches "I don't understand + referral" becoming "Can I get a referral?", and an invented
+   "Do I need to see a doctor?". To ask about noise, the person taps a question such as the board's
+   "How loud is the scan?".
 4. **no-added-refusal.** This rule applies only when no chosen tile has `polarity: "negative"`,
    and no chosen tile's `say` or label, nor the typed text, contains a negation from `negations`.
    In that case the draft must not contain a negation either. This catches the model turning

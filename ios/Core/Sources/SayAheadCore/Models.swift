@@ -123,6 +123,7 @@ public struct GuardConfig: Codable, Sendable {
     public let phraseCoverage: Double
     public let negations: [String]
     public let stopwords: [String]
+    public let questionWords: [String]
 
     public static func decode(_ data: Data) throws -> GuardConfig {
         try JSONDecoder().decode(GuardConfig.self, from: data)

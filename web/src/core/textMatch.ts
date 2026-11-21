@@ -63,11 +63,36 @@ export function contentTokens(text: string, stopwords: Set<string>): string[] {
   return out;
 }
 
-export function tokenMatches(token: string, text: string): boolean {
-  const forms = new Set([token, token + 's', token + 'es']);
+export function tokenForms(token: string): Set<string> {
+  const forms = new Set([token, token + 's', token + 'es', token + 'ed', token + 'd', token + 'ing']);
+  if (token.endsWith('e')) forms.add(token.slice(0, -1) + 'ing');
   if (token.endsWith('s') && token.length > 2) forms.add(token.slice(0, -1));
-  for (const f of forms) if (has(text, f)) return true;
+  if (token.endsWith('ing') && token.length >= 6) {
+    const base = token.slice(0, -3);
+    forms.add(base);
+    forms.add(base + 'e');
+  }
+  if (token.endsWith('ed') && token.length >= 5) {
+    const base = token.slice(0, -2);
+    forms.add(base);
+    forms.add(base + 'e');
+  }
+  return forms;
+}
+
+/** True if `token`, or a simple inflection of it (plural, -ed, -ing), is a whole word of `text`. */
+export function tokenMatches(token: string, text: string): boolean {
+  for (const f of tokenForms(token)) if (has(text, f)) return true;
   return false;
+}
+
+/** Typed text reads as a question if it ends with '?' or starts with a question word. */
+export function looksLikeQuestion(text: string, questionWords: Set<string>): boolean {
+  const t = text.trim();
+  if (!t) return false;
+  if (t.endsWith('?')) return true;
+  const first = words(t)[0];
+  return first !== undefined && questionWords.has(first);
 }
 
 export function sentenceCount(text: string): number {

@@ -56,4 +56,5 @@ export interface GuardConfig {
   phraseCoverage: number;
   negations: string[];
   stopwords: string[];
+  questionWords: string[];
 }

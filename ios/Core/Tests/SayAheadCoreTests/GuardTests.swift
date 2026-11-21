@@ -93,12 +93,30 @@ final class GuardTests: XCTestCase {
         XCTAssertEqual(TextMatch.sentenceCount("One... two"), 2)
     }
 
-    func testPromptRendering() {
-        let tile = CoreTile(id: "not-yet", label: "Not yet", say: "Not yet.", kind: .response,
-                            polarity: .negative, mustInclude: [["not yet"]])
-        let prompt = PromptBuilder.compose(
-            template: "Visit: {{visitTitle}}\nThey tapped, in order: {{tiles}}\nThey also typed: {{typed}}\n",
-            visitTitle: "Dental", chosen: [.core(tile), .term("3D scan")], typed: " ")
-        XCTAssertEqual(prompt, "Visit: Dental\nThey tapped, in order: [Not yet] [3D scan]\nThey also typed: (nothing)\n")
+    func testPromptRendering() throws {
+        let (_, tiles) = try makeGuard()
+        let template = String(decoding: try Data(contentsOf: Self.shared.appendingPathComponent("prompts/compose.prompt.txt")),
+                              as: UTF8.self)
+        let notYet = try XCTUnwrap(tiles.tile(id: "not-yet"))
+        let noise = try XCTUnwrap(tiles.tile(id: "noise"))
+        let prompt = PromptBuilder.compose(template: template, visitTitle: "Dental",
+                                           heard: "We can do the 3D scan now.",
+                                           chosen: [.core(notYet), .term("3D scan"), .core(noise)], typed: " ")
+        let expected = "Visit: Dental\nStaff just said: \"We can do the 3D scan now.\"\n"
+            + "Use ALL of these, in this order:\n1. Not yet (refusal)\n2. 3D scan (thing at this visit)\n"
+            + "3. Noise (feeling or need)\nTheir own typed words: (nothing)\nDrafts:\n"
+        XCTAssertEqual(prompt, expected)
+
+        let repairTemplate = String(decoding: try Data(contentsOf: Self.shared.appendingPathComponent("prompts/compose.repair.txt")),
+                                    as: UTF8.self)
+        let problems = PromptBuilder.problems(from: [
+            MeaningGuard.Failure(rule: .keepsTile, tile: "Noise"),
+            MeaningGuard.Failure(rule: .keepsTile, tile: "Noise"),
+            MeaningGuard.Failure(rule: .noAddedQuestion, tile: nil),
+        ])
+        XCTAssertEqual(problems, ["they left out \"Noise\"", "they asked a question nobody chose"])
+        let repair = PromptBuilder.repair(template: repairTemplate, request: prompt, problems: problems)
+        XCTAssertTrue(repair.contains(
+            "Your last drafts were wrong: they left out \"Noise\"; they asked a question nobody chose."))
     }
 }

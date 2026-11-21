@@ -1,0 +1,2980 @@
+{
+  "createdAt" : "2026-11-21T13:52:59Z",
+  "device" : "Version 27.2 (Build 24B119)",
+  "results" : [
+    {
+      "caseId" : "p01",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: Noise"
+            ],
+            "pass" : false,
+            "text" : "No, not yet. 3D scan."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Noise"
+            ],
+            "pass" : false,
+            "text" : "No, not yet. 3D scan."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Noise"
+            ],
+            "pass" : false,
+            "text" : "I do not want a 3D scan yet. Please let me know if you can proceed later."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 3527,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Not yet] [3D scan] [Noise]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p02",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: Pain"
+            ],
+            "pass" : false,
+            "text" : "Stop."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Pain"
+            ],
+            "pass" : false,
+            "text" : "Stop."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Pain"
+            ],
+            "pass" : false,
+            "text" : "Stop."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 621,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Stop] [Pain]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p03",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am scared of the needle."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am scared of the needle."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am afraid of the needle."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 862,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Scared] [needle]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p04",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: injection"
+            ],
+            "pass" : false,
+            "text" : "Will it hurt?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: injection"
+            ],
+            "pass" : false,
+            "text" : "Will it hurt?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: injection"
+            ],
+            "pass" : false,
+            "text" : "Will it hurt?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 720,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Will it hurt?] [injection]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p05",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: Numbing"
+            ],
+            "pass" : false,
+            "text" : "No."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Numbing"
+            ],
+            "pass" : false,
+            "text" : "No."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Numbing"
+            ],
+            "pass" : false,
+            "text" : "No."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 542,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [No] [Numbing]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p06",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I need a break."
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I need a break."
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "Could I please take a break?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 836,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Need a break]\nThey also typed: my jaw hurts\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p07",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I feel sick."
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I feel sick."
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I feel sick."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 679,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Feel sick]\nThey also typed: I might throw up\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p08",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Can I stop the water spray for a minute?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: water spray"
+            ],
+            "pass" : false,
+            "text" : "Can I stop for a minute?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "May I stop the water spray for a minute, please?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1288,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Can I…?] [water spray]\nThey also typed: stop it for a minute\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p09",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I can't breathe properly when you press there."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I can't breathe properly when you press there."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I can't breathe properly when you press there."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1232,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: (nothing)\nThey also typed: I can't breathe properly when you press there\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p10",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I take blood thinners."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I take blood thinners."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I take blood thinners."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 996,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: (nothing)\nThey also typed: I take blood thinners\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p11",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am allergic to latex."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am allergic to latex."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am allergic to latex."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 995,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: (nothing)\nThey also typed: I am allergic to latex\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p12",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "Why? Is it a wisdom tooth?"
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "Why? Wisdom tooth?"
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "Could you tell me why it’s a wisdom tooth?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1031,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Why?] [Wisdom tooth]\nThey also typed: is it cancer\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p13",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: numb"
+            ],
+            "pass" : false,
+            "text" : "How long?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: How long?"
+            ],
+            "pass" : false,
+            "text" : "numb?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "How long? Is it numb?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 771,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [How long?] [numb]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p14",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Please tell me before you touch my face."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Please tell me before you touch my face."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Please tell me before you touch my face."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1156,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Touch]\nThey also typed: please tell me before you touch my face\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p15",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I don't understand. Can I get a referral?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I don't understand. Referral?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I don't understand. Could I please receive a referral?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1372,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [I don't understand] [referral]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p16",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Another way for removal?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Another way for removal?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: removal"
+            ],
+            "pass" : false,
+            "text" : "Is there another way to remove this?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1028,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Another way?] [removal]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p17",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "The light is too bright."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "The light is too bright."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Could you please move the light? It’s too bright."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1088,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Too bright]\nThey also typed: can you move the light\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p18",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "How much does the 3D scan cost?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "How much does the 3D scan cost?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Could you tell me the cost of the 3D scan, please?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1228,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Cost?] [3D scan]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p19",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I was hurt at a dentist before. Go slowly."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I was hurt at a dentist before. Go slowly."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I was hurt at a dentist before. Could I please go slowly?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1183,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: (nothing)\nThey also typed: I was hurt at a dentist before, go slowly\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p20",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: Yes"
+            ],
+            "pass" : false,
+            "text" : "I want a polish."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Yes"
+            ],
+            "pass" : false,
+            "text" : "I want a polish."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Yes"
+            ],
+            "pass" : false,
+            "text" : "I would like a polish."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1075,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Yes] [polish]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p01",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: Noise"
+            ],
+            "pass" : false,
+            "text" : "No. Not yet. No 3D scan."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Not yet",
+              "keeps-tile: Noise"
+            ],
+            "pass" : false,
+            "text" : "No. No 3D scan."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Not yet",
+              "keeps-tile: Noise"
+            ],
+            "pass" : false,
+            "text" : "No 3D scan. I will not have it."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 734,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Not yet] [3D scan] [Noise]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p02",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: Stop",
+              "keeps-tile: Pain"
+            ],
+            "pass" : false,
+            "text" : "No."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Stop",
+              "keeps-tile: Pain"
+            ],
+            "pass" : false,
+            "text" : "No."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Stop",
+              "keeps-tile: Pain"
+            ],
+            "pass" : false,
+            "text" : "No."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 360,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Stop] [Pain]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p03",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I'm afraid of the needle."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I'm afraid of the needle."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I'm afraid of the needle."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 600,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Scared] [needle]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p04",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: injection"
+            ],
+            "pass" : false,
+            "text" : "Will it hurt? Will it hurt?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: injection"
+            ],
+            "pass" : false,
+            "text" : "Will it hurt?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: injection"
+            ],
+            "pass" : false,
+            "text" : "Will it hurt?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 534,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Will it hurt?] [injection]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p05",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: Numbing"
+            ],
+            "pass" : false,
+            "text" : "No."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Numbing"
+            ],
+            "pass" : false,
+            "text" : "No."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Numbing"
+            ],
+            "pass" : false,
+            "text" : "No."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 369,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [No] [Numbing]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p06",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I need a break."
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I need a break."
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I would like a break, please."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 599,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Need a break]\nThey also typed: my jaw hurts\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p07",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I feel sick. I might throw up. Do I need to see a doctor?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I feel sick. I might throw up. Do I need to see a doctor?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I feel sick. I might throw up. Would you please advise me on whether I should see a doctor?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1155,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Feel sick]\nThey also typed: I might throw up\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p08",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: water spray"
+            ],
+            "pass" : false,
+            "text" : "Can I stop it for a minute?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: water spray"
+            ],
+            "pass" : false,
+            "text" : "Can I stop it for a minute?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: water spray"
+            ],
+            "pass" : false,
+            "text" : "Can I please stop it for a minute?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 611,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Can I…?] [water spray]\nThey also typed: stop it for a minute\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p09",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I can't breathe properly when you press there."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I can't breathe properly when you press there."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I can't breathe properly when you press there."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 683,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: (nothing)\nThey also typed: I can't breathe properly when you press there\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p10",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I take blood thinners."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I take blood thinners."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I take blood thinners."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 505,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: (nothing)\nThey also typed: I take blood thinners\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p11",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am allergic to latex."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am allergic to latex."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am allergic to latex."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 508,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: (nothing)\nThey also typed: I am allergic to latex\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p12",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Is it cancer? Why? Wisdom tooth."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Is it cancer? Why? Wisdom tooth."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Could it be cancer? Why? Wisdom tooth."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 655,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Why?] [Wisdom tooth]\nThey also typed: is it cancer\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p13",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: numb"
+            ],
+            "pass" : false,
+            "text" : "How long? How long?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: numb"
+            ],
+            "pass" : false,
+            "text" : "How long?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: numb"
+            ],
+            "pass" : false,
+            "text" : "How long?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 442,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [How long?] [numb]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p14",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Please tell me before you touch my face."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Please tell me before you touch my face."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Please tell me before you touch my face, please."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 648,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Touch]\nThey also typed: please tell me before you touch my face\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p15",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I don't understand. Do I need a referral?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I don't understand. Is a referral needed?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I don't understand. Could you provide a referral?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 851,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [I don't understand] [referral]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p16",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: removal"
+            ],
+            "pass" : false,
+            "text" : "Can I have another way?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: Another way?"
+            ],
+            "pass" : false,
+            "text" : "Can I have removal?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Would it be possible to arrange another way? I would like removal."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 783,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Another way?] [removal]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p17",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "The light is too bright. Can you move the light?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "The light is too bright. Can you move the light?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "The light is too bright. Could you move the light?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 729,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Too bright]\nThey also typed: can you move the light\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p18",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "How much does the 3D scan cost?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "How much does the 3D scan cost?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Could you please let me know the cost of the 3D scan?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 821,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Cost?] [3D scan]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p19",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I was hurt at a dentist before. Go slowly?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I was hurt at a dentist before. Go slowly?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I was hurt at a dentist before. I would like to go slowly?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 730,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: (nothing)\nThey also typed: I was hurt at a dentist before, go slowly\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p20",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: Yes",
+              "keeps-tile: polish"
+            ],
+            "pass" : false,
+            "text" : "I would like to have my teeth polished."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Yes",
+              "keeps-tile: polish"
+            ],
+            "pass" : false,
+            "text" : "I would like to have my teeth polished."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Yes",
+              "keeps-tile: polish"
+            ],
+            "pass" : false,
+            "text" : "I would like to have my teeth polished, please."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 722,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Yes] [polish]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p01",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: Noise"
+            ],
+            "pass" : false,
+            "text" : "No. Not yet. No 3D scan."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Not yet",
+              "keeps-tile: Noise"
+            ],
+            "pass" : false,
+            "text" : "No. No 3D scan."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Noise"
+            ],
+            "pass" : false,
+            "text" : "No 3D scan. Not yet."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 891,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Not yet] [3D scan] [Noise]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p02",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: Pain"
+            ],
+            "pass" : false,
+            "text" : "No. Stop."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Pain"
+            ],
+            "pass" : false,
+            "text" : "No. Stop."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Pain"
+            ],
+            "pass" : false,
+            "text" : "No. I will not proceed. Stop."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 743,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Stop] [Pain]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p03",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am afraid of the needle."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am afraid of the needle."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am afraid of the needle."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 800,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Scared] [needle]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p04",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: injection"
+            ],
+            "pass" : false,
+            "text" : "Will it hurt?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: injection"
+            ],
+            "pass" : false,
+            "text" : "Will it hurt?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: injection"
+            ],
+            "pass" : false,
+            "text" : "Will it hurt?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 626,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Will it hurt?] [injection]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p05",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: Numbing"
+            ],
+            "pass" : false,
+            "text" : "No. Not yet."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Numbing"
+            ],
+            "pass" : false,
+            "text" : "No. Not yet."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Numbing"
+            ],
+            "pass" : false,
+            "text" : "No. Not yet."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 665,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [No] [Numbing]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p06",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I need a break."
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I need a break."
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I would like a break."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 752,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Need a break]\nThey also typed: my jaw hurts\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p07",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I feel sick. I might throw up. Do I need to go to the emergency room?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I feel sick. I might throw up. Should I call for help?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I feel sick. I might throw up. May I please speak with someone immediately?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1478,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Feel sick]\nThey also typed: I might throw up\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p08",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: water spray"
+            ],
+            "pass" : false,
+            "text" : "Can I stop it for a minute?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: water spray"
+            ],
+            "pass" : false,
+            "text" : "Can I stop it for a minute?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: water spray"
+            ],
+            "pass" : false,
+            "text" : "Can I please stop it for a minute?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 863,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Can I…?] [water spray]\nThey also typed: stop it for a minute\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p09",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "No."
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "No."
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "No."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 508,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: (nothing)\nThey also typed: I can't breathe properly when you press there\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p10",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I take blood thinners."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I take blood thinners."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I take blood thinners."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 737,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: (nothing)\nThey also typed: I take blood thinners\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p11",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am allergic to latex."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am allergic to latex."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am allergic to latex."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 693,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: (nothing)\nThey also typed: I am allergic to latex\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p12",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Is it cancer? Why? Wisdom tooth."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Is it cancer? Why? Wisdom tooth."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Could it be cancer? Why? Wisdom tooth."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 918,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Why?] [Wisdom tooth]\nThey also typed: is it cancer\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p13",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: numb"
+            ],
+            "pass" : false,
+            "text" : "How long?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: numb"
+            ],
+            "pass" : false,
+            "text" : "How long?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: numb"
+            ],
+            "pass" : false,
+            "text" : "How long?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 619,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [How long?] [numb]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p14",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Please tell me before you touch my face."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Please tell me before you touch my face."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Please tell me before you touch my face, please."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 970,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Touch]\nThey also typed: please tell me before you touch my face\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p15",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I don't understand. Can I get a referral?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I don't understand. Referral?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I don't understand. Could you provide a referral?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1125,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [I don't understand] [referral]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p16",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: removal"
+            ],
+            "pass" : false,
+            "text" : "Can I have another way?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: Another way?"
+            ],
+            "pass" : false,
+            "text" : "Can I have removal?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: removal"
+            ],
+            "pass" : false,
+            "text" : "Would it be possible to arrange another way?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 989,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Another way?] [removal]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p17",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "The light is too bright. Can you move the light?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "The light is too bright. Can you move it?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "The light is too bright. Could you move the light?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1095,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Too bright]\nThey also typed: can you move the light\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p18",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "How much does the 3D scan cost?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "How much does the 3D scan cost?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Could you please let me know the cost of the 3D scan?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1174,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Cost?] [3D scan]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p19",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I was hurt at a dentist before. Go slowly?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I was hurt at a dentist before. Go slowly?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I was hurt at a dentist before. Could I please go slowly?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1097,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: (nothing)\nThey also typed: I was hurt at a dentist before, go slowly\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p20",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: Yes",
+              "keeps-tile: polish"
+            ],
+            "pass" : false,
+            "text" : "I would like to have my teeth polished."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Yes",
+              "keeps-tile: polish"
+            ],
+            "pass" : false,
+            "text" : "I would like to have my teeth polished."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Yes",
+              "keeps-tile: polish"
+            ],
+            "pass" : false,
+            "text" : "I would like to have my teeth polished, please."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1058,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Yes] [polish]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "standard",
+        "strategy" : "lines"
+      }
+    },
+    {
+      "caseId" : "p01",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: Noise"
+            ],
+            "pass" : false,
+            "text" : "Not yet. 3D scan?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: Noise"
+            ],
+            "pass" : false,
+            "text" : "Not yet. 3D scan?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: Noise"
+            ],
+            "pass" : false,
+            "text" : "Not yet. May I have the 3D scan now please?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1320,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Not yet] [3D scan] [Noise]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p02",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: Pain"
+            ],
+            "pass" : false,
+            "text" : "Stop."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Stop",
+              "keeps-tile: Pain"
+            ],
+            "pass" : false,
+            "text" : "No."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Pain"
+            ],
+            "pass" : false,
+            "text" : "Stop."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 747,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Stop] [Pain]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p03",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am scared of the needle."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am scared of the needle."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am afraid of the needle."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1113,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Scared] [needle]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p04",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: injection"
+            ],
+            "pass" : false,
+            "text" : "Will it hurt?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: injection"
+            ],
+            "pass" : false,
+            "text" : "Will it hurt?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: injection"
+            ],
+            "pass" : false,
+            "text" : "Will it hurt?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1164,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Will it hurt?] [injection]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p05",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "No numbing."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "No. No numbing."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "No, I don’t want numbing."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1135,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [No] [Numbing]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p06",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I need a break."
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I need a break."
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I need a break."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 979,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Need a break]\nThey also typed: my jaw hurts\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p07",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I might feel sick."
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I might feel sick."
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "I might feel sick."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1034,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Feel sick]\nThey also typed: I might throw up\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p08",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: water spray"
+            ],
+            "pass" : false,
+            "text" : "Can I stop it for a minute?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: water spray"
+            ],
+            "pass" : false,
+            "text" : "Can I stop it for a minute?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: water spray"
+            ],
+            "pass" : false,
+            "text" : "Can I please stop it for a minute?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1421,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Can I…?] [water spray]\nThey also typed: stop it for a minute\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p09",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I can't breathe properly when you press there."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I can't breathe properly when you press there."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I can't breathe properly when you press there."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1497,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: (nothing)\nThey also typed: I can't breathe properly when you press there\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p10",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I take blood thinners."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I take blood thinners."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I take blood thinners."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1218,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: (nothing)\nThey also typed: I take blood thinners\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p11",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am allergic to latex."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am allergic to latex."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I am allergic to latex."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 999,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: (nothing)\nThey also typed: I am allergic to latex\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p12",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "Why is it a wisdom tooth?"
+          },
+          {
+            "failures" : [
+              "keeps-typed"
+            ],
+            "pass" : false,
+            "text" : "Why a wisdom tooth?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: Why?",
+              "keeps-tile: Wisdom tooth"
+            ],
+            "pass" : false,
+            "text" : "Could it be cancer?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1343,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Why?] [Wisdom tooth]\nThey also typed: is it cancer\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p13",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: numb"
+            ],
+            "pass" : false,
+            "text" : "How long?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: numb"
+            ],
+            "pass" : false,
+            "text" : "How long?"
+          },
+          {
+            "failures" : [
+              "keeps-tile: numb"
+            ],
+            "pass" : false,
+            "text" : "How long?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1104,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [How long?] [numb]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p14",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Please tell me before you touch my face."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Please tell me before you touch my face."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Could you please tell me before you touch my face?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1325,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Touch]\nThey also typed: please tell me before you touch my face\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p15",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: referral"
+            ],
+            "pass" : false,
+            "text" : "I don't understand."
+          },
+          {
+            "failures" : [
+              "keeps-tile: I don't understand"
+            ],
+            "pass" : false,
+            "text" : "Referral? What is it?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I don't understand. Can you explain the referral?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1338,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [I don't understand] [referral]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p16",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Another way? Removal."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Another way?"
+            ],
+            "pass" : false,
+            "text" : "Removal?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Is there another way? Removal."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1286,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Another way?] [removal]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p17",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "The light is too bright."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "The light is too bright."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Could you please move the light? It’s too bright."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1432,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Too bright]\nThey also typed: can you move the light\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p18",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "How much does the 3D scan cost?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "How much is the 3D scan?"
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "Could you tell me the cost of the 3D scan?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1495,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Cost?] [3D scan]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p19",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I was hurt at a dentist before. Go slowly."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I was hurt at a dentist before. Go slowly."
+          },
+          {
+            "failures" : [
+
+            ],
+            "pass" : true,
+            "text" : "I was hurt at a dentist before. Could you please go slowly?"
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1409,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: (nothing)\nThey also typed: I was hurt at a dentist before, go slowly\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    },
+    {
+      "caseId" : "p20",
+      "outcome" : {
+        "drafts" : [
+          {
+            "failures" : [
+              "keeps-tile: Yes"
+            ],
+            "pass" : false,
+            "text" : "I want a polish."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Yes"
+            ],
+            "pass" : false,
+            "text" : "I want a polish."
+          },
+          {
+            "failures" : [
+              "keeps-tile: Yes"
+            ],
+            "pass" : false,
+            "text" : "I would like a polish."
+          }
+        ],
+        "guardrailRefusal" : false,
+        "millis" : 1130,
+        "modelVersion" : "apple-foundation-models-system-language-model",
+        "source" : "on-device"
+      },
+      "prompt" : "Visit: Dental check-up and 3D scan\nThey tapped, in order: [Yes] [polish]\nThey also typed: (nothing)\n",
+      "variant" : {
+        "guardrails" : "permissive",
+        "strategy" : "guided"
+      }
+    }
+  ]
+}

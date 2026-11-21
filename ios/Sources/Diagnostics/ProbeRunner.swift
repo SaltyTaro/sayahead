@@ -29,14 +29,15 @@ final class ProbeRunner: ObservableObject {
         let refusals: Int
         let otherErrors: Int
         let casesWithPassingDraft: Int
+        let faithfulFirstTry: Int
+        let repairs: Int
         let medianMillis: Int
     }
 
+    /// v2 (after the 2026-11-21 baseline): the two best settings, each with the repair step.
     static let variants: [Variant] = [
-        Variant(guardrails: .standard, strategy: .guided),
         Variant(guardrails: .permissive, strategy: .lines),
-        Variant(guardrails: .standard, strategy: .lines),
-        Variant(guardrails: .permissive, strategy: .guided),
+        Variant(guardrails: .standard, strategy: .guided),
     ]
 
     @Published private(set) var running = false
@@ -55,6 +56,8 @@ final class ProbeRunner: ObservableObject {
                 refusals: rows.filter(\.outcome.guardrailRefusal).count,
                 otherErrors: rows.filter { $0.outcome.error != nil && !$0.outcome.guardrailRefusal }.count,
                 casesWithPassingDraft: rows.filter { !$0.outcome.passingDrafts.isEmpty }.count,
+                faithfulFirstTry: rows.filter { !$0.outcome.repaired && !$0.outcome.passingDrafts.isEmpty }.count,
+                repairs: rows.filter(\.outcome.repaired).count,
                 medianMillis: millis.isEmpty ? 0 : millis[millis.count / 2])
         }
     }

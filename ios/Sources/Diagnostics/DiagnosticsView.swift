@@ -62,7 +62,8 @@ struct DiagnosticsView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(s.variant.id).font(.headline)
                     Text("answered \(s.answered)/\(s.cases) · refused \(s.refusals) · other errors \(s.otherErrors)")
-                    Text("cases with a faithful draft \(s.casesWithPassingDraft)/\(s.cases) · median \(s.medianMillis) ms")
+                    Text("faithful first try \(s.faithfulFirstTry)/\(s.cases) · after repair \(s.casesWithPassingDraft)/\(s.cases)")
+                    Text("repairs \(s.repairs) · median \(s.medianMillis) ms")
                 }
                 .font(.footnote)
             }

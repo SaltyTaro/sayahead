@@ -1,0 +1,4 @@
+{{request}}
+Your last drafts were wrong: {{problems}}.
+Write 3 new drafts that fix this. Use every item, in order.
+Drafts:

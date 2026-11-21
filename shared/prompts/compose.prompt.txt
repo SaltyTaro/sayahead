@@ -1,3 +1,6 @@
 Visit: {{visitTitle}}
-They tapped, in order: {{tiles}}
-They also typed: {{typed}}
+Staff just said: {{heard}}
+Use ALL of these, in this order:
+{{items}}
+Their own typed words: {{typed}}
+Drafts:

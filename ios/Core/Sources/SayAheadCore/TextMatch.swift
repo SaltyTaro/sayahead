@@ -85,11 +85,36 @@ public enum TextMatch {
         }
     }
 
-    /// True if `token`, or a simple plural or singular form of it, is a whole word of `text`.
-    public static func tokenMatches(_ token: String, in text: String) -> Bool {
-        var forms: Set<String> = [token, token + "s", token + "es"]
+    /// Simple inflections of a token: plural, -ed and -ing, in both directions.
+    public static func tokenForms(_ token: String) -> Set<String> {
+        var forms: Set<String> = [token, token + "s", token + "es", token + "ed", token + "d", token + "ing"]
+        if token.hasSuffix("e") { forms.insert(String(token.dropLast()) + "ing") }
         if token.hasSuffix("s"), token.count > 2 { forms.insert(String(token.dropLast())) }
-        return forms.contains { has(text, $0) }
+        if token.hasSuffix("ing"), token.count >= 6 {
+            let base = String(token.dropLast(3))
+            forms.insert(base)
+            forms.insert(base + "e")
+        }
+        if token.hasSuffix("ed"), token.count >= 5 {
+            let base = String(token.dropLast(2))
+            forms.insert(base)
+            forms.insert(base + "e")
+        }
+        return forms
+    }
+
+    /// True if `token`, or a simple inflection of it (plural, -ed, -ing), is a whole word of `text`.
+    public static func tokenMatches(_ token: String, in text: String) -> Bool {
+        tokenForms(token).contains { has(text, $0) }
+    }
+
+    /// Typed text reads as a question if it ends with "?" or starts with a question word.
+    public static func looksLikeQuestion(_ text: String, questionWords: Set<String>) -> Bool {
+        let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !t.isEmpty else { return false }
+        if t.hasSuffix("?") { return true }
+        guard let first = words(t).first else { return false }
+        return questionWords.contains(first)
     }
 
     /// Number of sentences: runs of . ! ? end a sentence, and a trailing fragment counts as one.

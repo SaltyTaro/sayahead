@@ -21,7 +21,8 @@ enum InferenceRoute: String, CaseIterable, Identifiable, Codable {
 }
 
 /// Guided generation returns a typed struct. Lines asks for plain text with one draft per line.
-/// Apple applies permissive guardrails only to plain-text output, so the probe compares both.
+/// Apple applies permissive guardrails only to plain-text output. The 2026-11-21 probe found
+/// permissive + lines the fastest (median 0.65 s), with no refusals in either setting.
 enum OutputStrategy: String, CaseIterable, Codable {
     case guided, lines
 }
@@ -32,6 +33,7 @@ enum GuardrailSetting: String, CaseIterable, Codable {
 
 struct ComposeRequest {
     var visitTitle: String
+    var heard: String = ""
     var chosen: [ChosenItem]
     var typed: String
 }
@@ -50,15 +52,25 @@ struct ComposeOutcome: Codable {
         case error
     }
 
+    /// Drafts from the last attempt.
     let drafts: [DraftResult]
+    /// Drafts from the first attempt, kept when a repair attempt followed.
+    let firstAttempt: [DraftResult]?
     let source: Source
     let modelVersion: String
     let millis: Int
     let error: String?
     /// True when the error looks like an Apple guardrail refusal.
     let guardrailRefusal: Bool
+    /// The model-free sentence built from the tiles. Always available.
+    let template: String
 
-    var passingDrafts: [DraftResult] { drafts.filter(\.pass) }
+    var repaired: Bool { firstAttempt != nil }
+    var passingDrafts: [DraftResult] {
+        var seen = Set<String>()
+        return drafts.filter { $0.pass && seen.insert($0.text.lowercased()).inserted }
+    }
+    var failingDrafts: [DraftResult] { (firstAttempt ?? []) + drafts.filter { !$0.pass } }
 }
 
 enum ComposeError: Error, CustomStringConvertible {
@@ -75,53 +87,92 @@ struct Composer {
     let resources: SharedResources
     let meaningGuard: MeaningGuard
 
+    /// Drafts a sentence from the tiles. If no draft keeps the person's meaning, it makes one
+    /// repair attempt that tells the model exactly what went wrong, then gives up and leaves the
+    /// template sentence as the safe choice.
     func compose(_ request: ComposeRequest, route: InferenceRoute,
-                 strategy: OutputStrategy = .guided,
-                 guardrails: GuardrailSetting = .standard) async -> ComposeOutcome {
+                 strategy: OutputStrategy = .lines,
+                 guardrails: GuardrailSetting = .permissive,
+                 allowRepair: Bool = true) async -> ComposeOutcome {
         let clock = ContinuousClock()
         let start = clock.now
+        let template = TemplateSentence.make(chosen: request.chosen, typed: request.typed)
+        let prompt = PromptBuilder.compose(template: resources.composePrompt, visitTitle: request.visitTitle,
+                                           heard: request.heard, chosen: request.chosen, typed: request.typed)
+        func elapsed() -> Int { Self.millis(start.duration(to: clock.now)) }
+
+        let first: (drafts: [DraftResult], failures: [MeaningGuard.Failure], version: String)
         do {
-            guard FirebaseSetup.isConfigured else { throw ComposeError.firebaseNotConfigured }
-            let ai = FirebaseAI.firebaseAI(backend: .googleAI())
-            var instructions = resources.composeInstructions
-            if strategy == .lines { instructions += "\n" + Self.linesSuffix }
-            // A fresh session per request: a hybrid session with history sticks to whichever
-            // model answered first, so reusing one would hide fallbacks.
-            let session = ai.generativeModelSession(model: makeModel(ai, route: route, guardrails: guardrails),
-                                                    instructions: instructions)
-            let prompt = PromptBuilder.compose(template: resources.composePrompt,
-                                               visitTitle: request.visitTitle,
-                                               chosen: request.chosen, typed: request.typed)
-            let texts: [String]
-            let version: String
-            switch strategy {
-            case .guided:
-                let response = try await session.respond(to: prompt, generating: ComposeDrafts.self)
-                texts = response.content.drafts
-                version = response.rawResponse.modelVersion
-            case .lines:
-                let response = try await session.respond(to: prompt)
-                texts = Self.parseLines(response.content)
-                version = response.rawResponse.modelVersion
-            }
-            let drafts = texts.map { text -> DraftResult in
-                let result = meaningGuard.check(chosen: request.chosen, typed: request.typed, draft: text)
-                return DraftResult(text: text, pass: result.pass,
-                                   failures: result.failures.map { f in
-                                       f.tile.map { "\(f.rule.rawValue): \($0)" } ?? f.rule.rawValue
-                                   })
-            }
-            return ComposeOutcome(drafts: drafts,
-                                  source: version == Self.onDeviceModelVersion ? .onDevice : .cloud,
-                                  modelVersion: version, millis: Self.millis(start.duration(to: clock.now)),
-                                  error: nil, guardrailRefusal: false)
+            first = try await attempt(prompt, request: request, route: route, strategy: strategy,
+                                      guardrails: guardrails)
         } catch {
             let description = String(describing: error)
-            return ComposeOutcome(drafts: [], source: .error, modelVersion: "",
-                                  millis: Self.millis(start.duration(to: clock.now)),
-                                  error: description,
-                                  guardrailRefusal: description.localizedCaseInsensitiveContains("guardrail"))
+            return ComposeOutcome(drafts: [], firstAttempt: nil, source: .error, modelVersion: "",
+                                  millis: elapsed(), error: description,
+                                  guardrailRefusal: description.localizedCaseInsensitiveContains("guardrail"),
+                                  template: template)
         }
+
+        guard allowRepair, !first.drafts.isEmpty, !first.drafts.contains(where: \.pass) else {
+            return outcome(first.drafts, firstAttempt: nil, version: first.version, millis: elapsed(),
+                           template: template)
+        }
+
+        let repairPrompt = PromptBuilder.repair(template: resources.composeRepair, request: prompt,
+                                                problems: PromptBuilder.problems(from: first.failures))
+        do {
+            let second = try await attempt(repairPrompt, request: request, route: route, strategy: strategy,
+                                           guardrails: guardrails)
+            return outcome(second.drafts, firstAttempt: first.drafts, version: second.version,
+                           millis: elapsed(), template: template)
+        } catch {
+            return outcome(first.drafts, firstAttempt: nil, version: first.version, millis: elapsed(),
+                           template: template)
+        }
+    }
+
+    private func outcome(_ drafts: [DraftResult], firstAttempt: [DraftResult]?, version: String,
+                         millis: Int, template: String) -> ComposeOutcome {
+        ComposeOutcome(drafts: drafts, firstAttempt: firstAttempt,
+                       source: version == Self.onDeviceModelVersion ? .onDevice : .cloud,
+                       modelVersion: version, millis: millis, error: nil, guardrailRefusal: false,
+                       template: template)
+    }
+
+    /// One model call in a fresh session, then the meaning guard on every draft.
+    private func attempt(_ prompt: String, request: ComposeRequest, route: InferenceRoute,
+                         strategy: OutputStrategy, guardrails: GuardrailSetting) async throws
+        -> (drafts: [DraftResult], failures: [MeaningGuard.Failure], version: String) {
+        guard FirebaseSetup.isConfigured else { throw ComposeError.firebaseNotConfigured }
+        let ai = FirebaseAI.firebaseAI(backend: .googleAI())
+        var instructions = resources.composeInstructions
+        if strategy == .lines { instructions += "\n" + Self.linesSuffix }
+        // A fresh session per request: a hybrid session with history sticks to whichever model
+        // answered first, so reusing one would hide fallbacks.
+        let session = ai.generativeModelSession(model: makeModel(ai, route: route, guardrails: guardrails),
+                                                instructions: instructions)
+        let texts: [String]
+        let version: String
+        switch strategy {
+        case .guided:
+            let response = try await session.respond(to: prompt, generating: ComposeDrafts.self)
+            texts = response.content.drafts
+            version = response.rawResponse.modelVersion
+        case .lines:
+            let response = try await session.respond(to: prompt)
+            texts = Self.parseLines(response.content)
+            version = response.rawResponse.modelVersion
+        }
+        var failures: [MeaningGuard.Failure] = []
+        let drafts = texts.map { text -> DraftResult in
+            let result = meaningGuard.check(chosen: request.chosen, typed: request.typed, draft: text)
+            failures += result.failures
+            return DraftResult(text: text, pass: result.pass,
+                               failures: result.failures.map { f in
+                                   f.tile.map { "\(f.rule.rawValue): \($0)" } ?? f.rule.rawValue
+                               })
+        }
+        return (drafts, failures, version)
     }
 
     private func makeModel(_ ai: FirebaseAI, route: InferenceRoute,
@@ -138,11 +189,13 @@ struct Composer {
         }
     }
 
-    /// Splits a plain-text reply into drafts, dropping numbering, bullets and wrapping quotes.
+    /// Splits a plain-text reply into drafts, dropping numbering, bullets, wrapping quotes and any
+    /// "Drafts:" header the model echoes back.
     static func parseLines(_ text: String) -> [String] {
         let quotes = CharacterSet(charactersIn: "\"\u{201C}\u{201D}'")
         return text.split(whereSeparator: \.isNewline).compactMap { raw -> String? in
             var line = raw.trimmingCharacters(in: .whitespaces)
+            if line.lowercased().hasPrefix("drafts") { return nil }
             if let range = line.range(of: #"^(\d+[.):]|[-*\u{2022}])\s*"#, options: .regularExpression) {
                 line.removeSubrange(range)
             }
