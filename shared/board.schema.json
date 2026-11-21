@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sayahead.local/board.schema.json",
+  "title": "VisitBoard",
+  "description": "A one-visit communication board built from a clinic document. The cloud model fills it in (prompts/board-from-pdf.md). The person reviews it, and the apps store it locally. Keep this compatible with Gemini responseSchema: only type, properties, required, items, enum, description, minItems and maxItems.",
+  "type": "object",
+  "required": ["title", "topics", "youMayHear"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Short name of the visit, at most 6 words, e.g. 'Dental check-up and 3D scan'."
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "gloss", "pages", "words", "questions"],
+        "properties": {
+          "id": { "type": "string", "description": "Stable short id such as 't1'." },
+          "label": { "type": "string", "description": "1 to 3 words, named the way the clinic names it, e.g. '3D scan'." },
+          "gloss": { "type": "string", "description": "At most 12 plain words saying what it is, taken only from the document." },
+          "pages": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": { "type": "integer", "description": "1-based page number in the document." }
+          },
+          "words": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "items": { "type": "string", "description": "A related word or short phrase the person might tap, 1 to 3 words." }
+          },
+          "questions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": { "type": "string", "description": "A short first-person question the person might ask, at most 10 words, ending with '?'." }
+          }
+        }
+      }
+    },
+    "youMayHear": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["phrase", "topicId"],
+        "properties": {
+          "phrase": { "type": "string", "description": "Something staff are likely to say, at most 10 words." },
+          "topicId": { "type": "string", "description": "The id of the topic it belongs to." }
+        }
+      }
+    }
+  }
+}

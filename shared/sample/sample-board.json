@@ -1,0 +1,69 @@
+{
+  "title": "Dental check-up and 3D scan",
+  "topics": [
+    {
+      "id": "t1",
+      "label": "Check-up",
+      "gloss": "The dentist looks at your teeth and gums.",
+      "pages": [1],
+      "words": ["mirror", "gums", "open wide", "chair"],
+      "questions": ["What are you looking for?", "Can the chair go up?"]
+    },
+    {
+      "id": "t2",
+      "label": "Cleaning",
+      "gloss": "A hygienist removes hard buildup with a small buzzing tool.",
+      "pages": [1],
+      "words": ["water spray", "buzzing tool", "polish", "suction"],
+      "questions": ["Can you stop the water spray?", "How long will the cleaning take?"]
+    },
+    {
+      "id": "t3",
+      "label": "3D scan",
+      "gloss": "A machine turns around your head to take 3D X-rays.",
+      "pages": [2],
+      "words": ["bite block", "stand still", "machine", "neck collar"],
+      "questions": ["How loud is the scan?", "Can I see the machine first?", "How long do I stand still?"]
+    },
+    {
+      "id": "t4",
+      "label": "Numbing",
+      "gloss": "An injection makes part of your mouth numb.",
+      "pages": [3],
+      "words": ["injection", "needle", "numb", "lip"],
+      "questions": ["Can I have numbing gel first?", "How long will I be numb?"]
+    },
+    {
+      "id": "t5",
+      "label": "Wisdom tooth",
+      "gloss": "A back tooth that may need to come out later.",
+      "pages": [3],
+      "words": ["removal", "referral", "surgeon"],
+      "questions": ["Does it need to come out?", "Can I decide later?"]
+    },
+    {
+      "id": "t6",
+      "label": "Aftercare",
+      "gloss": "What to do at home after today's visit.",
+      "pages": [4],
+      "words": ["eating", "brushing", "next visit"],
+      "questions": ["When can I eat?", "When is my next visit?"]
+    },
+    {
+      "id": "t7",
+      "label": "Cost",
+      "gloss": "What today's visit and the scan cost.",
+      "pages": [4],
+      "words": ["insurance", "payment plan", "receipt"],
+      "questions": ["How much is the scan?", "Can I pay later?"]
+    }
+  ],
+  "youMayHear": [
+    { "phrase": "Open wide for me.", "topicId": "t1" },
+    { "phrase": "You'll feel some water spray.", "topicId": "t2" },
+    { "phrase": "Raise your hand if you need a break.", "topicId": "t2" },
+    { "phrase": "We can do the 3D scan now.", "topicId": "t3" },
+    { "phrase": "Bite on this and stay very still.", "topicId": "t3" },
+    { "phrase": "This might pinch a little.", "topicId": "t4" }
+  ]
+}

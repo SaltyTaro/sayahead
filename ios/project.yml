@@ -1,0 +1,67 @@
+name: SayAhead
+
+options:
+  bundleIdPrefix: io.github.saltytaro
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    # HybridModel exists in 12.13.0 ..< 13.0.0 only; 13.0.0 removed it.
+    exactVersion: 12.19.3
+  SayAheadCore:
+    path: Core
+
+targets:
+  SayAhead:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      # GoogleService-Info.plist is dropped in here by CI from a repo secret.
+      - path: Resources
+        buildPhase: resources
+      # The shared contract (tiles, prompts, sample board, probe) ships as a folder named "shared".
+      - path: ../shared
+        type: folder
+        buildPhase: resources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: SayAhead
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # Lets probe reports in Documents be read in the Files app and pulled over USB.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.saltytaro.sayahead
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGNING_ALLOWED: "NO"
+    dependencies:
+      - package: Firebase
+        product: FirebaseCore
+      - package: Firebase
+        product: FirebaseAppCheck
+      - package: Firebase
+        product: FirebaseAILogic
+      - package: SayAheadCore
+
+schemes:
+  SayAhead:
+    build:
+      targets:
+        SayAhead: all
+    run:
+      config: Debug
+    archive:
+      config: Release

@@ -1,0 +1,3 @@
+Visit: {{visitTitle}}
+They tapped, in order: {{tiles}}
+They also typed: {{typed}}

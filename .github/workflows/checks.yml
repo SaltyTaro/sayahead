@@ -1,0 +1,51 @@
+name: checks
+
+# Cheap Linux checks: the shared guard vectors in both implementations, and the web build.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "shared/**"
+      - "ios/Core/**"
+      - "web/**"
+      - ".github/workflows/checks.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  swift-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ios/Core
+    steps:
+      - uses: actions/checkout@v7
+      - name: Swift toolchain
+        run: swift --version
+      - name: Test SayAheadCore
+        run: swift test
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

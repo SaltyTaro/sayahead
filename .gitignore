@@ -1,0 +1,28 @@
+# --- iOS ---
+# XcodeGen generates the project in CI; nobody edits .pbxproj by hand.
+ios/*.xcodeproj/
+ios/Info.plist
+# Firebase config comes from a CI secret, never from git.
+GoogleService-Info.plist
+ios/build/
+ios/spm/
+ios/out/
+ios/Core/.build/
+ios/Core/.swiftpm/
+*.ipa
+build.log
+
+# --- Web ---
+node_modules/
+web/dist/
+web/.firebase/
+# Local Firebase web config and App Check debug token.
+web/.env.local
+web/.env.*.local
+
+# --- Secrets and local state ---
+.env
+*.pem
+service-account*.json
+.DS_Store
+Thumbs.db

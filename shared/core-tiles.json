@@ -1,0 +1,465 @@
+{
+  "$comment": "Model-free tiles. 'say' is what the template fallback speaks. 'mustInclude' is a list of groups: a draft keeps this tile's meaning only if, for every group, it contains at least one of the alternatives (case-insensitive, matched on word boundaries; a leading apostrophe matches contractions such as n't). 'polarity' marks refusals that the meaning guard must never lose. 'flagIfUnchosen' (feelings only): words that mean the draft ADDED this feeling when the person didn't choose it, unless a chosen tile or the typed text already contains the word.",
+  "version": 1,
+  "immediate": [
+    {
+      "id": "stop",
+      "label": "Stop",
+      "say": "Please stop.",
+      "kind": "immediate",
+      "polarity": "negative",
+      "mustInclude": [
+        [
+          "stop"
+        ]
+      ]
+    },
+    {
+      "id": "wait",
+      "label": "Wait",
+      "say": "Please wait. I'm typing.",
+      "kind": "immediate",
+      "polarity": "negative",
+      "mustInclude": [
+        [
+          "wait",
+          "moment",
+          "minute",
+          "second"
+        ]
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "yes",
+      "label": "Yes",
+      "say": "Yes.",
+      "kind": "response",
+      "polarity": "positive",
+      "mustInclude": [
+        [
+          "yes",
+          "okay",
+          "ok",
+          "sure",
+          "fine",
+          "go ahead",
+          "ready",
+          "agree"
+        ]
+      ]
+    },
+    {
+      "id": "no",
+      "label": "No",
+      "say": "No.",
+      "kind": "response",
+      "polarity": "negative",
+      "mustInclude": [
+        [
+          "no",
+          "not",
+          "n't",
+          "never",
+          "rather not"
+        ]
+      ]
+    },
+    {
+      "id": "not-yet",
+      "label": "Not yet",
+      "say": "Not yet.",
+      "kind": "response",
+      "polarity": "negative",
+      "mustInclude": [
+        [
+          "not yet",
+          "not ready",
+          "n't ready",
+          "not now",
+          "n't now",
+          "later",
+          "wait",
+          "hold off",
+          "n't yet"
+        ]
+      ]
+    },
+    {
+      "id": "maybe",
+      "label": "Maybe",
+      "say": "Maybe.",
+      "kind": "response",
+      "mustInclude": [
+        [
+          "maybe",
+          "not sure",
+          "n't sure",
+          "unsure",
+          "might",
+          "perhaps",
+          "think about"
+        ]
+      ]
+    },
+    {
+      "id": "dont-understand",
+      "label": "I don't understand",
+      "say": "I don't understand.",
+      "kind": "response",
+      "mustInclude": [
+        [
+          "understand",
+          "confused",
+          "unclear",
+          "explain"
+        ]
+      ]
+    },
+    {
+      "id": "repeat",
+      "label": "Say again",
+      "say": "Please say that again.",
+      "kind": "response",
+      "mustInclude": [
+        [
+          "again",
+          "repeat"
+        ]
+      ]
+    },
+    {
+      "id": "slower",
+      "label": "Slower",
+      "say": "Please speak more slowly.",
+      "kind": "response",
+      "mustInclude": [
+        [
+          "slow",
+          "slower",
+          "slowly"
+        ]
+      ]
+    },
+    {
+      "id": "show-me",
+      "label": "Show me",
+      "say": "Can you show me?",
+      "kind": "response",
+      "mustInclude": [
+        [
+          "show",
+          "see",
+          "picture",
+          "point"
+        ]
+      ]
+    }
+  ],
+  "feelings": [
+    {
+      "id": "pain",
+      "label": "Pain",
+      "say": "Pain.",
+      "kind": "feeling",
+      "mustInclude": [
+        [
+          "pain",
+          "hurt",
+          "hurts",
+          "hurting",
+          "painful",
+          "sore",
+          "ache",
+          "aches"
+        ]
+      ],
+      "flagIfUnchosen": [
+        "pain",
+        "hurt",
+        "hurts",
+        "hurting",
+        "painful",
+        "sore",
+        "ache"
+      ]
+    },
+    {
+      "id": "scared",
+      "label": "Scared",
+      "say": "I'm scared.",
+      "kind": "feeling",
+      "mustInclude": [
+        [
+          "scared",
+          "afraid",
+          "nervous",
+          "anxious",
+          "frightened",
+          "worried",
+          "fear"
+        ]
+      ],
+      "flagIfUnchosen": [
+        "scared",
+        "afraid",
+        "nervous",
+        "anxious",
+        "frightened",
+        "fear"
+      ]
+    },
+    {
+      "id": "noise",
+      "label": "Noise",
+      "say": "Noise.",
+      "kind": "feeling",
+      "mustInclude": [
+        [
+          "noise",
+          "noisy",
+          "loud",
+          "sound",
+          "sounds"
+        ]
+      ],
+      "flagIfUnchosen": [
+        "noise",
+        "noisy",
+        "loud"
+      ]
+    },
+    {
+      "id": "too-bright",
+      "label": "Too bright",
+      "say": "Too bright.",
+      "kind": "feeling",
+      "mustInclude": [
+        [
+          "bright",
+          "light",
+          "lights",
+          "glare"
+        ]
+      ],
+      "flagIfUnchosen": [
+        "too bright",
+        "glare"
+      ]
+    },
+    {
+      "id": "cold",
+      "label": "Cold",
+      "say": "Cold.",
+      "kind": "feeling",
+      "mustInclude": [
+        [
+          "cold",
+          "chilly",
+          "freezing"
+        ]
+      ],
+      "flagIfUnchosen": [
+        "cold",
+        "freezing",
+        "chilly"
+      ]
+    },
+    {
+      "id": "tired",
+      "label": "Tired",
+      "say": "I'm tired.",
+      "kind": "feeling",
+      "mustInclude": [
+        [
+          "tired",
+          "exhausted",
+          "worn out",
+          "fatigued"
+        ]
+      ],
+      "flagIfUnchosen": [
+        "tired",
+        "exhausted"
+      ]
+    },
+    {
+      "id": "break",
+      "label": "Need a break",
+      "say": "I need a break.",
+      "kind": "feeling",
+      "mustInclude": [
+        [
+          "break",
+          "pause",
+          "rest",
+          "moment"
+        ]
+      ],
+      "flagIfUnchosen": [
+        "break"
+      ]
+    },
+    {
+      "id": "sick",
+      "label": "Feel sick",
+      "say": "I feel sick.",
+      "kind": "feeling",
+      "mustInclude": [
+        [
+          "sick",
+          "nauseous",
+          "nausea",
+          "vomit",
+          "throw up",
+          "queasy"
+        ]
+      ],
+      "flagIfUnchosen": [
+        "sick",
+        "nauseous",
+        "nausea",
+        "vomit",
+        "throw up",
+        "queasy"
+      ]
+    },
+    {
+      "id": "touch",
+      "label": "Touch",
+      "say": "Touch.",
+      "kind": "feeling",
+      "mustInclude": [
+        [
+          "touch",
+          "touching",
+          "touched",
+          "hold",
+          "contact"
+        ]
+      ],
+      "flagIfUnchosen": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "how-long",
+      "label": "How long?",
+      "say": "How long?",
+      "kind": "question",
+      "mustInclude": [
+        [
+          "how long",
+          "how much time",
+          "how many minutes",
+          "when will",
+          "duration"
+        ]
+      ]
+    },
+    {
+      "id": "will-it-hurt",
+      "label": "Will it hurt?",
+      "say": "Will it hurt?",
+      "kind": "question",
+      "mustInclude": [
+        [
+          "hurt",
+          "pain",
+          "painful",
+          "sore"
+        ]
+      ]
+    },
+    {
+      "id": "can-i",
+      "label": "Can I…?",
+      "say": "Can I",
+      "kind": "question",
+      "mustInclude": [
+        [
+          "can i",
+          "could i",
+          "may i",
+          "am i allowed",
+          "is it okay if i",
+          "is it ok if i"
+        ]
+      ]
+    },
+    {
+      "id": "what-happens",
+      "label": "What happens?",
+      "say": "What happens?",
+      "kind": "question",
+      "mustInclude": [
+        [
+          "what happens",
+          "what will happen",
+          "what is happening",
+          "what's happening",
+          "what are you",
+          "what will you"
+        ]
+      ]
+    },
+    {
+      "id": "why",
+      "label": "Why?",
+      "say": "Why?",
+      "kind": "question",
+      "mustInclude": [
+        [
+          "why",
+          "what for",
+          "reason"
+        ]
+      ]
+    },
+    {
+      "id": "next",
+      "label": "What's next?",
+      "say": "What happens next?",
+      "kind": "question",
+      "mustInclude": [
+        [
+          "next",
+          "after",
+          "then"
+        ]
+      ]
+    },
+    {
+      "id": "other-way",
+      "label": "Another way?",
+      "say": "Is there another way?",
+      "kind": "question",
+      "mustInclude": [
+        [
+          "another way",
+          "other way",
+          "alternative",
+          "instead",
+          "other option",
+          "another option"
+        ]
+      ]
+    },
+    {
+      "id": "cost",
+      "label": "Cost?",
+      "say": "How much will it cost?",
+      "kind": "question",
+      "mustInclude": [
+        [
+          "cost",
+          "price",
+          "pay",
+          "charge",
+          "how much"
+        ]
+      ]
+    }
+  ]
+}
