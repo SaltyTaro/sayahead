@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import SayAheadCore
 
 /// Runs shared/eval/guardrail-probe.json through the on-device model ONLY (no cloud fallback) in
@@ -65,7 +66,12 @@ final class ProbeRunner: ObservableObject {
         savedTo = nil
         done = 0
         total = Self.variants.count * resources.probe.cases.count
-        defer { running = false }
+        // Apple's on-device model only runs in the foreground, so keep the screen awake.
+        UIApplication.shared.isIdleTimerDisabled = true
+        defer {
+            running = false
+            UIApplication.shared.isIdleTimerDisabled = false
+        }
 
         for variant in Self.variants {
             for probeCase in resources.probe.cases {
