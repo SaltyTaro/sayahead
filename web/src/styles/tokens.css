@@ -1,0 +1,62 @@
+/* SayAhead design tokens: the "Terminal Yellow" sign-band world.
+   Yellow means "act here" or "selected" and nothing else. Black insets carry pictograms. */
+:root {
+  color-scheme: light;
+
+  --sign: #ffcc00;
+  --sign-hover: #f0c000;
+  --ink: #111111;
+  --frame: #1a1a1a;
+  --frame-2: #2e2e2c;
+  --ground: #f1f1ee;
+  --panel: #ffffff;
+  --panel-2: #f7f7f4;
+  --line: #cfcfca;
+  --line-strong: #8a8a84;
+  --muted: #4a4a46; /* 7.8:1 on --ground, 8.9:1 on white */
+  --on-frame: #ffffff;
+  --on-frame-muted: #cfcfca;
+  --error: #a3221b;
+  --error-ground: #fbeae8;
+
+  --font: 'Hind', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Fixed rem scale, ratio 1.2. */
+  --fs-15: 0.9375rem;
+  --fs-18: 1.125rem;
+  --fs-21: 1.3125rem;
+  --fs-24: 1.5rem;
+  --fs-30: 1.875rem;
+  --fs-40: 2.5rem;
+  --fs-64: 4rem;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  --radius: 2px;
+  --tap: 48px;
+  --bar-h: 56px;
+  --band-h: 96px;
+  --pane: 640px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --press: 120ms;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --band-h: 80px;
+  }
+}
+
+@media (max-width: 599px) {
+  :root {
+    --band-h: 72px;
+  }
+}

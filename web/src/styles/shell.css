@@ -1,0 +1,285 @@
+/* The black top bar and the yellow sign band. */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: 0 var(--s-6);
+  background: var(--frame);
+  color: var(--on-frame);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: var(--fs-21);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark .inset {
+  width: 30px;
+  height: 30px;
+}
+
+.topbar-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 var(--s-2);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topbar-back svg {
+  width: 22px;
+  height: 22px;
+}
+
+.topbar-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-18);
+  color: var(--on-frame-muted);
+}
+
+.topbar-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.btn-frame {
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  font-size: var(--fs-15);
+  color: var(--on-frame);
+  background: transparent;
+  border: 2px solid #77776f;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-frame:hover:not(:disabled) {
+    background: var(--frame-2);
+  }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-15);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.status .inset {
+  width: 26px;
+  height: 26px;
+  background: var(--sign);
+  color: var(--ink);
+}
+
+/* The sign band: Stop and Wait never more than one tap away, plus the current decision point. */
+.band {
+  position: sticky;
+  top: var(--bar-h);
+  z-index: 20;
+  min-height: var(--band-h);
+  display: grid;
+  grid-template-columns: auto auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-6);
+  background: var(--sign);
+  color: var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+
+.band-act {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 72px;
+  padding: 0 var(--s-4) 0 0;
+  font: 700 var(--fs-40) / 1 var(--font);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--press) var(--ease-out);
+}
+
+.band-act:active {
+  transform: scale(0.97);
+}
+
+.band-act .inset {
+  width: 64px;
+  height: 64px;
+}
+
+.band-rule {
+  width: 3px;
+  height: 56px;
+  margin: 0 var(--s-3);
+  background: var(--ink);
+}
+
+.band-sign {
+  view-transition-name: band-sign;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding-left: var(--s-5);
+  font-size: var(--fs-24);
+  line-height: 1.2;
+}
+
+.band-sign-text {
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.band-sign-text b {
+  font-weight: 700;
+}
+
+.band-sign-hint {
+  font-size: var(--fs-18);
+}
+
+.band-sign .btn {
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  background: transparent;
+  border-width: 2px;
+}
+
+.band-type {
+  background: transparent;
+  font-size: var(--fs-18);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .band-act:hover {
+    background: rgba(17, 17, 17, 0.07);
+  }
+  .band-type:hover:not(:disabled) {
+    background: rgba(17, 17, 17, 0.07);
+  }
+}
+
+/* The band re-signs: the sign slides in from just below, the rest of the page doesn't move. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(band-sign) {
+  animation: 120ms var(--ease-out) both sign-out;
+}
+
+::view-transition-new(band-sign) {
+  animation: 180ms var(--ease-out) both sign-in;
+}
+
+@keyframes sign-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes sign-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .topbar {
+    padding: 0 var(--s-4);
+  }
+  .band {
+    grid-template-columns: auto auto auto 1fr;
+    padding: var(--s-2) var(--s-4);
+  }
+  .band-act {
+    font-size: var(--fs-30);
+    min-height: 60px;
+  }
+  .band-act .inset {
+    width: 52px;
+    height: 52px;
+  }
+  .band-sign {
+    display: none;
+  }
+  .band-type {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 599px) {
+  .topbar-title,
+  .narrow-hide {
+    display: none;
+  }
+  .topbar {
+    gap: var(--s-2);
+  }
+  .band-act {
+    font-size: var(--fs-24);
+    gap: var(--s-2);
+    padding-right: var(--s-2);
+  }
+  .band-act .inset {
+    width: 44px;
+    height: 44px;
+  }
+  .band-rule {
+    margin: 0 var(--s-1);
+  }
+  .band-type-label {
+    display: none;
+  }
+}
+
+/* Text that only screen readers get on narrow screens, where the visible label is hidden. */
+.narrow-only {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .narrow-only {
+    display: inline;
+  }
+}

@@ -20,6 +20,10 @@ web/.firebase/
 web/.env.local
 web/.env.*.local
 
+# --- Design tooling ---
+# Third-party catalog images used only as a local craft reference; never ship them.
+.impeccable/reference/
+
 # --- Secrets and local state ---
 .env
 *.pem

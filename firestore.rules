@@ -1,0 +1,35 @@
+rules_version = '2';
+
+// Shared boards ("Send to my phone"). A share holds only handout vocabulary, never the visit log.
+// - create once under a random 6-character code; codes can't be overwritten, updated or deleted
+// - read by exact code only (no listing), and only until it expires
+// - expired shares are unreadable by rule (a TTL deletion policy needs a billing account)
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function validCode(code) {
+      return code.matches('^[ACDEFGHJKMNPQRTUVWXY34679]{6}$');
+    }
+
+    match /shares/{code} {
+      allow get: if validCode(code) && resource.data.expiresAt > request.time;
+
+      allow create: if validCode(code)
+        && request.resource.data.keys().hasOnly(['boardJson', 'createdAt', 'expiresAt', 'v'])
+        && request.resource.data.keys().hasAll(['boardJson', 'createdAt', 'expiresAt', 'v'])
+        && request.resource.data.v == 1
+        && request.resource.data.boardJson is string
+        && request.resource.data.boardJson.size() > 20
+        && request.resource.data.boardJson.size() <= 20000
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt <= request.time + duration.value(48, 'h');
+
+      allow list, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

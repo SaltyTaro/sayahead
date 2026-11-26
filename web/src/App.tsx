@@ -1,9 +1,58 @@
-// Placeholder shell; the prepare and room flows land in milestone M3 (docs/PLAN.md).
+import { useEffect, useRef } from 'react';
+import { refreshDevice } from './ai/device';
+import { loadVisits, useVisits } from './data/visits';
+import { match, usePath } from './router';
+import { Diagnostics } from './routes/Diagnostics';
+import { Home } from './routes/Home';
+import { LogPage } from './routes/LogPage';
+import { NotFound } from './routes/NotFound';
+import { Prepare } from './routes/Prepare';
+import { Review } from './routes/Review';
+import { Room } from './routes/Room';
+
+function useRoute(path: string): { screen: React.ReactNode; title: string } {
+  const { visits } = useVisits();
+  const titleOf = (id: string) => visits.find((v) => v.id === id)?.title ?? 'Visit';
+  let params: Record<string, string> | null;
+  if (path === '/') return { screen: <Home />, title: '' };
+  if (path === '/prepare') return { screen: <Prepare />, title: 'Prepare a visit' };
+  if (path === '/diagnostics') return { screen: <Diagnostics />, title: 'Diagnostics' };
+  if ((params = match('/visit/:id/room', path))) return { screen: <Room visitId={params.id} />, title: titleOf(params.id) };
+  if ((params = match('/visit/:id/review', path)))
+    return { screen: <Review visitId={params.id} />, title: `Review: ${titleOf(params.id)}` };
+  if ((params = match('/visit/:id/log', path))) return { screen: <LogPage visitId={params.id} />, title: `What I said: ${titleOf(params.id)}` };
+  return { screen: <NotFound />, title: 'Not found' };
+}
+
 export function App() {
+  const path = usePath();
+  const { screen, title } = useRoute(path);
+  const first = useRef(true);
+
+  useEffect(() => {
+    void loadVisits();
+    void refreshDevice();
+  }, []);
+
+  useEffect(() => {
+    document.title = title ? `${title} · SayAhead` : 'SayAhead';
+  }, [title]);
+
+  // Move focus to the new page so screen readers announce it; not on the first load.
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    document.getElementById('main')?.focus({ preventScroll: true });
+  }, [path]);
+
   return (
-    <main style={{ fontFamily: 'system-ui, sans-serif', padding: 24 }}>
-      <h1>SayAhead</h1>
-      <p>Web app scaffold. See docs/PLAN.md.</p>
-    </main>
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      {screen}
+    </>
   );
 }
