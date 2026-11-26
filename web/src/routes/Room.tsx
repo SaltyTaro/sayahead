@@ -135,7 +135,7 @@ function RoomScreen({ visit }: { visit: Visit }) {
   const draft = async () => {
     if (!hasMessage || composing) return;
     const mine = ++generation.current;
-    setAnnouncement('Drafting');
+    setAnnouncement('');
     resign(() => {
       setComposing(true);
       setOutcome(null);
@@ -517,10 +517,10 @@ function BoardPane({
                       href={`${pdfUrl}#page=${topic.pages[0]}`}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`Open the handout at page ${topic.pages[0]} (new tab)`}
                     >
                       <FileText weight="fill" aria-hidden="true" />
                       p. {topic.pages.join(', ')}
+                      <span className="sr-only">: open the handout at this page (new tab)</span>
                     </a>
                   ) : (
                     <span className="muted">p. {topic.pages.join(', ')}</span>

@@ -338,33 +338,30 @@
 
 /* Visit log: a departures board of what you said. */
 .log {
-  list-style: none;
-  padding: 0;
+  width: 100%;
+  border-collapse: collapse;
   border-top: 3px solid var(--ink);
 }
 
-.log-head,
-.log-row {
-  display: grid;
-  grid-template-columns: 84px minmax(0, 1fr) minmax(0, 220px);
-  gap: var(--s-4);
-  padding: var(--s-3) var(--s-2);
-  align-items: baseline;
-}
-
-.log-head {
-  background: var(--frame);
-  color: #fff;
+.log th {
+  padding: var(--s-3) var(--s-3);
+  text-align: left;
   font-size: var(--fs-15);
   font-weight: 700;
+  color: #fff;
+  background: var(--frame);
 }
 
-.log-row {
-  border-bottom: 1px solid var(--line);
+.log td {
+  padding: var(--s-3);
+  vertical-align: baseline;
   background: var(--panel);
+  border-bottom: 1px solid var(--line);
 }
 
 .log-time {
+  width: 96px;
+  white-space: nowrap;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -374,6 +371,7 @@
 }
 
 .log-how {
+  width: 240px;
   font-size: var(--fs-15);
   color: var(--muted);
 }
@@ -466,12 +464,8 @@
   .hear-row .select {
     grid-row: 2;
   }
-  .log-head,
-  .log-row {
-    grid-template-columns: 64px minmax(0, 1fr);
-  }
   .log-how {
-    grid-column: 2;
+    width: auto;
   }
 }
 

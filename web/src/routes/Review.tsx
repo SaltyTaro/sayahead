@@ -88,6 +88,7 @@ function ReviewScreen({ visit }: { visit: Visit }) {
         </Link>
       </TopBar>
       <main id="main" tabIndex={-1} className="page">
+        <h1 className="sr-only">Review your board: {board.title || 'Clinic visit'}</h1>
         <div className="review">
           <div className="review-main">
             <div className="field">

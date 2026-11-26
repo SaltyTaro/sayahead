@@ -6,6 +6,10 @@ import Foundation
 public enum BoardNormalizer {
     public struct Invalid: Error, CustomStringConvertible, Equatable {
         public let description: String
+
+        public init(description: String) {
+            self.description = description
+        }
     }
 
     static let limits = (title: 60, label: 40, gloss: 140, word: 40, question: 90, phrase: 100)

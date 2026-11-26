@@ -283,3 +283,20 @@
     display: inline;
   }
 }
+
+/* Zoomed in or a short window: only the band (Stop, Wait) stays pinned, the top bar scrolls away. */
+@media (max-height: 560px) {
+  .topbar {
+    position: static;
+  }
+  .band {
+    top: 0;
+  }
+  .composer {
+    top: var(--band-h);
+    height: calc(100dvh - var(--band-h));
+  }
+  html {
+    scroll-padding-top: calc(var(--band-h) + var(--s-4));
+  }
+}

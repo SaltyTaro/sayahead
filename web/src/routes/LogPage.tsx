@@ -92,28 +92,25 @@ export function LogPage({ visitId }: { visitId: string }) {
         {entries.length === 0 ? (
           <p className="muted">Nothing yet. What you say in the room appears here.</p>
         ) : (
-          <div role="table" aria-label="What I said">
-            <div className="log-head" role="row">
-              <span role="columnheader">Time</span>
-              <span role="columnheader">What you said</span>
-              <span role="columnheader">How</span>
-            </div>
-            <ol className="log">
+          <table className="log">
+            <caption className="sr-only">What I said, oldest first</caption>
+            <thead>
+              <tr>
+                <th scope="col">Time</th>
+                <th scope="col">What you said</th>
+                <th scope="col">How</th>
+              </tr>
+            </thead>
+            <tbody>
               {entries.map((entry) => (
-                <li className="log-row" key={entry.id} role="row">
-                  <span className="log-time" role="cell">
-                    {clockTime(entry.at)}
-                  </span>
-                  <span className="log-text" role="cell">
-                    {entry.text}
-                  </span>
-                  <span className="log-how" role="cell">
-                    {how(entry)}
-                  </span>
-                </li>
+                <tr key={entry.id}>
+                  <td className="log-time">{clockTime(entry.at)}</td>
+                  <td className="log-text">{entry.text}</td>
+                  <td className="log-how">{how(entry)}</td>
+                </tr>
               ))}
-            </ol>
-          </div>
+            </tbody>
+          </table>
         )}
 
         <section className="section" aria-labelledby="recap-h">
