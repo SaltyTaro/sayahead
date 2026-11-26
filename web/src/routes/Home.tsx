@@ -134,7 +134,7 @@ function VisitRow({ visit }: { visit: Visit }) {
   return (
     <li className="visit-row">
       <div>
-        <h3>{visit.title}</h3>
+        <h3>{visit.title.replace(/-/g, '‑')}</h3>
         <p className="visit-meta">
           {origin(visit)} · {plural(visit.board.topics.length, 'topic')}
         </p>

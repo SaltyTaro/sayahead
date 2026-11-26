@@ -8,15 +8,17 @@ export function SignBand({
   onStop,
   onWait,
   onType,
+  saying = false,
   children,
 }: {
+  saying?: boolean;
   onStop: () => void;
   onWait: () => void;
   onType?: () => void;
   children?: ReactNode;
 }) {
   return (
-    <section className="band" aria-label="Stop, Wait and what is happening now">
+    <section className={saying ? 'band band-saying' : 'band'} aria-label="Stop, Wait and what is happening now">
       <button type="button" className="band-act" onClick={onStop}>
         <Inset icon={HandPalm} size="lg" />
         Stop
@@ -28,7 +30,7 @@ export function SignBand({
         Wait
         <span className="sr-only">: says “Please wait. I’m typing.” now</span>
       </button>
-      <div className="band-sign" aria-live="polite">
+      <div className="band-sign" aria-live={saying ? 'off' : 'polite'}>
         {children}
       </div>
       {onType && (

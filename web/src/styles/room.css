@@ -40,8 +40,12 @@
 }
 
 .message-empty {
-  color: var(--muted);
-  font-size: var(--fs-18);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: var(--fs-24);
+  font-weight: 500;
+  line-height: 1.2;
 }
 
 .chip {
@@ -210,10 +214,17 @@
 .board-section h2 {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--s-3);
   margin-bottom: var(--s-3);
-  font-size: var(--fs-18);
+  padding-bottom: var(--s-2);
+  font-size: var(--fs-24);
   font-weight: 700;
+  border-bottom: 3px solid var(--ink);
+}
+
+.board-section h2 .inset {
+  width: 48px;
+  height: 48px;
 }
 
 .tiles {
@@ -232,7 +243,7 @@
   color: var(--ink);
   text-align: left;
   background: var(--panel);
-  border: 2px solid var(--line);
+  border: 2px solid var(--line-strong);
   border-radius: var(--radius);
   cursor: pointer;
   touch-action: manipulation;
@@ -282,7 +293,7 @@
   gap: var(--s-3);
   padding: var(--s-4);
   background: var(--panel);
-  border: 2px solid var(--line);
+  border: 2px solid var(--line-strong);
 }
 
 .topic-head {
@@ -340,9 +351,9 @@
 
 .say-text {
   width: 100%;
-  min-height: 46vh;
+  min-height: 30vh;
   padding: var(--s-4) var(--s-5);
-  font: 600 clamp(2rem, 3.6vw, 4rem) / 1.15 var(--font);
+  font: 500 var(--fs-30) / 1.25 var(--font);
   letter-spacing: -0.01em;
   background: #fff;
   border: 3px solid var(--ink);
@@ -388,6 +399,9 @@
   .heard-plate {
     display: flex;
   }
+  .message-empty .inset svg {
+    transform: rotate(90deg);
+  }
   .board {
     padding: var(--s-4) var(--s-4) 120px;
   }
@@ -423,7 +437,10 @@
 
 @media (max-width: 599px) {
   .compose-actions {
-    grid-template-columns: 1fr 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .compose-actions > .btn:first-child {
+    grid-column: 1 / -1;
   }
   .draft {
     font-size: var(--fs-21);

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  ArrowRight,
   ChatCircleText,
   CheckCircle,
   Cloud,
@@ -87,6 +88,7 @@ function RoomScreen({ visit }: { visit: Visit }) {
   const [composing, setComposing] = useState(false);
   const [saying, setSaying] = useState<Saying | null>(null);
   const [showing, setShowing] = useState<string | null>(null);
+  const [sayText, setSayText] = useState('');
   const [lastSaid, setLastSaid] = useState('');
   const [announcement, setAnnouncement] = useState('');
   const generation = useRef(0);
@@ -173,7 +175,10 @@ function RoomScreen({ visit }: { visit: Visit }) {
 
   const openSay = (text: string, how: How, source?: Source) => {
     stopSpeaking();
-    resign(() => setSaying({ text, original: text, how, source }));
+    resign(() => {
+      setSaying({ text, original: text, how, source });
+      setSayText(text);
+    });
     window.scrollTo(0, 0);
   };
 
@@ -204,10 +209,7 @@ function RoomScreen({ visit }: { visit: Visit }) {
     if (saying) {
       return (
         <>
-          <Inset icon={SpeakerHigh} />
-          <span className="band-sign-text">
-            Check your words, then <b>Speak</b> or <b>Show</b>.
-          </span>
+          <span className="band-sign-text band-say-text">{sayText.trim() || '…'}</span>
         </>
       );
     }
@@ -258,7 +260,7 @@ function RoomScreen({ visit }: { visit: Visit }) {
           <span className="narrow-hide">What I said</span>
         </Link>
       </TopBar>
-      <SignBand onStop={() => immediate('stop')} onWait={() => immediate('wait')} onType={focusTyping}>
+      <SignBand saying={Boolean(saying)} onStop={() => immediate('stop')} onWait={() => immediate('wait')} onType={focusTyping}>
         {sign}
       </SignBand>
       <p className="sr-only" aria-live="polite">
@@ -267,7 +269,7 @@ function RoomScreen({ visit }: { visit: Visit }) {
       <main id="main" tabIndex={-1} className="room">
         <h1 className="sr-only">{board.title}: in the room</h1>
         {saying ? (
-          <SayPanel saying={saying} onSpeak={sayNow} onShow={showNow} onBack={() => resign(() => setSaying(null))} />
+          <SayPanel saying={saying} text={sayText} onText={setSayText} onSpeak={sayNow} onShow={showNow} onBack={() => resign(() => setSaying(null))} />
         ) : (
           <>
             <section className="composer" ref={composerRef} aria-label="Your message">
@@ -281,7 +283,10 @@ function RoomScreen({ visit }: { visit: Visit }) {
               )}
               <div className="message" aria-label="Your tiles, in order" role="group">
                 {chosen.length === 0 ? (
-                  <p className="message-empty">Your tiles appear here, in the order you tap them.</p>
+                  <p className="message-empty">
+                    <Inset icon={ArrowRight} />
+                    <span>Tap what staff said, or what you mean. Your tiles line up here.</span>
+                  </p>
                 ) : (
                   chosen.map((item) => (
                     <span key={keyOf(item)} className={`chip${isRefusal(item) ? ' chip-refusal' : ''}`}>
@@ -545,16 +550,19 @@ function BoardPane({
 
 function SayPanel({
   saying,
+  text,
+  onText,
   onSpeak,
   onShow,
   onBack,
 }: {
   saying: Saying;
+  text: string;
+  onText: (text: string) => void;
   onSpeak: (text: string) => void;
   onShow: (text: string) => void;
   onBack: () => void;
 }) {
-  const [text, setText] = useState(saying.text);
   const ref = useRef<HTMLTextAreaElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -576,12 +584,12 @@ function SayPanel({
           ref={ref}
           className="say-text"
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => onText(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Escape') onBack();
           }}
         />
-        <p className="muted">You can change the words before you speak or show them.</p>
+        <p className="muted">The band above shows your words as they will be spoken. Change them here first if you need to.</p>
       </div>
       <div className="say-rail">
         <button type="button" className="btn btn-ink" disabled={!text.trim()} onClick={() => onSpeak(text.trim())}>

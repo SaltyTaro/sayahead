@@ -54,7 +54,7 @@ says what you can do now: Stop, Wait, and the current decision point. Refuses: t
 rounded-card clinic app, and the children's symbol grid.
 
 OWN-WORLD:
-- **Colour:** sign yellow `#FFCC00` only for the band, the selected state and Show text. Sign
+- **Colour:** sign yellow `#FFCC00` only for the band, the selected state, Show text, and the one primary action per screen (wayfinding: follow the yellow into the room). Status insets are white on the black top bar. Sign
   black `#111111` insets carry white Phosphor-fill pictograms. A calm `#F1F1EE` ground with
   white panels. Square corners (2 px at most).
 - **Type:** Hind, sentence case, tabular numerals for times and codes.
