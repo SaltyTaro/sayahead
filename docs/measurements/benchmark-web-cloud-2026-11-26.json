@@ -1,0 +1,310 @@
+{
+  "createdAt": "2026-11-26T09:45:14.287Z",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "onDeviceModel": "unavailable",
+  "online": true,
+  "fewestTaps": [
+    {
+      "id": "m01",
+      "want": "Not yet. I'm worried about how loud the 3D scan is.",
+      "tiles": [
+        "not-yet",
+        "3D scan",
+        "noise"
+      ],
+      "sayahead": 6,
+      "typing": 52
+    },
+    {
+      "id": "m02",
+      "want": "That hurts. Is there another way to do this?",
+      "tiles": [
+        "pain",
+        "other-way"
+      ],
+      "sayahead": 5,
+      "typing": 45
+    },
+    {
+      "id": "m03",
+      "want": "I'm scared of the needle.",
+      "tiles": [
+        "scared",
+        "needle"
+      ],
+      "sayahead": 5,
+      "typing": 26
+    },
+    {
+      "id": "m04",
+      "want": "Not yet, I need a short break first.",
+      "tiles": [
+        "not-yet",
+        "break"
+      ],
+      "sayahead": 5,
+      "typing": 37
+    },
+    {
+      "id": "m05",
+      "want": "Can you stop the water spray, please?",
+      "tiles": [
+        "Can you stop the water spray?"
+      ],
+      "sayahead": 4,
+      "typing": 38
+    },
+    {
+      "id": "m06",
+      "want": "How long do I have to stand still?",
+      "tiles": [
+        "how-long",
+        "stand still"
+      ],
+      "sayahead": 5,
+      "typing": 35
+    },
+    {
+      "id": "m07",
+      "want": "Will the injection hurt?",
+      "tiles": [
+        "will-it-hurt",
+        "injection"
+      ],
+      "sayahead": 5,
+      "typing": 25
+    },
+    {
+      "id": "m08",
+      "want": "I don't understand. Why does my wisdom tooth need to come out?",
+      "tiles": [
+        "dont-understand",
+        "why",
+        "Wisdom tooth"
+      ],
+      "sayahead": 6,
+      "typing": 63
+    },
+    {
+      "id": "m09",
+      "want": "I'm not ready to decide about the referral yet.",
+      "tiles": [
+        "not-yet",
+        "referral"
+      ],
+      "sayahead": 5,
+      "typing": 48
+    },
+    {
+      "id": "m10",
+      "want": "Please say that again, more slowly.",
+      "tiles": [
+        "repeat",
+        "slower"
+      ],
+      "sayahead": 5,
+      "typing": 36
+    },
+    {
+      "id": "m11",
+      "want": "How much does the 3D scan cost?",
+      "tiles": [
+        "cost",
+        "3D scan"
+      ],
+      "sayahead": 5,
+      "typing": 32
+    },
+    {
+      "id": "m12",
+      "want": "I feel sick. I need a break.",
+      "tiles": [
+        "sick",
+        "break"
+      ],
+      "sayahead": 5,
+      "typing": 29
+    }
+  ],
+  "timedRuns": [],
+  "composerRuns": [
+    {
+      "route": "only-in-cloud",
+      "messageId": "m01",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 3038,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "Not yet to the 3D scan, because of the noise.",
+        "Not yet, the 3D scan has too much noise."
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m02",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 1587,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "I feel pain, is there another way?",
+        "Pain, is there another way?",
+        "I'm experiencing pain, is there another way?"
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m03",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 1202,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "I am scared of the needle.",
+        "Scared of the needle.",
+        "I'm a little scared about the needle, please."
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m04",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 3628,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "Not yet, I need a break.",
+        "Not yet, need a break.",
+        "Not yet, please, I need a break."
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m05",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 1497,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "Can you stop the water spray?",
+        "Stop the water spray?",
+        "Could you please stop the water spray?"
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m06",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 1282,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "How long do I need to stand still?",
+        "How long? Stand still?",
+        "Could you tell me how long I need to stand still, please?"
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m07",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 1945,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "Will the injection hurt?",
+        "Will it hurt, the injection?",
+        "Could you tell me if the injection will hurt?"
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m08",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 1407,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "I don't understand, why the wisdom tooth?",
+        "I don't understand. Why the wisdom tooth?",
+        "I don't quite understand, could you tell me why about the wisdom tooth?"
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m09",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 1411,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "Not yet to the referral.",
+        "Not yet, referral.",
+        "Not yet on the referral, please."
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m10",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 1312,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "Say that again slower, please.",
+        "Say again, slower."
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m11",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 1568,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "What is the cost of the 3D scan?",
+        "Cost of the 3D scan?",
+        "Could you tell me the cost of the 3D scan, please?"
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m12",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 1473,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "I feel sick and need a break.",
+        "Feel sick, need a break.",
+        "I'm sorry, but I feel sick and I need a break."
+      ],
+      "error": null
+    }
+  ]
+}

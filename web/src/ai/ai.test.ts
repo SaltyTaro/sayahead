@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { parseLines } from './lines';
+import { plainReason } from './errors';
 import { countPdfPages, normalizeBoard } from './board';
 import { failureText, hiddenDrafts, passingDrafts, type ComposeOutcome } from './composer';
 import { resources } from '../resources';
@@ -100,5 +101,24 @@ describe('outcome helpers', () => {
     expect(hidden.map((d) => d.text)).toEqual(['Okay.', 'How loud is it?']);
     expect(failureText(hidden[0].failures[0])).toBe('left out “Not yet”');
     expect(failureText(hidden[1].failures[0])).toBe('added a question you didn’t ask');
+  });
+});
+
+describe('plainReason', () => {
+  const fetchError = (status: string) =>
+    Object.assign(new Error(`AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/models/x:generateContent: ${status}`), {
+      code: 'fetch-error',
+    });
+
+  it('names a quota error as busy, not as a network failure', () => {
+    expect(plainReason(fetchError('[429 ] You exceeded your current quota'))).toMatch(/busy/);
+  });
+
+  it('names App Check failures before the generic fetch case', () => {
+    expect(plainReason(fetchError('[403 ] App Check token is invalid'))).toMatch(/App Check/);
+  });
+
+  it('falls back to a network failure for other fetch errors', () => {
+    expect(plainReason(fetchError('[503 ] Service Unavailable'))).toBe('the network request failed');
   });
 });

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { refreshDevice } from './ai/device';
-import { loadVisits, useVisits } from './data/visits';
+import { loadVisits, SAMPLE_ID, useVisits } from './data/visits';
 import { match, usePath } from './router';
+import { Benchmark } from './routes/Benchmark';
 import { Diagnostics } from './routes/Diagnostics';
 import { Home } from './routes/Home';
 import { LogPage } from './routes/LogPage';
@@ -17,6 +18,9 @@ function useRoute(path: string): { screen: React.ReactNode; title: string } {
   if (path === '/') return { screen: <Home />, title: '' };
   if (path === '/prepare') return { screen: <Prepare />, title: 'Prepare a visit' };
   if (path === '/diagnostics') return { screen: <Diagnostics />, title: 'Diagnostics' };
+  if (path === '/benchmark') return { screen: <Benchmark />, title: 'Benchmark' };
+  if ((params = match('/benchmark/:id', path)))
+    return { screen: <Room visitId={SAMPLE_ID} benchId={params.id} />, title: `Benchmark ${params.id.replace(/^m0?/, 'message ')}` };
   if ((params = match('/visit/:id/room', path))) return { screen: <Room visitId={params.id} />, title: titleOf(params.id) };
   if ((params = match('/visit/:id/review', path)))
     return { screen: <Review visitId={params.id} />, title: `Review: ${titleOf(params.id)}` };

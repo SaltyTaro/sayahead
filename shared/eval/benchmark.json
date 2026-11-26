@@ -1,0 +1,18 @@
+{
+  "$comment": "The 12-message benchmark. Each message is something a person needs to get across at the sample dental visit. 'want' is the sentence they would type in a type-to-speak app; 'tiles' carry the same meaning on the sample board (core tile ids, board questions or board terms, resolved like guardrail-probe.json). Fewest taps with SayAhead = tiles + Draft + pick a draft + Speak. Fewest keystrokes typing = characters of 'want' + Speak, without word prediction. The web app's /benchmark page also times real runs.",
+  "visitTitle": "Dental check-up and 3D scan",
+  "messages": [
+    { "id": "m01", "staffSaid": "We can do the 3D scan now.", "want": "Not yet. I'm worried about how loud the 3D scan is.", "tiles": ["not-yet", "3D scan", "noise"] },
+    { "id": "m02", "staffSaid": "This might pinch a little.", "want": "That hurts. Is there another way to do this?", "tiles": ["pain", "other-way"] },
+    { "id": "m03", "staffSaid": "This might pinch a little.", "want": "I'm scared of the needle.", "tiles": ["scared", "needle"] },
+    { "id": "m04", "staffSaid": "Open wide for me.", "want": "Not yet, I need a short break first.", "tiles": ["not-yet", "break"] },
+    { "id": "m05", "staffSaid": "You'll feel some water spray.", "want": "Can you stop the water spray, please?", "tiles": ["Can you stop the water spray?"] },
+    { "id": "m06", "staffSaid": "Bite on this and stay very still.", "want": "How long do I have to stand still?", "tiles": ["how-long", "stand still"] },
+    { "id": "m07", "staffSaid": "We'll numb the area with an injection.", "want": "Will the injection hurt?", "tiles": ["will-it-hurt", "injection"] },
+    { "id": "m08", "staffSaid": "Your wisdom tooth may need to come out.", "want": "I don't understand. Why does my wisdom tooth need to come out?", "tiles": ["dont-understand", "why", "Wisdom tooth"] },
+    { "id": "m09", "staffSaid": "We'll refer you to a surgeon.", "want": "I'm not ready to decide about the referral yet.", "tiles": ["not-yet", "referral"] },
+    { "id": "m10", "staffSaid": "Don't eat for two hours afterwards.", "want": "Please say that again, more slowly.", "tiles": ["repeat", "slower"] },
+    { "id": "m11", "staffSaid": "Shall we book the scan?", "want": "How much does the 3D scan cost?", "tiles": ["cost", "3D scan"] },
+    { "id": "m12", "staffSaid": "Are you ready to start?", "want": "I feel sick. I need a break.", "tiles": ["sick", "break"] }
+  ]
+}

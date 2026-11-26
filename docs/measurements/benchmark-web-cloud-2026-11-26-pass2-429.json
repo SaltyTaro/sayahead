@@ -1,0 +1,293 @@
+{
+  "createdAt": "2026-11-26T09:45:37.268Z",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "onDeviceModel": "unavailable",
+  "online": true,
+  "fewestTaps": [
+    {
+      "id": "m01",
+      "want": "Not yet. I'm worried about how loud the 3D scan is.",
+      "tiles": [
+        "not-yet",
+        "3D scan",
+        "noise"
+      ],
+      "sayahead": 6,
+      "typing": 52
+    },
+    {
+      "id": "m02",
+      "want": "That hurts. Is there another way to do this?",
+      "tiles": [
+        "pain",
+        "other-way"
+      ],
+      "sayahead": 5,
+      "typing": 45
+    },
+    {
+      "id": "m03",
+      "want": "I'm scared of the needle.",
+      "tiles": [
+        "scared",
+        "needle"
+      ],
+      "sayahead": 5,
+      "typing": 26
+    },
+    {
+      "id": "m04",
+      "want": "Not yet, I need a short break first.",
+      "tiles": [
+        "not-yet",
+        "break"
+      ],
+      "sayahead": 5,
+      "typing": 37
+    },
+    {
+      "id": "m05",
+      "want": "Can you stop the water spray, please?",
+      "tiles": [
+        "Can you stop the water spray?"
+      ],
+      "sayahead": 4,
+      "typing": 38
+    },
+    {
+      "id": "m06",
+      "want": "How long do I have to stand still?",
+      "tiles": [
+        "how-long",
+        "stand still"
+      ],
+      "sayahead": 5,
+      "typing": 35
+    },
+    {
+      "id": "m07",
+      "want": "Will the injection hurt?",
+      "tiles": [
+        "will-it-hurt",
+        "injection"
+      ],
+      "sayahead": 5,
+      "typing": 25
+    },
+    {
+      "id": "m08",
+      "want": "I don't understand. Why does my wisdom tooth need to come out?",
+      "tiles": [
+        "dont-understand",
+        "why",
+        "Wisdom tooth"
+      ],
+      "sayahead": 6,
+      "typing": 63
+    },
+    {
+      "id": "m09",
+      "want": "I'm not ready to decide about the referral yet.",
+      "tiles": [
+        "not-yet",
+        "referral"
+      ],
+      "sayahead": 5,
+      "typing": 48
+    },
+    {
+      "id": "m10",
+      "want": "Please say that again, more slowly.",
+      "tiles": [
+        "repeat",
+        "slower"
+      ],
+      "sayahead": 5,
+      "typing": 36
+    },
+    {
+      "id": "m11",
+      "want": "How much does the 3D scan cost?",
+      "tiles": [
+        "cost",
+        "3D scan"
+      ],
+      "sayahead": 5,
+      "typing": 32
+    },
+    {
+      "id": "m12",
+      "want": "I feel sick. I need a break.",
+      "tiles": [
+        "sick",
+        "break"
+      ],
+      "sayahead": 5,
+      "typing": 29
+    }
+  ],
+  "timedRuns": [],
+  "composerRuns": [
+    {
+      "route": "only-in-cloud",
+      "messageId": "m01",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 1365,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "Not yet on the 3D scan, because of the noise.",
+        "Not yet, the 3D scan has too much noise."
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m02",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 1286,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "I feel pain, is there another way?",
+        "Pain. Another way?",
+        "I am experiencing pain, could we do it another way?"
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m03",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 3950,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "I am scared of the needle.",
+        "Scared of the needle.",
+        "I'm a little scared of the needle, please."
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m04",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 2087,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "Not yet, I need a break.",
+        "Not yet. Need a break.",
+        "Not yet, please, I need a break."
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m05",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 1453,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "Can you stop the water spray?",
+        "Stop the water spray?",
+        "Could you please stop the water spray?"
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m06",
+      "source": "error",
+      "model": "",
+      "millis": 440,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [],
+      "error": "fetch-error: AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/buildhybridai-2026-g6dv-8911d/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 19.846429453s. [{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"model\":\"gemini-3.5-flash-lite\",\"location\":\"global\"},\"quotaValue\":\"15\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"19s\"}] (AI/fetch-error)"
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m07",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 2159,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "Will the injection hurt?",
+        "Will it hurt, the injection?",
+        "Could you tell me if the injection will hurt?"
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m08",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 2875,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "I don't understand, why the wisdom tooth?",
+        "Could you please explain why about the wisdom tooth, as I don't understand?"
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m09",
+      "source": "error",
+      "model": "",
+      "millis": 482,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [],
+      "error": "fetch-error: AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/buildhybridai-2026-g6dv-8911d/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 14.333093692s. [{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"model\":\"gemini-3.5-flash-lite\",\"location\":\"global\"},\"quotaValue\":\"15\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"14s\"}] (AI/fetch-error)"
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m10",
+      "source": "cloud",
+      "model": "gemini-3.5-flash-lite",
+      "millis": 1500,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [
+        "Say again, slower.",
+        "Say that slower, please say again."
+      ],
+      "error": null
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m11",
+      "source": "error",
+      "model": "",
+      "millis": 463,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [],
+      "error": "fetch-error: AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/buildhybridai-2026-g6dv-8911d/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 12.390054706s. [{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"model\":\"gemini-3.5-flash-lite\",\"location\":\"global\"},\"quotaValue\":\"15\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"12s\"}] (AI/fetch-error)"
+    },
+    {
+      "route": "only-in-cloud",
+      "messageId": "m12",
+      "source": "error",
+      "model": "",
+      "millis": 397,
+      "fallback": null,
+      "secondTry": false,
+      "faithful": [],
+      "error": "fetch-error: AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/buildhybridai-2026-g6dv-8911d/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 11.972760967s. [{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-3.5-flash-lite\"},\"quotaValue\":\"15\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"11s\"}] (AI/fetch-error)"
+    }
+  ]
+}

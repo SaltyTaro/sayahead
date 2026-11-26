@@ -479,3 +479,225 @@
     font-size: var(--fs-30);
   }
 }
+
+/* Benchmark. The fewest-taps table reads like a departures board: figures on black, SayAhead in sign
+   yellow. */
+.bench-board {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--on-frame);
+  background: var(--frame);
+  font-variant-numeric: tabular-nums;
+}
+
+.bench-board th,
+.bench-board td {
+  padding: var(--s-3) var(--s-4);
+  text-align: left;
+  vertical-align: baseline;
+  border-bottom: 1px solid var(--frame-2);
+}
+
+.bench-board thead th {
+  font-size: var(--fs-15);
+  font-weight: 700;
+  color: var(--on-frame-muted);
+  border-bottom: 2px solid var(--frame-line);
+}
+
+.bench-board .bench-n {
+  width: 56px;
+  font-size: var(--fs-21);
+  font-weight: 700;
+  color: var(--sign);
+}
+
+.bench-want {
+  display: block;
+  font-size: var(--fs-18);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.bench-staff {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-15);
+  color: var(--on-frame-muted);
+}
+
+.bench-tiles {
+  font-size: var(--fs-15);
+  color: var(--on-frame-muted);
+}
+
+.bench-board .bench-count {
+  width: 112px;
+  text-align: right;
+  font-size: var(--fs-24);
+  font-weight: 700;
+}
+
+.bench-board thead .bench-count {
+  font-size: var(--fs-15);
+}
+
+.bench-board .bench-count-sign {
+  color: var(--sign);
+}
+
+.bench-board tfoot th,
+.bench-board tfoot td {
+  border-top: 3px solid var(--on-frame);
+  border-bottom: 0;
+}
+
+.bench-board tfoot .bench-total-label {
+  font-size: var(--fs-21);
+  font-weight: 700;
+  color: var(--on-frame);
+}
+
+.bench-board tfoot .bench-count {
+  font-size: var(--fs-30);
+}
+
+.bench-result {
+  max-width: 62ch;
+  font-size: var(--fs-21);
+}
+
+.table-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.bench-runs {
+  min-width: 600px;
+}
+
+.bench-runs td {
+  vertical-align: top;
+}
+
+.bench-runs td.log-time {
+  width: 56px;
+}
+
+.bench-run-want {
+  font-size: var(--fs-18);
+}
+
+.bench-run {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.bench-run-result {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-18);
+}
+
+.bench-run-result b {
+  font-size: var(--fs-21);
+}
+
+.bench-run-how {
+  font-size: var(--fs-15);
+  color: var(--muted);
+}
+
+.bench-runs tfoot th,
+.bench-runs tfoot td {
+  padding: var(--s-3);
+  font-weight: 700;
+  border-top: 3px solid var(--ink);
+}
+
+.bench-runs tfoot td {
+  font-size: var(--fs-21);
+  color: var(--sign);
+  background: var(--frame);
+  border-bottom: 0;
+}
+
+.bench-runs .bench-type-row td {
+  padding: var(--s-3);
+  background: var(--panel-2);
+}
+
+.bench-type {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--panel);
+  border: 3px solid var(--ink);
+}
+
+.bench-type-task {
+  font-size: var(--fs-21);
+}
+
+.bench-typed {
+  min-height: 96px;
+  font-size: var(--fs-24);
+}
+
+.bench-type-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.bench-clock {
+  font-size: var(--fs-21);
+  font-weight: 700;
+}
+
+.bench-details summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bench-details[open] summary {
+  margin-bottom: var(--s-2);
+}
+
+@media (max-width: 599px) {
+  .bench-board th,
+  .bench-board td {
+    padding: var(--s-3) var(--s-2);
+  }
+  .bench-board .bench-n {
+    width: 36px;
+  }
+  .bench-board .bench-count {
+    width: 72px;
+    font-size: var(--fs-21);
+  }
+  .bench-board tfoot .bench-count {
+    font-size: var(--fs-24);
+  }
+  /* The message text is on the board above; the runs table keeps the number and the two runs. */
+  .bench-runs {
+    min-width: 0;
+  }
+  .bench-runs td,
+  .bench-runs th {
+    padding: var(--s-3) var(--s-2);
+  }
+  .bench-runs td.log-time {
+    width: 44px;
+  }
+}

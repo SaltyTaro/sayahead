@@ -18,6 +18,10 @@ export interface LogEntry {
   edited?: boolean;
   /** Spoken aloud, or only shown on screen. */
   shown?: boolean;
+  /** Taps (and keystrokes) from the first tap of the message to Speak or Show. */
+  taps?: number;
+  /** Time from that first tap to Speak or Show. */
+  millis?: number;
 }
 
 const key = (visitId: string) => `sayahead:log:${visitId}`;

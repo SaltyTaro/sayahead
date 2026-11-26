@@ -49,7 +49,8 @@ Measured on the iPhone 16 on 2026-11-21: warm cloud calls took 1.7–2.4 s and o
   Hosted on Firebase Hosting. The flow is to prepare the board on a laptop and use it on the phone,
   and the composer also works on the laptop.
 - **Sync (web to phone):** the person shares a board with a 6-character code. The board goes into
-  Firestore under anonymous Auth and expires after 48 hours. It holds only the handout vocabulary,
+  Firestore and expires after 48 hours. There is no sign-in: App Check and the rules (create once,
+  read by exact code, no listing, no updates) protect it. It holds only the handout vocabulary,
   never the visit log.
 
 ## Repository layout
@@ -81,6 +82,27 @@ tested against the same vectors in `shared/eval/guard-cases.json`.
 | Wed Nov 26 – Thu Nov 27 | M4 Depth | On-device-only visit recap, visit log, benchmark mode (taps and time for 12 messages), polish. **Re-sideload by Nov 27** (free-ID signing expires). |
 | Fri Nov 28 – Sun Nov 29 | M5 Ship | README, architecture diagram, demo script, recording, Devpost text. |
 | **Mon Nov 30 AM** | Submit | Repo public, video on YouTube early (processing takes hours), submit well before 2 PM PT. |
+
+### Status on 2026-11-26
+
+- **M0 to M2 done.** The iOS room and prepare flows are built. The IPA from CI run 45789544432 is
+  waiting to be sideloaded.
+- **M3 web done, except hosting.**
+  - Built: room, prepare, review, share code, log, recap, diagnostics and the PWA.
+  - Checked: axe reports 0 violations.
+  - Hosting waits for an OK, because the URL is public.
+- **M4 done.**
+  - Both platforms: visit log and on-device-only recap.
+  - Web: the 12-message benchmark at `/benchmark` (`shared/eval/benchmark.json`), and taps and time
+    in every log entry.
+- **Open:**
+  - Gemini Nano timings in desktop Chrome.
+  - Re-sideload before Nov 27.
+  - App Check enforcement.
+  - Hosting deploy.
+  - M5 (video, Devpost).
+- **Risk found:** the free tier rate-limits the cloud model (HTTP 429 after about 50 calls in two
+  minutes). See the risk table.
 
 ## Demo shape (3 minutes, only the first 3 are judged)
 
@@ -117,3 +139,4 @@ tested against the same vectors in `shared/eval/guard-cases.json`.
 | Free-ID signing expires about Nov 27 | Known | Re-sideload on Nov 27, before recording |
 | Gemini Nano not ready in a judge's Chrome | Expected | Hybrid falls back to the cloud, and the web app explains how to enable on-device |
 | Scope creep | Ongoing | Every milestone ends in something demoable. M4 is cut first if time runs short |
+| Cloud quota during judging (billing is off, so the free tier applies) | **Seen on 2026-11-26:** 429 after about 50 calls in 2 minutes | The person sees "the cloud model is busy right now" and the tiles-only sentence. Turn on billing (Blaze) for the judging window if the user agrees |

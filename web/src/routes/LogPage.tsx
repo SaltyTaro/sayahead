@@ -5,7 +5,7 @@ import { deviceReady, useDevice } from '../ai/device';
 import { makeRecap, type Recap } from '../ai/recap';
 import { clearLog, loadLog, useLog, type LogEntry } from '../data/log';
 import { useVisit } from '../data/visits';
-import { clockTime, seconds } from '../lib/format';
+import { clockTime, plural, seconds } from '../lib/format';
 import { resign } from '../lib/resign';
 import { AiStatus, Inset, TopBar } from '../ui/parts';
 import { SignBand } from '../ui/SignBand';
@@ -30,6 +30,7 @@ function how(entry: LogEntry): string {
   }
   if (entry.edited) parts.push('edited');
   if (entry.shown) parts.push('shown on screen');
+  if (entry.taps && entry.millis !== undefined) parts.push(`${plural(entry.taps, 'tap')} in ${seconds(entry.millis)}`);
   return parts.join(' · ');
 }
 

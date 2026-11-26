@@ -17,11 +17,15 @@ import {
   Question,
   Signpost,
   SpeakerHigh,
+  Timer,
   Trash,
   WarningCircle,
   X,
 } from '@phosphor-icons/react';
 import { compose, failureText, hiddenDrafts, passingDrafts, type ComposeOutcome, type Source } from '../ai/composer';
+import { benchMessage, benchmark, messageNumber, type BenchMessage } from '../bench/benchmark';
+import { useTapMeter, type Reading } from '../bench/meter';
+import { addTrial } from '../bench/trials';
 import { plainReason } from '../ai/errors';
 import { useDevice } from '../ai/device';
 import { addLog, loadLog, type How } from '../data/log';
@@ -50,14 +54,16 @@ const keyOf = (item: ChosenItem) => (item.type === 'core' ? `core:${item.tile.id
 
 const isRefusal = (item: ChosenItem) => item.type === 'core' && item.tile.polarity === 'negative';
 
-export function Room({ visitId }: { visitId: string }) {
+/** The room for a visit; with benchId, the sample room running one timed benchmark message. */
+export function Room({ visitId, benchId }: { visitId: string; benchId?: string }) {
   const { loaded, visit } = useVisit(visitId);
+  const bench = benchId ? benchMessage(benchId) : undefined;
   useEffect(() => {
     void loadLog(visitId);
   }, [visitId]);
   if (!loaded) return null;
-  if (!visit) return <NotFound />;
-  return <RoomScreen visit={visit} />;
+  if (!visit || (benchId && !bench)) return <NotFound />;
+  return <RoomScreen key={benchId ?? visit.id} visit={visit} bench={bench} />;
 }
 
 function usePageUrl(visit: Visit): string | undefined {
@@ -79,11 +85,14 @@ function usePageUrl(visit: Visit): string | undefined {
   return url;
 }
 
-function RoomScreen({ visit }: { visit: Visit }) {
+function RoomScreen({ visit, bench }: { visit: Visit; bench?: BenchMessage }) {
   const board = visit.board;
   const [chosen, setChosen] = useState<ChosenItem[]>([]);
   const [typed, setTyped] = useState('');
-  const [heard, setHeard] = useState('');
+  const [heard, setHeard] = useState(bench?.staffSaid ?? '');
+  const [recorded, setRecorded] = useState<Reading | null>(null);
+  // Taps and time from the first tap of a message to Speak or Show, for the log and the benchmark.
+  const meter = useTapMeter();
   const [outcome, setOutcome] = useState<ComposeOutcome | null>(null);
   const [composing, setComposing] = useState(false);
   const [saying, setSaying] = useState<Saying | null>(null);
@@ -102,23 +111,39 @@ function RoomScreen({ visit }: { visit: Visit }) {
   const selected = useMemo(() => new Set(chosen.map(keyOf)), [chosen]);
 
   const toggle = (item: ChosenItem) => {
+    meter.tap();
     const key = keyOf(item);
     setChosen((prev) => (prev.some((c) => keyOf(c) === key) ? prev.filter((c) => keyOf(c) !== key) : [...prev, item]));
     setOutcome(null);
   };
 
   const remove = (item: ChosenItem) => {
+    meter.tap();
     setChosen((prev) => prev.filter((c) => keyOf(c) !== keyOf(item)));
     setOutcome(null);
   };
 
   const clearMessage = () => {
     generation.current += 1;
+    meter.reset();
     setChosen([]);
     setTyped('');
-    setHeard('');
+    setHeard(bench?.staffSaid ?? '');
     setOutcome(null);
     setComposing(false);
+  };
+
+  /** Logs what was said with its taps and time; in a benchmark run, records the run instead. */
+  const record = (text: string, how: How, extra: { source?: Source; edited?: boolean; shown?: boolean } = {}) => {
+    meter.tap();
+    const reading = meter.read();
+    if (bench) {
+      void addTrial({ messageId: bench.id, mode: 'sayahead', ...reading, text, how, source: extra.source });
+      setRecorded(reading);
+      setAnnouncement(`Recorded: ${plural(reading.taps, 'tap')} in ${seconds(reading.millis)}.`);
+    } else {
+      void addLog(visit.id, { text, how, ...extra, ...reading });
+    }
   };
 
   const immediate = (id: 'stop' | 'wait') => {
@@ -136,6 +161,8 @@ function RoomScreen({ visit }: { visit: Visit }) {
 
   const draft = async () => {
     if (!hasMessage || composing) return;
+    meter.tap();
+    setRecorded(null);
     const mine = ++generation.current;
     setAnnouncement('');
     resign(() => {
@@ -166,7 +193,7 @@ function RoomScreen({ visit }: { visit: Visit }) {
     if (!hasMessage) return;
     const text = template;
     void speak(text);
-    void addLog(visit.id, { text, how: chosen.length ? 'tiles' : 'typed' });
+    record(text, chosen.length ? 'tiles' : 'typed');
     resign(() => {
       setLastSaid(text);
       clearMessage();
@@ -174,6 +201,7 @@ function RoomScreen({ visit }: { visit: Visit }) {
   };
 
   const openSay = (text: string, how: How, source?: Source) => {
+    meter.tap();
     stopSpeaking();
     resign(() => {
       setSaying({ text, original: text, how, source });
@@ -193,13 +221,13 @@ function RoomScreen({ visit }: { visit: Visit }) {
   const sayNow = (text: string) => {
     if (!saying || !text.trim()) return;
     void speak(text);
-    void addLog(visit.id, { text, how: saying.how, source: saying.source, edited: text !== saying.original });
+    record(text, saying.how, { source: saying.source, edited: text !== saying.original });
     finishSaying(text);
   };
 
   const showNow = (text: string) => {
     if (!saying || !text.trim()) return;
-    void addLog(visit.id, { text, how: saying.how, source: saying.source, edited: text !== saying.original, shown: true });
+    record(text, saying.how, { source: saying.source, edited: text !== saying.original, shown: true });
     // Fullscreen needs the click itself as the user gesture.
     document.documentElement.requestFullscreen?.().catch(() => undefined);
     setShowing(text);
@@ -253,12 +281,14 @@ function RoomScreen({ visit }: { visit: Visit }) {
 
   return (
     <>
-      <TopBar back={{ to: '/', label: 'Visits' }} title={board.title}>
+      <TopBar back={bench ? { to: '/benchmark', label: 'Benchmark' } : { to: '/', label: 'Visits' }} title={board.title}>
         <AiStatus />
-        <Link className="btn btn-frame" to={`/visit/${encodeURIComponent(visit.id)}/log`} aria-label="What I said">
-          <ListBullets weight="bold" aria-hidden="true" />
-          <span className="narrow-hide">What I said</span>
-        </Link>
+        {!bench && (
+          <Link className="btn btn-frame" to={`/visit/${encodeURIComponent(visit.id)}/log`} aria-label="What I said">
+            <ListBullets weight="bold" aria-hidden="true" />
+            <span className="narrow-hide">What I said</span>
+          </Link>
+        )}
       </TopBar>
       <SignBand saying={Boolean(saying)} onStop={() => immediate('stop')} onWait={() => immediate('wait')} onType={focusTyping}>
         {sign}
@@ -269,10 +299,24 @@ function RoomScreen({ visit }: { visit: Visit }) {
       <main id="main" tabIndex={-1} className="room">
         <h1 className="sr-only">{board.title}: in the room</h1>
         {saying ? (
-          <SayPanel saying={saying} text={sayText} onText={setSayText} onSpeak={sayNow} onShow={showNow} onBack={() => resign(() => setSaying(null))} />
+          <SayPanel
+            saying={saying}
+            text={sayText}
+            onText={(text) => {
+              meter.tap();
+              setSayText(text);
+            }}
+            onSpeak={sayNow}
+            onShow={showNow}
+            onBack={() => {
+              meter.tap();
+              resign(() => setSaying(null));
+            }}
+          />
         ) : (
           <>
             <section className="composer" ref={composerRef} aria-label="Your message">
+              {bench && <BenchPlate bench={bench} recorded={recorded} />}
               {heard && (
                 <p className="heard-plate">
                   <Inset icon={Ear} size="sm" />
@@ -310,6 +354,7 @@ function RoomScreen({ visit }: { visit: Visit }) {
                   rows={2}
                   value={typed}
                   onChange={(e) => {
+                    meter.tap();
                     setTyped(e.target.value);
                     setOutcome(null);
                   }}
@@ -342,7 +387,10 @@ function RoomScreen({ visit }: { visit: Visit }) {
               selected={selected}
               heard={heard}
               onToggle={toggle}
-              onHeard={(phrase) => resign(() => setHeard((h) => (h === phrase ? '' : phrase)))}
+              onHeard={(phrase) => {
+                meter.tap();
+                resign(() => setHeard((h) => (h === phrase ? '' : phrase)));
+              }}
             />
             {hasMessage && (
               <div className="dock on-dark">
@@ -366,6 +414,29 @@ function RoomScreen({ visit }: { visit: Visit }) {
         />
       )}
     </>
+  );
+}
+
+function BenchPlate({ bench, recorded }: { bench: BenchMessage; recorded: Reading | null }) {
+  return (
+    <div className="bench-plate">
+      <p className="bench-plate-want">
+        <Inset icon={Timer} size="sm" />
+        <span>
+          Message {messageNumber(bench)} of {benchmark.messages.length}. Get this across: <b>“{bench.want}”</b>
+        </span>
+      </p>
+      {recorded ? (
+        <p className="bench-plate-note">
+          <b>
+            Recorded: {plural(recorded.taps, 'tap')} in {seconds(recorded.millis)}.
+          </b>{' '}
+          <Link to="/benchmark">Back to the benchmark</Link>
+        </p>
+      ) : (
+        <p className="bench-plate-note">The clock starts at your first tap and stops when you speak or show.</p>
+      )}
+    </div>
   );
 }
 

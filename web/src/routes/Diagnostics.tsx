@@ -9,9 +9,11 @@ import type { Route } from '../ai/models';
 import { samplePdfUrl } from '../data/visits';
 import { appCheckMode, firebaseConfigured } from '../firebase';
 import { seconds } from '../lib/format';
+import { median } from '../lib/stats';
 import { useOnline } from '../net';
 import { chosenItemFor, resources } from '../resources';
 import { useVoices } from '../speech';
+import { Link } from '../router';
 import { TopBar } from '../ui/parts';
 
 interface Run {
@@ -29,12 +31,6 @@ interface ProbeRow {
 }
 
 const ROUTES: Route[] = ['prefer-on-device', 'only-on-device', 'only-in-cloud'];
-
-function median(values: number[]): number {
-  if (!values.length) return 0;
-  const sorted = [...values].sort((a, b) => a - b);
-  return sorted[Math.floor(sorted.length / 2)];
-}
 
 export function Diagnostics() {
   const device = useDevice();
@@ -127,7 +123,10 @@ export function Diagnostics() {
       <main id="main" tabIndex={-1} className="page">
         <section className="intro">
           <h1>Diagnostics</h1>
-          <p className="lede">What this browser can do, and timed test calls in each inference mode.</p>
+          <p className="lede">
+            What this browser can do, and timed test calls in each inference mode. For taps and time on 12 clinic
+            messages, see the <Link to="/benchmark">benchmark</Link>.
+          </p>
         </section>
 
         <section className="section" aria-labelledby="env-h">

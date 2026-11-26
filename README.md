@@ -47,6 +47,21 @@ guard is implemented in Swift and TypeScript, and both run the same test vectors
   composer retries in the cloud itself, and labels the result "on-device failed, so the cloud
   answered".
 
+## Measured
+
+`shared/eval/benchmark.json` holds 12 things a person needs to say at the sample dental visit. Each
+one is a typed sentence plus the tiles that carry the same meaning, and a unit test checks that
+the meaning guard accepts the sentence for those tiles.
+
+- **Taps:** 61 with SayAhead for all 12 (tiles, Draft, pick, Speak), against 466 keystrokes to
+  type the same sentences into a speech app without word prediction. That is 87% fewer.
+- **Drafts:** cloud only, all 12 got a draft that passed the meaning guard on the first try. The
+  median was 1.5 s.
+- **Timed runs:** the web app's `/benchmark` page times you in the real room and typing the same
+  sentence. The visit log shows the taps and seconds for everything you say.
+
+Details and raw reports are in [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md).
+
 ## What's in the box
 
 | | Web (Chrome) | iOS |
@@ -56,6 +71,8 @@ guard is implemented in Swift and TypeScript, and both run the same test vectors
 | Send a board to the phone with a 6-character code (Firestore, 48 h) | send and open | open |
 | Visit log on the device, plus the on-device-only recap | yes | yes |
 | Diagnostics: model status, timed calls per mode, guardrail probe | yes | yes |
+| Benchmark: 12 clinic messages, taps against typing, timed runs, composer run per mode | yes | |
+| Taps and time from the first tap to Speak, in the visit log | yes | |
 | Works offline after the first load | PWA | native |
 
 **Firebase:**
@@ -83,7 +100,7 @@ firestore.rules, firebase.json   Firestore rules and Hosting config
 ```bash
 cd web
 npm install
-npm test             # guard and board vectors, share codes, draft parsing
+npm test             # guard, board and benchmark vectors, share codes, draft parsing
 npm run dev          # http://localhost:5173
 npm run build        # production build in web/dist (PWA)
 npm run test:live    # optional: real cloud calls (board from the sample PDF, composer)

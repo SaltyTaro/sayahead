@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { Cloud, Cpu, DeviceMobile, HandPalm, LockKey, Signpost, Wrench } from '@phosphor-icons/react';
 import { deleteVisit, saveVisit, SAMPLE_ID, useVisits, type Visit } from '../data/visits';
 import { newId, plural, shortDate } from '../lib/format';
+import { totals } from '../bench/benchmark';
 import { Link, navigate } from '../router';
 import { fetchSharedBoard, isValidCode, normalizeCode, ShareError, CODE_LENGTH } from '../share/share';
 import { useOnline } from '../net';
@@ -113,6 +114,11 @@ export function Home() {
           <p className="section-note">
             Every draft is checked against the tiles you tapped. A draft that drops one, turns a “not yet” into a
             “yes”, or adds a question you didn’t ask is hidden, and the tiles-only sentence is always there.
+          </p>
+          <p className="section-note">
+            Measured on 12 clinic messages: <b className="tabular">{totals.taps} taps</b> with SayAhead against{' '}
+            <b className="tabular">{totals.keys} keystrokes</b> to type them. <Link to="/benchmark">Open the benchmark</Link>{' '}
+            to time your own runs.
           </p>
         </section>
 
