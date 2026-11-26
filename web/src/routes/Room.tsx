@@ -285,7 +285,8 @@ function RoomScreen({ visit }: { visit: Visit }) {
                 {chosen.length === 0 ? (
                   <p className="message-empty">
                     <Inset icon={ArrowRight} />
-                    <span>Tap what staff said, or what you mean. Your tiles line up here.</span>
+                    <span className="narrow-hide">Tap what staff said, or what you mean. Your tiles line up here.</span>
+                    <span className="narrow-only">Tap tiles below. They line up here.</span>
                   </p>
                 ) : (
                   chosen.map((item) => (

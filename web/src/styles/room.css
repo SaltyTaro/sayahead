@@ -52,7 +52,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--s-1);
-  min-height: 52px;
+  min-height: 54px;
   padding: 0 4px 0 14px;
   font-size: var(--fs-24);
   font-weight: 600;
@@ -70,8 +70,8 @@
 .chip-remove {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: var(--tap);
+  height: var(--tap);
   color: inherit;
   background: transparent;
   border: 0;
@@ -312,7 +312,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
+  min-height: var(--tap);
   padding: 0 10px;
   font-size: var(--fs-15);
   font-weight: 700;

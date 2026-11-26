@@ -250,7 +250,7 @@
 }
 
 .page-btn {
-  min-height: 40px;
+  min-height: var(--tap);
   padding: 0 var(--s-3);
   font-size: var(--fs-15);
 }
@@ -359,11 +359,16 @@
   border-bottom: 1px solid var(--line);
 }
 
-.log-time {
-  width: 96px;
+/* The time column reads like a departures board: yellow tabular figures on black. */
+.log td.log-time {
+  width: 104px;
   white-space: nowrap;
   font-weight: 700;
+  font-size: var(--fs-21);
   font-variant-numeric: tabular-nums;
+  color: var(--sign);
+  background: var(--frame);
+  border-bottom-color: var(--frame-2);
 }
 
 .log-text {

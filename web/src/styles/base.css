@@ -216,7 +216,7 @@ svg {
     background: var(--panel-2);
   }
   .btn-ink:hover:not(:disabled) {
-    background: #2b2b29;
+    background: var(--ink-hover);
   }
   .btn-sign:hover:not(:disabled) {
     background: var(--sign-hover);
@@ -254,7 +254,7 @@ svg {
 
 .input::placeholder,
 .textarea::placeholder {
-  color: #63635e;
+  color: var(--placeholder);
 }
 
 .input:focus-visible,

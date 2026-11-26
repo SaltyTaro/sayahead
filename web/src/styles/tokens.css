@@ -14,6 +14,9 @@
   --line: #cfcfca;
   --line-strong: #8a8a84;
   --muted: #4a4a46; /* 7.8:1 on --ground, 8.9:1 on white */
+  --ink-hover: #2b2b29; /* ink button hover */
+  --frame-line: #77776f; /* 3.9:1 outline on the black bar */
+  --placeholder: #63635e; /* 6.0:1 on white */
   --on-frame: #ffffff;
   --on-frame-muted: #cfcfca;
   --error: #a3221b;

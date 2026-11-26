@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T09:23:48+00:00",
+  "title": "Design System: SayAhead",
+  "extensions": {
+    "colorMeta": {
+      "sign": {
+        "role": "primary",
+        "displayName": "Sign Yellow",
+        "canonical": "#ffcc00",
+        "oklch": "oklch(86.5% 0.177 90.4)",
+        "tonalRamp": [
+          "#100a00",
+          "#2f2401",
+          "#524000",
+          "#765e0a",
+          "#9e7e14",
+          "#c8a00c",
+          "#f2c322",
+          "#ffeebe"
+        ]
+      },
+      "sign-hover": {
+        "role": "primary",
+        "displayName": "Pressed Yellow",
+        "canonical": "#f0c000",
+        "oklch": "oklch(82.7% 0.169 90.5)",
+        "tonalRamp": [
+          "#100a00",
+          "#2f2300",
+          "#514003",
+          "#775e01",
+          "#9e7e08",
+          "#c7a018",
+          "#f1c32b",
+          "#fbeec8"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Sign Ink",
+        "canonical": "#111111",
+        "oklch": "oklch(17.8% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "frame": {
+        "role": "neutral",
+        "displayName": "Frame Black",
+        "canonical": "#1a1a1a",
+        "oklch": "oklch(21.8% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "frame-2": {
+        "role": "neutral",
+        "displayName": "Frame Lift",
+        "canonical": "#2e2e2c",
+        "oklch": "oklch(30.0% 0.004 106.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#424240",
+          "#61615f",
+          "#828280",
+          "#a5a5a3",
+          "#c9c9c8",
+          "#eeeeee"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Terminal Ground",
+        "canonical": "#f1f1ee",
+        "oklch": "oklch(95.7% 0.004 106.5)",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252520",
+          "#43423b",
+          "#626259",
+          "#83837a",
+          "#a6a59e",
+          "#c9c9c5",
+          "#eeeeed"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "panel-2": {
+        "role": "neutral",
+        "displayName": "Panel Tint",
+        "canonical": "#f7f7f4",
+        "oklch": "oklch(97.5% 0.004 106.5)",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252520",
+          "#43423b",
+          "#626259",
+          "#83837a",
+          "#a6a59e",
+          "#c9c9c5",
+          "#eeeeed"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#cfcfca",
+        "oklch": "oklch(85.3% 0.007 106.5)",
+        "tonalRamp": [
+          "#0b0b08",
+          "#26251f",
+          "#43433a",
+          "#626258",
+          "#838379",
+          "#a6a69d",
+          "#c9c9c4",
+          "#eeeeed"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Line",
+        "canonical": "#8a8a84",
+        "oklch": "oklch(63.2% 0.009 106.6)",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252521",
+          "#42423d",
+          "#62625b",
+          "#83837d",
+          "#a5a5a0",
+          "#c9c9c6",
+          "#eeeeed"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#4a4a46",
+        "oklch": "oklch(40.8% 0.007 106.7)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252522",
+          "#42423e",
+          "#61615d",
+          "#83837e",
+          "#a5a5a2",
+          "#c9c9c7",
+          "#eeeeee"
+        ]
+      },
+      "on-frame": {
+        "role": "neutral",
+        "displayName": "On-Frame White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "on-frame-muted": {
+        "role": "neutral",
+        "displayName": "On-Frame Grey",
+        "canonical": "#cfcfca",
+        "oklch": "oklch(85.3% 0.007 106.5)",
+        "tonalRamp": [
+          "#0b0b08",
+          "#26251f",
+          "#43433a",
+          "#626258",
+          "#838379",
+          "#a6a69d",
+          "#c9c9c4",
+          "#eeeeed"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Signal Red",
+        "canonical": "#a3221b",
+        "oklch": "oklch(46.8% 0.166 28.6)",
+        "tonalRamp": [
+          "#1f0000",
+          "#4c0202",
+          "#810003",
+          "#ac2b22",
+          "#d05649",
+          "#ea8476",
+          "#fab5ab",
+          "#ffe9e5"
+        ]
+      },
+      "error-ground": {
+        "role": "error",
+        "displayName": "Error Ground",
+        "canonical": "#fbeae8",
+        "oklch": "oklch(95.0% 0.019 25.6)",
+        "tonalRamp": [
+          "#150606",
+          "#391c19",
+          "#5d3532",
+          "#81534f",
+          "#a37570",
+          "#c29a96",
+          "#ddc2bf",
+          "#f5eceb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Stop and Wait in the band, the chosen sentence in the saying band, page h1."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section and board headings, visit titles; drafts and chips share the size."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Tiles, ledes, the typed input, log text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text at 18px, prose max 62ch."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "All buttons; large buttons step to 1.3125rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, AI status, draft tags, result meta, table headers."
+      },
+      "readout": {
+        "displayName": "Readout",
+        "purpose": "Tabular sign readouts: the build timer, and (at clamp(3rem, 7vw, 5.5rem)) the share code."
+      },
+      "show": {
+        "displayName": "Show",
+        "purpose": "Show mode only: 700, fitted 20-480px to the viewport by binary search, line-height 1.08, -0.01em. Not a fixed token."
+      }
+    },
+    "shadows": [
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 7px #ffcc00",
+        "purpose": "Paired with outline: 3px solid #111111 (offset 2px); the only box-shadow in the system."
+      },
+      {
+        "name": "focus-halo-on-dark",
+        "value": "0 0 0 7px #111111",
+        "purpose": "Inside .on-dark (top bar, dock, Show, build panel), with a 3px sign-yellow outline."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Press feedback, band re-sign, progress fill."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Show mode flip."
+      },
+      {
+        "name": "press",
+        "value": "transform: scale(0.97) over 120ms ease-out",
+        "purpose": "Buttons, tiles, band actions on :active; draft rows use scale(0.99)."
+      },
+      {
+        "name": "hover-fill",
+        "value": "background-color 150ms ease",
+        "purpose": "Button hover fill, only under (hover: hover) and (pointer: fine)."
+      },
+      {
+        "name": "sign-out",
+        "value": "120ms ease-out, opacity to 0",
+        "purpose": "Old band sign leaving (View Transition on band-sign only; root is not animated)."
+      },
+      {
+        "name": "sign-in",
+        "value": "180ms ease-out, from opacity 0 and translateY(8px)",
+        "purpose": "New band sign arriving."
+      },
+      {
+        "name": "show-flip",
+        "value": "transform: rotate(180deg) over 250ms ease-in-out",
+        "purpose": "Show mode Flip."
+      },
+      {
+        "name": "progress",
+        "value": "transform 200ms ease-out",
+        "purpose": "Progress bar fill."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition-duration: 0ms; View Transitions skipped",
+        "purpose": "prefers-reduced-motion: reduce makes every change instant. Tile selection never animates."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "max-width: 1023px"
+      },
+      {
+        "name": "narrow",
+        "value": "max-width: 599px"
+      },
+      {
+        "name": "short",
+        "value": "max-height: 560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "White plate, 3px ink border; the neutral action.",
+      "html": "<button class=\"ds-btn\">Speak as is</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; font: 600 1.125rem/1.1 var(--font, 'Hind', 'Segoe UI', system-ui, sans-serif); color: var(--ink, #111111); background: var(--panel, #ffffff); border: 3px solid var(--ink, #111111); border-radius: 2px; cursor: pointer; transition: transform 120ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color 150ms ease; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 3px solid var(--ink, #111111); outline-offset: 2px; box-shadow: 0 0 0 7px var(--sign, #ffcc00); } @media (hover: hover) and (pointer: fine) { .ds-btn:hover { background: var(--panel-2, #f7f7f4); } }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Yellow text on ink; the usual do-it action (Draft, Speak, Prepare).",
+      "html": "<button class=\"ds-btn-ink\">Draft</button>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; font: 600 1.125rem/1.1 var(--font, 'Hind', 'Segoe UI', system-ui, sans-serif); color: var(--ink, #111111); background: var(--panel, #ffffff); border: 3px solid var(--ink, #111111); border-radius: 2px; cursor: pointer; transition: transform 120ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color 150ms ease; background: var(--ink, #111111); color: var(--sign, #ffcc00); } .ds-btn-ink:active { transform: scale(0.97); } .ds-btn-ink:focus-visible { outline: 3px solid var(--ink, #111111); outline-offset: 2px; box-shadow: 0 0 0 7px var(--sign, #ffcc00); } @media (hover: hover) and (pointer: fine) { .ds-btn-ink:hover { background: var(--ink-hover, #2b2b29); } }"
+    },
+    {
+      "name": "Sign Button",
+      "kind": "button",
+      "refersTo": "button-sign",
+      "description": "Ink on sign yellow; at most one per screen. Shown at the large size.",
+      "html": "<button class=\"ds-btn-sign\">Try the sample visit</button>",
+      "css": ".ds-btn-sign { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; font: 600 1.125rem/1.1 var(--font, 'Hind', 'Segoe UI', system-ui, sans-serif); color: var(--ink, #111111); background: var(--panel, #ffffff); border: 3px solid var(--ink, #111111); border-radius: 2px; cursor: pointer; transition: transform 120ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color 150ms ease; min-height: 64px; padding: 0 32px; font-size: 1.3125rem; background: var(--sign, #ffcc00); } .ds-btn-sign:active { transform: scale(0.97); } .ds-btn-sign:focus-visible { outline: 3px solid var(--ink, #111111); outline-offset: 2px; box-shadow: 0 0 0 7px var(--sign, #ffcc00); } @media (hover: hover) and (pointer: fine) { .ds-btn-sign:hover { background: var(--sign-hover, #f0c000); } }"
+    },
+    {
+      "name": "Board Tile",
+      "kind": "chip",
+      "refersTo": "tile",
+      "description": "Toggle tile on the board; selected adds yellow, a 3px ink border and a tick (aria-pressed).",
+      "html": "<div class=\"ds-tiles\"><button class=\"ds-tile\" aria-pressed=\"false\"><span>3D scan</span><svg class=\"ds-tick\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z\"/></svg></button><button class=\"ds-tile\" aria-pressed=\"true\"><span>Not yet</span><svg class=\"ds-tick\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z\"/></svg></button></div>",
+      "css": ".ds-tiles { display: flex; flex-wrap: wrap; gap: 8px; } .ds-tile { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 16px; font: 500 1.3125rem/1.2 var(--font, 'Hind', 'Segoe UI', system-ui, sans-serif); color: var(--ink, #111111); background: var(--panel, #ffffff); border: 2px solid var(--line-strong, #8a8a84); border-radius: 2px; cursor: pointer; transition: transform 120ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-tile:active { transform: scale(0.97); } .ds-tile .ds-tick { display: none; width: 20px; height: 20px; } .ds-tile[aria-pressed='true'] { padding: 5px 15px; font-weight: 600; background: var(--sign, #ffcc00); border: 3px solid var(--ink, #111111); } .ds-tile[aria-pressed='true'] .ds-tick { display: block; } .ds-tile:focus-visible { outline: 3px solid var(--ink, #111111); outline-offset: 2px; box-shadow: 0 0 0 7px var(--sign, #ffcc00); } @media (hover: hover) and (pointer: fine) { .ds-tile:hover:not([aria-pressed='true']) { border-color: var(--ink, #111111); } }"
+    },
+    {
+      "name": "Message Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "A chosen word in the message row; refusals invert to yellow on ink.",
+      "html": "<span class=\"ds-chip\">3D scan</span> <span class=\"ds-chip ds-chip-refusal\">Not yet</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; min-height: 52px; padding: 0 14px; font: 600 1.5rem/1.1 var(--font, 'Hind', 'Segoe UI', system-ui, sans-serif); color: var(--ink, #111111); background: var(--panel, #ffffff); border: 3px solid var(--ink, #111111); border-radius: 2px; } .ds-chip-refusal { background: var(--ink, #111111); color: var(--sign, #ffcc00); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field, 2px strong-line border, label above; focus turns the border ink and adds the ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Visit title</span><input class=\"ds-input\" placeholder=\"Knee clinic, Tuesday\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; font-family: var(--font, 'Hind', 'Segoe UI', system-ui, sans-serif); color: var(--ink, #111111); } .ds-field-label { font-size: 0.9375rem; font-weight: 600; } .ds-input { width: 100%; min-height: 48px; padding: 10px 12px; font: 400 1.125rem/1.35 var(--font, 'Hind', 'Segoe UI', system-ui, sans-serif); color: var(--ink, #111111); background: #fff; border: 2px solid var(--line-strong, #8a8a84); border-radius: 2px; } .ds-input::placeholder { color: var(--placeholder, #63635e); } .ds-input:focus-visible { border-color: var(--ink, #111111); outline: 3px solid var(--ink, #111111); outline-offset: 2px; box-shadow: 0 0 0 7px var(--sign, #ffcc00); }"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "top-bar",
+      "description": "Frame-black bar with the mark, the visit title and the AI status in a white inset.",
+      "html": "<header class=\"ds-topbar\"><span class=\"ds-wordmark\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect width=\"64\" height=\"64\" rx=\"3\" fill=\"#FFCC00\"/><path d=\"M10 12h44v30H30L19 53V42h-9z\" fill=\"#111111\"/><path d=\"M21 27h21M35 20l7 7-7 7\" fill=\"none\" stroke=\"#FFCC00\" stroke-width=\"5\"/></svg>SayAhead</span><span class=\"ds-topbar-title\">Knee clinic, Tuesday</span><span class=\"ds-status\"><span class=\"ds-status-inset\"></span>On-device AI ready</span></header>",
+      "css": ".ds-topbar { height: 56px; display: flex; align-items: center; gap: 16px; padding: 0 32px; background: var(--frame, #1a1a1a); color: #fff; font-family: var(--font, 'Hind', 'Segoe UI', system-ui, sans-serif); } .ds-wordmark { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.3125rem; letter-spacing: -0.01em; } .ds-topbar-title { font-size: 1.125rem; color: #cfcfca; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-status { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; } .ds-status-inset { width: 26px; height: 26px; background: #fff; border-radius: 2px; }"
+    },
+    {
+      "name": "Sign Band",
+      "kind": "custom",
+      "refersTo": "sign-band",
+      "description": "The signature: sticky yellow band with Stop and Wait insets and the live sign.",
+      "html": "<section class=\"ds-band\"><button class=\"ds-band-act\"><span class=\"ds-inset ds-inset-lg\"><svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M216,104v48a88,88,0,0,1-176,0V64a16,16,0,0,1,32,0v56a8,8,0,0,0,16,0V32a16,16,0,0,1,32,0v80a8,8,0,0,0,16,0V48a16,16,0,0,1,32,0v80.67A48.08,48.08,0,0,0,128,176a8,8,0,0,0,16,0,32,32,0,0,1,32-32,8,8,0,0,0,8-8V104a16,16,0,0,1,32,0Z\"/></svg></span>Stop</button><span class=\"ds-band-rule\"></span><button class=\"ds-band-act\"><span class=\"ds-inset ds-inset-lg\"><svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z\"/></svg></span>Wait</button><div class=\"ds-band-sign\"><b>Staff said:</b>&nbsp;We can do the 3D scan now</div></section>",
+      "css": ".ds-band { min-height: 96px; display: flex; align-items: center; gap: 8px; padding: 8px 32px; background: var(--sign, #ffcc00); color: var(--ink, #111111); border-bottom: 3px solid var(--ink, #111111); font-family: var(--font, 'Hind', 'Segoe UI', system-ui, sans-serif); } .ds-band-act { display: inline-flex; align-items: center; gap: 12px; min-height: 72px; padding: 0 16px 0 0; font: 700 2.5rem/1 var(--font, 'Hind', 'Segoe UI', system-ui, sans-serif); letter-spacing: -0.01em; color: var(--ink, #111111); background: transparent; border: 0; border-radius: 2px; cursor: pointer; transition: transform 120ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); } .ds-band-act:active { transform: scale(0.97); } .ds-band-act:focus-visible { outline: 3px solid var(--ink, #111111); outline-offset: 2px; box-shadow: 0 0 0 7px var(--sign, #ffcc00); } @media (hover: hover) and (pointer: fine) { .ds-band-act:hover { background: rgba(17, 17, 17, 0.07); } } .ds-inset { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; background: var(--ink, #111111); color: #fff; border-radius: 2px; } .ds-inset svg { width: 62%; height: 62%; } .ds-inset-lg { width: 64px; height: 64px; } .ds-band-rule { width: 3px; height: 56px; margin: 0 12px; background: var(--ink, #111111); } .ds-band-sign { min-width: 0; padding-left: 24px; font-size: 1.5rem; line-height: 1.2; }"
+    },
+    {
+      "name": "Pictogram Inset",
+      "kind": "custom",
+      "refersTo": "inset",
+      "description": "White Phosphor fill glyph at 62% in a black square; sizes 24, 30, 40, 64px; a yellow variant inverts.",
+      "html": "<span class=\"ds-pict\"><svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M216,104v48a88,88,0,0,1-176,0V64a16,16,0,0,1,32,0v56a8,8,0,0,0,16,0V32a16,16,0,0,1,32,0v80a8,8,0,0,0,16,0V48a16,16,0,0,1,32,0v80.67A48.08,48.08,0,0,0,128,176a8,8,0,0,0,16,0,32,32,0,0,1,32-32,8,8,0,0,0,8-8V104a16,16,0,0,1,32,0Z\"/></svg></span> <span class=\"ds-pict ds-pict-sign\"><svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z\"/></svg></span>",
+      "css": ".ds-pict { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; background: var(--ink, #111111); color: #fff; border-radius: 2px; } .ds-pict svg { width: 62%; height: 62%; } .ds-pict-sign { background: var(--sign, #ffcc00); color: var(--ink, #111111); }"
+    },
+    {
+      "name": "Show Mode",
+      "kind": "custom",
+      "refersTo": "show",
+      "description": "Your words, yellow on frame black, fitted to the screen; Flip rotates 180deg over 250ms.",
+      "html": "<div class=\"ds-show\"><p class=\"ds-show-text\">Not yet. Can I ask about the noise first?</p><div class=\"ds-show-bar\"><button class=\"ds-show-btn\">Flip</button><button class=\"ds-show-btn\">Done</button></div></div>",
+      "css": ".ds-show { display: grid; gap: 16px; padding: 32px 24px 24px; background: var(--frame, #1a1a1a); color: var(--sign, #ffcc00); font-family: var(--font, 'Hind', 'Segoe UI', system-ui, sans-serif); } .ds-show-text { font-size: 3rem; font-weight: 700; line-height: 1.08; letter-spacing: -0.01em; text-align: center; transition: transform 250ms var(--ease-in-out, cubic-bezier(0.77, 0, 0.175, 1)); } .ds-show-bar { display: flex; justify-content: center; gap: 16px; } .ds-show-btn { min-width: 160px; min-height: 56px; font: 600 1.125rem/1.1 var(--font, 'Hind', 'Segoe UI', system-ui, sans-serif); color: #fff; background: transparent; border: 3px solid #fff; border-radius: 2px; cursor: pointer; } .ds-show-btn:focus-visible { outline: 3px solid var(--sign, #ffcc00); outline-offset: 2px; box-shadow: 0 0 0 7px var(--ink, #111111); } @media (hover: hover) and (pointer: fine) { .ds-show-btn:hover { background: var(--frame-2, #2e2e2c); } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Terminal Yellow",
+    "overview": "SayAhead's web app is an airport sign system, not a health app. A black frame bar names where you are, and under it one sticky yellow band always says what you can do now: Stop, Wait, and the current decision point. Everything below the band is a calm grey ground with white panels, black rules and square corners. Pictograms always sit in black squares, the way they do on a terminal sign panel.\n\nYellow is wayfinding: follow the yellow to act. It marks the band, the selected state, the one primary action on a screen, and your own words when they go up in Show mode. Everything else stays black, white and grey, so the yellow never has to compete. The system is dense where the person is choosing (the board of tiles) and monumental where they are being read (the band and Show).\n\nThe world rejects two things by name: the white-and-blue rounded-card clinic app, and the children's symbol grid. It is built for an adult under time pressure, in glare and noise, possibly offline, often driving the screen by keyboard or switch.",
+    "keyCharacteristics": [
+      "One sticky sign band (Stop, Wait, now) on every room screen, at every width.",
+      "Sign yellow on ink, and ink on sign yellow; nothing in between.",
+      "Flat surfaces, square 2px corners, 2-3px black rules instead of shadows.",
+      "White Phosphor fill pictograms in black square insets.",
+      "One face (Hind), sentence case, tabular numerals for times, codes and counts."
+    ],
+    "rules": [
+      {
+        "name": "The Follow-the-Yellow Rule",
+        "body": "Yellow means \"act here\", \"selected\" or \"your words\". It never decorates, never tints a card, and a screen has at most one yellow button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Black Inset Rule",
+        "body": "Every pictogram is a white Phosphor fill glyph centred in a black square (glyph at 62% of the square). The one inversion is the AI status in the top bar, where the square is white with a black glyph.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Face Rule",
+        "body": "Hind only, sentence case only. Uppercase is reserved for visit share codes, which are typed back by hand.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Clock Rule",
+        "body": "Times, durations, codes, counts and draft numbers always use tabular numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Always-One-Tap Rule",
+        "body": "Stop and Wait live in the sticky band on every room screen, at every width, zoom and window height. They never scroll away and never call a model.",
+        "section": "layout"
+      },
+      {
+        "name": "The Unobscured Focus Rule",
+        "body": "`scroll-padding-top` always equals the pinned bars' height plus 16px, so focus never lands under the bar or band.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Sign Rule",
+        "body": "No drop shadows, no blur, no gradients. If something needs to stand apart, give it a frame-black ground or a 3px ink rule.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Corner Rule",
+        "body": "Radius never exceeds 2px. Roundness reads as the clinic-app this world refuses.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep Stop and Wait pinned in the yellow band on every room layout.",
+      "Do put every pictogram in a black square inset using Phosphor fill weight.",
+      "Do show selection with yellow plus a 3px ink border plus a tick, never yellow alone.",
+      "Do make every primary control at least 48px tall; keep compact controls in the bar and band at 44px or more.",
+      "Do use the 3px ink outline + 7px yellow halo focus ring, inverted on dark, and keep scroll padding clear of the sticky bars.",
+      "Do keep room text at AAA contrast (7:1 or better) and use tabular numerals for anything counted or timed.",
+      "Do gate hover behind `(hover: hover) and (pointer: fine)` and make reduced motion instant."
+    ],
+    "donts": [
+      "Don't use yellow as decoration, a card tint, or on more than one button per screen.",
+      "Don't add shadows, gradients, blur or corners rounder than 2px.",
+      "Don't drift toward the white-and-blue rounded-card clinic app or the children's symbol grid.",
+      "Don't add coloured side stripes to notices or cards; status goes in the inset square.",
+      "Don't animate tile selection, or add motion beyond press feedback, hover fills, the progress fill, the band re-sign and the Show flip.",
+      "Don't use a second typeface, uppercase headings, or tracking on body text."
+    ]
+  }
+}
