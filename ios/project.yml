@@ -41,12 +41,15 @@ targets:
         # Lets probe reports in Documents be read in the Files app and pulled over USB.
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
+        # App Check debug token registered in the console, injected by CI from a repo secret.
+        SAAppCheckDebugToken: $(APPCHECK_DEBUG_TOKEN)
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.saltytaro.sayahead
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGNING_ALLOWED: "NO"
+        APPCHECK_DEBUG_TOKEN: ""
     dependencies:
       - package: Firebase
         product: FirebaseCore

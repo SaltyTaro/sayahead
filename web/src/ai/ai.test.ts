@@ -59,6 +59,19 @@ describe('normalizeBoard', () => {
   });
 });
 
+describe('normalizeBoard: shared vectors (shared/eval/board-cases.json)', () => {
+  const path = fileURLToPath(new URL('../../../shared/eval/board-cases.json', import.meta.url));
+  const { cases } = JSON.parse(readFileSync(path, 'utf8')) as {
+    cases: { id: string; pageCount?: number; input: unknown; expect?: unknown; expectError?: boolean }[];
+  };
+  for (const c of cases) {
+    it(c.id, () => {
+      if (c.expectError) expect(() => normalizeBoard(c.input, c.pageCount)).toThrow();
+      else expect(normalizeBoard(c.input, c.pageCount)).toEqual(c.expect);
+    });
+  }
+});
+
 describe('countPdfPages', () => {
   it('counts the sample handout pages', () => {
     const path = fileURLToPath(new URL('../../../shared/sample/clinic-handout.pdf', import.meta.url));

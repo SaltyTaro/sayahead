@@ -15,12 +15,15 @@ struct DiagnosticsView: View {
     @State private var route: InferenceRoute = .preferOnDevice
     @State private var playground: ComposeOutcome?
     @State private var playgroundBusy = false
+    @State private var boardBusy = false
+    @State private var boardResult: String?
 
     var body: some View {
         NavigationStack {
             Form {
                 statusSection
                 if let resources = app.resources, let composer = app.composer {
+                    boardSection(resources: resources)
                     probeSection(resources: resources, composer: composer)
                     playgroundSection(resources: resources, composer: composer)
                 } else {
@@ -40,10 +43,43 @@ struct DiagnosticsView: View {
             // without FoundationModels and every hybrid call silently goes to the cloud.
             LabeledContent("Firebase on-device", value: String(describing: FirebaseAI.SystemLanguageModel.default.availability))
             LabeledContent("Firebase configured", value: FirebaseSetup.isConfigured ? "yes" : "no")
+            LabeledContent("App Check token", value: FirebaseSetup.usesInjectedDebugToken
+                           ? "registered (from the build)" : "this install (register it by hand)")
             if let token = FirebaseSetup.debugToken() {
                 LabeledContent("App Check debug token", value: String(token.prefix(8)) + "…")
                 Button("Copy App Check debug token") { UIPasteboard.general.string = token }
             }
+        }
+    }
+
+    // MARK: Cloud board
+
+    private func boardSection(resources: SharedResources) -> some View {
+        Section {
+            Button(boardBusy ? "Building…" : "Build a board from the sample PDF (cloud only)") {
+                guard let url = Bundle.main.resourceURL?.appendingPathComponent("shared/sample/clinic-handout.pdf"),
+                      let data = try? Data(contentsOf: url) else {
+                    boardResult = "The sample PDF isn’t in the app bundle."
+                    return
+                }
+                boardBusy = true
+                Task {
+                    do {
+                        let built = try await BoardBuilder(instructions: resources.boardInstructions).build(pdf: data)
+                        boardResult = "\(built.millis) ms · \(built.board.topics.count) topics: "
+                            + built.board.topics.map(\.label).joined(separator: ", ")
+                    } catch {
+                        boardResult = "Failed: \(error)"
+                    }
+                    boardBusy = false
+                }
+            }
+            .disabled(boardBusy)
+            if let boardResult {
+                Text(boardResult).font(.footnote)
+            }
+        } header: {
+            Text("Cloud board")
         }
     }
 

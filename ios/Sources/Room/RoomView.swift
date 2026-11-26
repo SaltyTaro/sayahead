@@ -5,7 +5,10 @@ import SayAheadCore
 /// The in-room screen. Stop and Wait are always one tap away and use no model. Everything the
 /// model drafts is checked by the meaning guard, and the tiles-only sentence is always offered.
 struct RoomView: View {
+    let visit: Visit
+
     @EnvironmentObject private var app: AppModel
+    @EnvironmentObject private var visits: VisitStore
     @EnvironmentObject private var log: VisitLog
     @StateObject private var room = RoomModel()
     @ObservedObject private var speaker = Speaker.shared
@@ -13,6 +16,7 @@ struct RoomView: View {
     @State private var say: SayRequest?
     @State private var showLog = false
     @State private var showWhyNot = false
+    @State private var handoutPage: HandoutPage?
 
     struct SayRequest: Identifiable {
         let id = UUID()
@@ -20,40 +24,49 @@ struct RoomView: View {
         let source: String?
     }
 
+    struct HandoutPage: Identifiable {
+        let id = UUID()
+        let url: URL
+        let page: Int
+    }
+
+    private var board: VisitBoard { visit.board }
+
     var body: some View {
-        NavigationStack {
-            Group {
-                if let resources = app.resources, let composer = app.composer {
-                    content(resources: resources, composer: composer)
-                } else {
-                    Text(app.loadError ?? "Loading…").foregroundStyle(.red).padding()
-                }
+        Group {
+            if let resources = app.resources, let composer = app.composer {
+                content(resources: resources, composer: composer)
+            } else {
+                Text(app.loadError ?? "Loading…").foregroundStyle(.red).padding()
             }
-            .navigationTitle(app.resources?.sampleBoard.title ?? "SayAhead")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { toolbar }
-            .sheet(item: $say) { request in
-                SaySheet(text: request.text, source: request.source) { text, edited in
-                    log.add(text, how: .draft, source: request.source, edited: edited)
-                    room.clear()
-                }
-                .presentationDetents([.medium, .large])
+        }
+        .navigationTitle(visit.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { toolbar }
+        .sheet(item: $say) { request in
+            SaySheet(text: request.text, source: request.source) { text, edited in
+                log.add(text, how: request.source == nil ? .tiles : .draft, source: request.source,
+                        edited: edited, visit: visit.id)
+                room.clear()
             }
-            .sheet(isPresented: $showLog) { VisitLogView() }
+            .presentationDetents([.medium, .large])
+        }
+        .sheet(isPresented: $showLog) { VisitLogView(visitID: visit.id) }
+        .sheet(item: $handoutPage) { target in
+            HandoutView(url: target.url, page: target.page, title: visit.pdfName ?? "Handout")
         }
     }
 
     // MARK: Layout
 
     private func content(resources: SharedResources, composer: Composer) -> some View {
-        let board = resources.sampleBoard
-        return VStack(spacing: 0) {
+        VStack(spacing: 0) {
             immediateBar(resources: resources)
-            messageArea(board: board, composer: composer)
+            messageArea(composer: composer)
             Divider()
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    youMayHear(board: board)
+                    youMayHear
                     section("Answers", items: resources.tiles.responses.map { .core($0) })
                     section("Feelings and needs", items: resources.tiles.feelings.map { .core($0) })
                     section("Questions", items: resources.tiles.questions.map { .core($0) })
@@ -71,7 +84,7 @@ struct RoomView: View {
             ForEach(resources.tiles.immediate) { tile in
                 Button {
                     speaker.speak(tile.say)
-                    log.add(tile.say, how: .immediate)
+                    log.add(tile.say, how: .immediate, visit: visit.id)
                 } label: {
                     Text(tile.label)
                         .font(.title3.weight(.heavy))
@@ -93,7 +106,7 @@ struct RoomView: View {
         .padding(.vertical, 8)
     }
 
-    private func messageArea(board: VisitBoard, composer: Composer) -> some View {
+    private func messageArea(composer: Composer) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             if !room.heard.isEmpty {
                 HStack {
@@ -126,7 +139,7 @@ struct RoomView: View {
                 Button {
                     let text = room.template
                     speaker.speak(text)
-                    log.add(text, how: room.chosen.isEmpty ? .typed : .tiles)
+                    log.add(text, how: room.chosen.isEmpty ? .typed : .tiles, visit: visit.id)
                     room.clear()
                 } label: {
                     Label("Speak as is", systemImage: "speaker.wave.2")
@@ -186,7 +199,7 @@ struct RoomView: View {
                                     isExpanded: $showWhyNot) {
                         ForEach(Array(outcome.failingDrafts.enumerated()), id: \.offset) { _, draft in
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(draft.text).font(.footnote)
+                                Text(draft.text).font(.footnote).strikethrough()
                                 Text(draft.failures.joined(separator: ", "))
                                     .font(.caption2)
                                     .foregroundStyle(.secondary)
@@ -223,23 +236,27 @@ struct RoomView: View {
 
     // MARK: Board
 
-    private func youMayHear(board: VisitBoard) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("You may hear").font(.headline)
-            FlowLayout(spacing: 6) {
-                ForEach(board.youMayHear, id: \.self) { heard in
-                    let selected = room.heard == heard.phrase
-                    Button {
-                        room.heard = selected ? "" : heard.phrase
-                    } label: {
-                        Label(heard.phrase, systemImage: "ear")
-                            .font(.callout)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 6)
-                            .foregroundStyle(selected ? Color.white : Color.primary)
-                            .background(selected ? Color.gray : Color(.tertiarySystemFill), in: Capsule())
+    @ViewBuilder
+    private var youMayHear: some View {
+        if !board.youMayHear.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("You may hear").font(.headline)
+                FlowLayout(spacing: 6) {
+                    ForEach(board.youMayHear, id: \.self) { heard in
+                        let selected = room.heard == heard.phrase
+                        Button {
+                            room.heard = selected ? "" : heard.phrase
+                        } label: {
+                            Label(heard.phrase, systemImage: "ear")
+                                .font(.callout)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .foregroundStyle(selected ? Color.white : Color.primary)
+                                .background(selected ? Color.gray : Color(.tertiarySystemFill), in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(selected ? .isSelected : [])
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }
@@ -263,11 +280,26 @@ struct RoomView: View {
                     room.toggle(.term(topic.label))
                 }
                 Spacer()
-                Text(topic.pages.map { "p. \($0)" }.joined(separator: ", "))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                if let first = topic.pages.first {
+                    if let url = visits.handoutURL(for: visit.id) {
+                        Button {
+                            handoutPage = HandoutPage(url: url, page: first)
+                        } label: {
+                            Label("p. \(topic.pages.map(String.init).joined(separator: ", "))", systemImage: "doc.text")
+                                .font(.caption.weight(.semibold))
+                        }
+                        .buttonStyle(.bordered)
+                        .accessibilityLabel("Open the handout at page \(first)")
+                    } else {
+                        Text(topic.pages.map { "p. \($0)" }.joined(separator: ", "))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
             }
-            Text(topic.gloss).font(.footnote).foregroundStyle(.secondary)
+            if !topic.gloss.isEmpty {
+                Text(topic.gloss).font(.footnote).foregroundStyle(.secondary)
+            }
             FlowLayout(spacing: 8) {
                 ForEach(topic.words, id: \.self) { word in
                     let item = ChosenItem.term(word)
@@ -299,39 +331,6 @@ struct RoomView: View {
                 }
             } label: {
                 Image(systemName: "ellipsis.circle")
-            }
-        }
-    }
-}
-
-struct VisitLogView: View {
-    @EnvironmentObject private var log: VisitLog
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            List {
-                if log.entries.isEmpty {
-                    Text("Nothing yet. What you say in this visit appears here, on this phone only.")
-                        .foregroundStyle(.secondary)
-                }
-                ForEach(log.entries.reversed()) { entry in
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(entry.text)
-                        Text("\(entry.date.formatted(date: .omitted, time: .shortened)) · \(entry.how.rawValue)"
-                             + (entry.source.map { " · \($0)" } ?? "") + (entry.edited ? " · edited" : ""))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-            }
-            .navigationTitle("What I said")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
-                ToolbarItem(placement: .destructiveAction) {
-                    Button("Clear", role: .destructive) { log.clear() }.disabled(log.entries.isEmpty)
-                }
             }
         }
     }

@@ -58,12 +58,16 @@ jobs:
           key: spm-${{ runner.os }}-${{ hashFiles('ios/project.yml') }}
 
       - name: Build unsigned app
+        env:
+          # Registered under App Check > Manage debug tokens; read by FirebaseSetup at launch.
+          APPCHECK_DEBUG_TOKEN: ${{ secrets.APPCHECK_DEBUG_TOKEN }}
         run: |
           xcodebuild -project SayAhead.xcodeproj -scheme SayAhead -configuration Release \
             -destination 'generic/platform=iOS' -derivedDataPath build \
             -clonedSourcePackagesDirPath spm \
             -skipPackagePluginValidation -skipMacroValidation \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            APPCHECK_DEBUG_TOKEN="$APPCHECK_DEBUG_TOKEN" \
             build > build.log 2>&1 || { grep -E "error:" build.log | head -60; tail -80 build.log; exit 1; }
           echo "warnings: $(grep -cE 'warning:' build.log || true)"
 
