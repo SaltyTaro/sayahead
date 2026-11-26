@@ -58,7 +58,7 @@ export function DevicePanel() {
             aria-valuemax={100}
             aria-valuenow={Math.round(device.progress * 100)}
           >
-            <span style={{ width: `${Math.round(device.progress * 100)}%` }} />
+            <span style={{ transform: `scaleX(${device.progress})` }} />
           </div>
           <p className="tabular">
             {Math.round(device.progress * 100)}% · you can keep using SayAhead; drafts use the cloud until it

@@ -46,3 +46,14 @@ Changes made in response (commit "M1"):
 - The guard gained the `no-added-question` rule and inflection matching.
 
 The v2 probe measures the effect. Results are added below when it has run.
+
+## 2026-11-26: web, cloud calls (`npm run test:live`, Node 24, Firebase JS SDK 13.4)
+
+| Check | Result |
+|---|---|
+| Board from the 4-page sample handout, `gemini-3.5-flash-lite`, `ONLY_IN_CLOUD` with `responseJsonSchema` | 13.1 s on the first (cold) call. 6 topics, every page number correct, no personal data. |
+| Compose, `ONLY_IN_CLOUD`, probe cases p01 to p04 | 5.6 s cold, then 3.5, 1.9 and 2.4 s. Every case had passing drafts on the first try. |
+| Compose in the browser (headless Chrome, cloud fallback) | 3.5 s; 3 drafts passed the guard. |
+
+Not measured yet: Gemini Nano in desktop Chrome. Its timings depend on the laptop's GPU, so they
+are recorded on the Diagnostics page (`/diagnostics`, with "Download report").
