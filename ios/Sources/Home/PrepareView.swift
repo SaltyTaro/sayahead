@@ -96,7 +96,7 @@ struct PrepareView: View {
                 } icon: {
                     Inset(symbol: "lock", size: .small)
                 }
-                .labelStyle(InsetLabelStyle())
+                .labelStyle(InsetLabelStyle(alignment: .top))
                 Button {
                     Task { await build() }
                 } label: {
@@ -109,10 +109,19 @@ struct PrepareView: View {
         .background(Theme.ground)
     }
 
-    /// The build timer reads like a departures board while Gemini works.
+    /// The build timer reads like a departures board while Gemini works. It scrolls when the text
+    /// is too large to fit.
     private func buildingView(_ started: Date) -> some View {
+        ViewThatFits(in: .vertical) {
+            buildingContent(started)
+            ScrollView { buildingContent(started) }
+        }
+        .background(Theme.ground)
+    }
+
+    private func buildingContent(_ started: Date) -> some View {
         VStack(spacing: 20) {
-            Spacer()
+            Spacer(minLength: 0)
             Text("Reading \(pdf.name) in the cloud")
                 .font(.headline)
                 .multilineTextAlignment(.center)
@@ -131,11 +140,10 @@ struct PrepareView: View {
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
-            Spacer()
+            Spacer(minLength: 0)
         }
         .padding()
         .frame(maxWidth: .infinity)
-        .background(Theme.ground)
     }
 
     private func build() async {

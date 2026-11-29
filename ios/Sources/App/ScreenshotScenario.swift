@@ -48,7 +48,7 @@ struct ScreenshotRoot: View {
                 RoomView(visit: sample, room: .preview(chosen: chosen, heard: heard, outcome: outcome(chosen)))
             }
         case .say:
-            SaySheet(text: Self.drafts[0], source: "on-device") { _, _ in }
+            SaySheet(text: Self.drafts[0], source: "on-device") { _, _, _ in }
         case .show:
             ShowView(text: Self.drafts[0])
         case .prepare:

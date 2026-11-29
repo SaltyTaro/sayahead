@@ -20,10 +20,12 @@ struct BoardSectionTitle: View {
     }
 }
 
-/// Icon and title side by side, centred vertically, for inset pictograms.
+/// Icon and title side by side for inset pictograms: centred for one line, `.top` for paragraphs.
 struct InsetLabelStyle: LabelStyle {
+    var alignment: VerticalAlignment = .center
+
     func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: 12) {
+        HStack(alignment: alignment, spacing: 12) {
             configuration.icon
             configuration.title
         }

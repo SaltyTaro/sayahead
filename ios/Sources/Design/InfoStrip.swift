@@ -18,12 +18,14 @@ struct InfoStrip: View {
             content
                 .frame(maxWidth: .infinity, alignment: .leading)
             if case .heard = sign, let clearHeard {
-                Button("Clear what staff said", systemImage: "xmark", action: clearHeard)
-                    .labelStyle(.iconOnly)
-                    .font(.body.bold())
-                    .foregroundStyle(.white)
-                    .frame(width: 44, height: 44)
-                    .buttonStyle(.pressable)
+                Button(action: clearHeard) {
+                    Label("Clear what staff said", systemImage: "xmark")
+                        .labelStyle(.iconOnly)
+                        .font(.body.bold())
+                        .foregroundStyle(.white)
+                        .frame(width: 44, height: 44)
+                }
+                .buttonStyle(.pressable)
             }
         }
         .padding(.horizontal)

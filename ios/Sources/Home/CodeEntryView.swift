@@ -44,7 +44,7 @@ struct CodeEntryView: View {
                         } icon: {
                             Inset(symbol: "exclamationmark.triangle", size: .small)
                         }
-                        .labelStyle(InsetLabelStyle())
+                        .labelStyle(InsetLabelStyle(alignment: .top))
                     }
                     Button {
                         Task { await open() }

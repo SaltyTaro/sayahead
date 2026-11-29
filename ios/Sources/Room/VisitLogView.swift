@@ -7,6 +7,7 @@ struct VisitLogView: View {
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var log: VisitLog
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     @State private var recap: RecapDraft?
     @State private var recapMillis = 0
@@ -24,8 +25,12 @@ struct VisitLogView: View {
                                                description: Text("What you say in this visit appears here, on this iPhone only."))
                             .listRowBackground(Theme.panel)
                     }
+                    // Time beside the words normally; above them at accessibility sizes.
+                    let row = dynamicTypeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+                        : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 12))
                     ForEach(entries.reversed()) { entry in
-                        HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        row {
                             // The time column reads like a departures board.
                             Text(entry.date.formatted(date: .omitted, time: .shortened))
                                 .font(.subheadline.bold().monospacedDigit())

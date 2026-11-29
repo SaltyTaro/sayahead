@@ -85,6 +85,8 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
 
     private func refreshVoices() {
         let region = AVSpeechSynthesisVoice.currentLanguageCode()
+        // Apple's own default for the language beats the old voices (Fred, Junior…) of equal quality.
+        let systemDefault = AVSpeechSynthesisVoice(language: region.hasPrefix("en") ? region : "en-US")?.identifier
         voices = AVSpeechSynthesisVoice.speechVoices()
             .filter {
                 $0.language.hasPrefix("en")
@@ -93,6 +95,7 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
             }
             .sorted { a, b in
                 if a.quality.rawValue != b.quality.rawValue { return a.quality.rawValue > b.quality.rawValue }
+                if (a.identifier == systemDefault) != (b.identifier == systemDefault) { return a.identifier == systemDefault }
                 if (a.language == region) != (b.language == region) { return a.language == region }
                 return a.name < b.name
             }
@@ -152,10 +155,18 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     }
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
-        Task { @MainActor in self.speaking = false }
+        Task { @MainActor in self.finished() }
     }
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
-        Task { @MainActor in self.speaking = false }
+        Task { @MainActor in self.finished() }
+    }
+
+    /// Speech ended: give other apps their full volume back.
+    private func finished() {
+        speaking = false
+        if !synthesizer.isSpeaking {
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }
     }
 }

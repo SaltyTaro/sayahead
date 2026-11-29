@@ -23,6 +23,8 @@ targets:
       # GoogleService-Info.plist is dropped in here by CI from a repo secret.
       - path: Resources
         buildPhase: resources
+        excludes:
+          - "Fonts/README.md"
       # The shared contract (tiles, prompts, sample board, probe) ships as a folder named "shared".
       - path: ../shared
         type: folder

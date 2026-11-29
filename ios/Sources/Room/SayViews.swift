@@ -5,14 +5,15 @@ import UIKit
 struct SaySheet: View {
     let original: String
     let source: String?
-    let onSpoken: (_ text: String, _ edited: Bool) -> Void
+    /// Called once the words are spoken or put on screen (`shown`).
+    let onSpoken: (_ text: String, _ edited: Bool, _ shown: Bool) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var speaker = Speaker.shared
     @State private var text: String
     @State private var showing = false
 
-    init(text: String, source: String?, onSpoken: @escaping (_ text: String, _ edited: Bool) -> Void) {
+    init(text: String, source: String?, onSpoken: @escaping (_ text: String, _ edited: Bool, _ shown: Bool) -> Void) {
         original = text
         self.source = source
         self.onSpoken = onSpoken
@@ -50,7 +51,7 @@ struct SaySheet: View {
                         .accessibilityLabel("Your words")
                     Button {
                         speaker.speak(trimmed)
-                        onSpoken(trimmed, trimmed != original)
+                        onSpoken(trimmed, trimmed != original, false)
                         dismiss()
                     } label: {
                         Label("Speak", systemImage: "speaker.wave.2.fill").font(.title3.bold())
@@ -58,7 +59,7 @@ struct SaySheet: View {
                     .buttonStyle(.signPrimary)
                     .disabled(trimmed.isEmpty)
                     Button {
-                        onSpoken(trimmed, trimmed != original)
+                        onSpoken(trimmed, trimmed != original, true)
                         showing = true
                     } label: {
                         Label("Show on screen", systemImage: "text.viewfinder").font(.title3.bold())
@@ -98,11 +99,12 @@ struct ShowView: View {
                 .minimumScaleFactor(0.1)
                 .foregroundStyle(Theme.sign)
                 .multilineTextAlignment(.center)
+                // Rotate first, then pad, so a flipped sentence never slides under Flip and Done.
+                .rotationEffect(.degrees(flipped ? 180 : 0))
+                .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: flipped)
                 .padding(.horizontal, 24)
                 .padding(.top, 24)
                 .padding(.bottom, 96)
-                .rotationEffect(.degrees(flipped ? 180 : 0))
-                .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: flipped)
                 .dynamicTypeSize(.large)
         }
         .overlay(alignment: .bottom) {

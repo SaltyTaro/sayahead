@@ -12,6 +12,7 @@ struct RoomView: View {
     @StateObject private var room: RoomModel
     @ObservedObject private var speaker = Speaker.shared
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @FocusState private var typingFocused: Bool
     @State private var say: SayRequest?
@@ -54,11 +55,15 @@ struct RoomView: View {
         .background(Theme.ground)
         .navigationTitle(visit.title)
         .navigationBarTitleDisplayMode(.inline)
+        // The bar joins the sign band: solid yellow with black type in both appearances.
+        .toolbarBackground(Theme.sign, for: .navigationBar)
+        .toolbarBackgroundVisibility(.visible, for: .navigationBar)
+        .toolbarColorScheme(.light, for: .navigationBar)
         .toolbar { toolbar }
         .sheet(item: $say) { request in
-            SaySheet(text: request.text, source: request.source) { text, edited in
+            SaySheet(text: request.text, source: request.source) { text, edited, shown in
                 log.add(text, how: request.source == nil ? .tiles : .draft, source: request.source,
-                        edited: edited, visit: visit.id)
+                        edited: edited, shown: shown, visit: visit.id)
                 lastSaid = text
                 room.clear()
             }
@@ -84,18 +89,15 @@ struct RoomView: View {
                 wait: { immediate("wait", resources: resources) },
                 type: { typingFocused = true }
             )
-            if let sign = stripSign {
-                InfoStrip(sign: sign, clearHeard: room.heard.isEmpty ? nil : clearHeard)
-                    .transition(.opacity)
-            }
-            // At the largest text sizes the composer scrolls with the board, so nothing is squeezed.
-            if !dynamicTypeSize.isAccessibilitySize {
+            if pinsHeader {
+                strip
                 composerPanel(composer: composer)
             }
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
-                        if dynamicTypeSize.isAccessibilitySize {
+                        if !pinsHeader {
+                            strip
                             composerPanel(composer: composer)
                         }
                         results.id(resultsID)
@@ -104,16 +106,42 @@ struct RoomView: View {
                 }
                 .scrollDismissesKeyboard(.interactively)
                 .onChange(of: room.composing) { _, composing in
-                    guard !composing, room.outcome != nil else { return }
+                    guard !composing, let outcome = room.outcome else { return }
                     if reduceMotion {
                         proxy.scrollTo(resultsID, anchor: .top)
                     } else {
                         withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo(resultsID, anchor: .top) }
                     }
+                    AccessibilityNotification.Announcement(announcement(for: outcome)).post()
                 }
             }
         }
         .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: stripSign)
+    }
+
+    /// The strip and composer stay pinned under the band only when there is room: not in landscape
+    /// and not at accessibility text sizes, where they scroll with the board instead. The band
+    /// itself is always pinned, so Stop and Wait stay one tap away.
+    private var pinsHeader: Bool {
+        !dynamicTypeSize.isAccessibilitySize && verticalSizeClass != .compact
+    }
+
+    @ViewBuilder
+    private var strip: some View {
+        if let sign = stripSign {
+            InfoStrip(sign: sign, clearHeard: room.heard.isEmpty ? nil : clearHeard)
+                .transition(.opacity)
+        }
+    }
+
+    private func announcement(for outcome: ComposeOutcome) -> String {
+        let place = outcome.source == .onDevice ? "on this iPhone" : "in the cloud"
+        switch (outcome.source, outcome.passingDrafts.count) {
+        case (.error, _): return "AI isn’t available right now. Your tiles-only sentence is ready."
+        case (_, 0): return "No draft kept everything you chose. Your tiles-only sentence is ready."
+        case (_, 1): return "1 draft ready, made \(place)."
+        case (_, let n): return "\(n) drafts ready, made \(place)."
+        }
     }
 
     /// What the black strip says now: drafting beats what staff said, which beats what you said.
@@ -200,8 +228,10 @@ struct RoomView: View {
             room.clear()
         } label: {
             Label("Speak as is", systemImage: "speaker.wave.2.fill")
+                .lineLimit(1)
         }
-        .buttonStyle(.signOutline)
+        // Its natural width, so the primary Draft gets the rest of the row.
+        .buttonStyle(SignButtonStyle(kind: .outline, fullWidth: false))
         .disabled(!room.hasMessage)
         .accessibilityHint("Speaks your tiles and words without AI")
     }
@@ -332,11 +362,17 @@ struct RoomView: View {
 
     private func topicCard(_ topic: VisitBoard.Topic) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .center, spacing: 10) {
+            // Side by side normally; stacked at accessibility sizes so the topic tile keeps its width.
+            let head = dynamicTypeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+                : AnyLayout(HStackLayout(alignment: .center, spacing: 10))
+            head {
                 TileButton(item: .term(topic.label), selected: room.chosen.contains(.term(topic.label))) {
                     room.toggle(.term(topic.label))
                 }
-                Spacer(minLength: 0)
+                if !dynamicTypeSize.isAccessibilitySize {
+                    Spacer(minLength: 0)
+                }
                 pageButton(topic)
             }
             if !topic.gloss.isEmpty {
@@ -391,7 +427,7 @@ struct RoomView: View {
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
-            Menu("More", systemImage: "ellipsis.circle") {
+            Menu("More", systemImage: "ellipsis") {
                 Button("What I said", systemImage: "list.bullet.rectangle") { showLog = true }
                 Menu("Voice: \(speaker.currentVoiceName)", systemImage: "waveform") {
                     Picker("Voice", selection: $speaker.voiceChoice) {
@@ -412,6 +448,7 @@ struct RoomView: View {
                     Button("Get a more natural voice", systemImage: "arrow.down.circle") { showVoiceHelp = true }
                 }
             }
+            .tint(Theme.onSign)
         }
     }
 }

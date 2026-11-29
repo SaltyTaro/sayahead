@@ -14,15 +14,18 @@ struct SignBand: View {
                 acts(withInsets: false)
             }
             Spacer(minLength: 8)
-            Button("Type my own words", systemImage: "keyboard", action: type)
-                .labelStyle(.iconOnly)
-                .font(.title2.bold())
-                .foregroundStyle(Theme.onSign)
-                .frame(width: Theme.tap, height: Theme.tap)
-                .overlay {
-                    RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.onSign, lineWidth: 2)
-                }
-                .buttonStyle(.pressable)
+            // The frame sits inside the label so the whole 48-pt square is the tap target.
+            Button(action: type) {
+                Label("Type my own words", systemImage: "keyboard")
+                    .labelStyle(.iconOnly)
+                    .font(.title2.bold())
+                    .foregroundStyle(Theme.onSign)
+                    .frame(width: Theme.tap, height: Theme.tap)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.onSign, lineWidth: 2)
+                    }
+            }
+            .buttonStyle(.pressable)
         }
         .padding(.horizontal)
         .padding(.vertical, 10)
@@ -55,8 +58,6 @@ struct SignBand: View {
                     .font(Theme.display(36, relativeTo: .largeTitle))
                     .foregroundStyle(Theme.onSign)
                     .fixedSize()
-                    // Hind sits high in its line box; this centres it on the inset.
-                    .padding(.top, 6)
             }
             .frame(minHeight: Theme.tap)
         }
