@@ -58,6 +58,8 @@ export function getAi(): AI {
   return ai;
 }
 
+/** Starts Firebase first, so a page that hasn't called the AI yet still reports the real mode. */
 export function appCheckMode() {
+  if (firebaseConfigured) firebaseApp();
   return appCheckState;
 }
