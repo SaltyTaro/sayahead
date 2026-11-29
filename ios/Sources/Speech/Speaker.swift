@@ -8,6 +8,10 @@ import Foundation
 /// Voice choice, most human first: the person's Personal Voice if they turned it on, else the voice
 /// they picked, else the most natural English voice installed (Premium, then Enhanced). Asking for
 /// "an en-US voice" instead returns the small default voice, which sounds robotic.
+///
+/// The synthesizer and the audio session work on their own serial queue (`SpeechEngine`). Loading a
+/// Premium voice, stopping speech and activating audio can each take a moment; on the main thread
+/// that froze the app when the person switched voices.
 @MainActor
 final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     static let shared = Speaker()
@@ -15,7 +19,10 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     @Published private(set) var speaking = false
     @Published private(set) var personalVoiceName: String?
     @Published var usePersonalVoice = UserDefaults.standard.bool(forKey: "usePersonalVoice") {
-        didSet { UserDefaults.standard.set(usePersonalVoice, forKey: "usePersonalVoice") }
+        didSet {
+            UserDefaults.standard.set(usePersonalVoice, forKey: "usePersonalVoice")
+            resolveVoice()
+        }
     }
     @Published var rate: Float = UserDefaults.standard.object(forKey: "speechRate") as? Float
         ?? AVSpeechUtteranceDefaultSpeechRate {
@@ -28,9 +35,14 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
             guard voiceChoice != oldValue else { return }
             UserDefaults.standard.set(voiceChoice.isEmpty ? nil : voiceChoice, forKey: "voiceIdentifier")
             usePersonalVoice = false
+            resolveVoice()
             speak(Self.sample)
         }
     }
+    /// English voices on this iPhone, most natural first.
+    @Published private(set) var voices: [AVSpeechSynthesisVoice] = []
+    /// The voice speech uses now, resolved once per change rather than on every redraw.
+    @Published private(set) var activeVoice: AVSpeechSynthesisVoice?
 
     static let sample = "Hello. Please give me a moment to answer."
 
@@ -41,31 +53,26 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         + "voice marked Premium or Enhanced, such as Ava, Zoe or Evan. SayAhead then uses the most natural "
         + "voice on this iPhone. Voices run on the iPhone, so they work offline. "
         + "To speak in your own voice, set up Personal Voice in Settings, then Accessibility."
-    /// English voices on this iPhone, most natural first.
-    @Published private(set) var voices: [AVSpeechSynthesisVoice] = []
 
-    private let synthesizer = AVSpeechSynthesizer()
+    private let engine = SpeechEngine()
+    private var personalVoice: AVSpeechSynthesisVoice?
     private var voicesObserver: NSObjectProtocol?
 
     override init() {
         super.init()
-        synthesizer.delegate = self
-        refreshPersonalVoice()
+        engine.synthesizer.delegate = self
         refreshVoices()
         // A voice downloaded in Settings shows up without restarting the app.
         voicesObserver = NotificationCenter.default.addObserver(
             forName: AVSpeechSynthesizer.availableVoicesDidChangeNotification, object: nil, queue: .main
         ) { [weak self] _ in
-            Task { @MainActor in
-                self?.refreshVoices()
-                self?.refreshPersonalVoice()
-            }
+            Task { @MainActor in self?.refreshVoices() }
         }
     }
 
     /// The voice speech uses now, for menus and Diagnostics.
     var currentVoiceName: String {
-        guard let voice = currentVoice() else { return "System default" }
+        guard let voice = activeVoice else { return "System default" }
         if voice.voiceTraits.contains(.isPersonalVoice) { return "\(voice.name) (Personal Voice)" }
         return "\(voice.name) (\(Self.qualityLabel(voice)))"
     }
@@ -83,11 +90,35 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         !voices.contains { $0.quality == .premium || $0.quality == .enhanced }
     }
 
+    func speak(_ text: String) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        let utterance = AVSpeechUtterance(string: trimmed)
+        utterance.rate = rate
+        utterance.voice = activeVoice
+        engine.speak(utterance)
+    }
+
+    func stop() {
+        engine.stop()
+    }
+
+    func requestPersonalVoice() {
+        AVSpeechSynthesizer.requestPersonalVoiceAuthorization { [weak self] _ in
+            Task { @MainActor in
+                self?.refreshVoices()
+                if self?.personalVoiceName != nil { self?.usePersonalVoice = true }
+            }
+        }
+    }
+
+    /// Reads the installed voices once (it is slow) and resolves the voice in use.
     private func refreshVoices() {
+        let all = AVSpeechSynthesisVoice.speechVoices()
         let region = AVSpeechSynthesisVoice.currentLanguageCode()
         // Apple's own default for the language beats the old voices (Fred, Junior…) of equal quality.
         let systemDefault = AVSpeechSynthesisVoice(language: region.hasPrefix("en") ? region : "en-US")?.identifier
-        voices = AVSpeechSynthesisVoice.speechVoices()
+        voices = all
             .filter {
                 $0.language.hasPrefix("en")
                     && !$0.voiceTraits.contains(.isNoveltyVoice)
@@ -99,55 +130,21 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
                 if (a.language == region) != (b.language == region) { return a.language == region }
                 return a.name < b.name
             }
+        personalVoice = AVSpeechSynthesizer.personalVoiceAuthorizationStatus == .authorized
+            ? all.first { $0.voiceTraits.contains(.isPersonalVoice) }
+            : nil
+        personalVoiceName = personalVoice?.name
+        resolveVoice()
     }
 
-    func speak(_ text: String) {
-        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
-        // Play through the speaker even when the ring/silent switch is on: in a clinic the
-        // person's voice must always be heard.
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio,
-                                                         options: [.duckOthers])
-        try? AVAudioSession.sharedInstance().setActive(true)
-        if synthesizer.isSpeaking { synthesizer.stopSpeaking(at: .immediate) }
-        let utterance = AVSpeechUtterance(string: trimmed)
-        utterance.rate = rate
-        utterance.voice = currentVoice()
-        synthesizer.speak(utterance)
-    }
-
-    func stop() {
-        synthesizer.stopSpeaking(at: .immediate)
-    }
-
-    func requestPersonalVoice() {
-        AVSpeechSynthesizer.requestPersonalVoiceAuthorization { [weak self] _ in
-            Task { @MainActor in
-                self?.refreshPersonalVoice()
-                if self?.personalVoiceName != nil { self?.usePersonalVoice = true }
-            }
+    private func resolveVoice() {
+        if usePersonalVoice, let personalVoice {
+            activeVoice = personalVoice
+        } else if !voiceChoice.isEmpty, let chosen = voices.first(where: { $0.identifier == voiceChoice }) {
+            activeVoice = chosen
+        } else {
+            activeVoice = voices.first
         }
-    }
-
-    private func refreshPersonalVoice() {
-        guard AVSpeechSynthesizer.personalVoiceAuthorizationStatus == .authorized else {
-            personalVoiceName = nil
-            return
-        }
-        personalVoiceName = AVSpeechSynthesisVoice.speechVoices()
-            .first { $0.voiceTraits.contains(.isPersonalVoice) }?.name
-    }
-
-    private func currentVoice() -> AVSpeechSynthesisVoice? {
-        if usePersonalVoice, AVSpeechSynthesizer.personalVoiceAuthorizationStatus == .authorized,
-           let voice = AVSpeechSynthesisVoice.speechVoices().first(where: { $0.voiceTraits.contains(.isPersonalVoice) }) {
-            return voice
-        }
-        if !voiceChoice.isEmpty, let chosen = AVSpeechSynthesisVoice(identifier: voiceChoice) {
-            return chosen
-        }
-        return voices.first ?? AVSpeechSynthesisVoice(language: AVSpeechSynthesisVoice.currentLanguageCode().hasPrefix("en")
-                                                      ? AVSpeechSynthesisVoice.currentLanguageCode() : "en-US")
     }
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
@@ -155,18 +152,43 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     }
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
-        Task { @MainActor in self.finished() }
+        Task { @MainActor in self.speaking = false }
     }
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
-        Task { @MainActor in self.finished() }
+        Task { @MainActor in self.speaking = false }
+    }
+}
+
+/// Owns the synthesizer and the audio session, and touches them only on one serial queue, off the
+/// main thread.
+final class SpeechEngine: @unchecked Sendable {
+    let synthesizer = AVSpeechSynthesizer()
+    private let queue = DispatchQueue(label: "io.github.saltytaro.sayahead.speech", qos: .userInitiated)
+    private var sessionReady = false
+
+    func speak(_ utterance: AVSpeechUtterance) {
+        queue.async { [self] in
+            prepareSession()
+            if synthesizer.isSpeaking { synthesizer.stopSpeaking(at: .immediate) }
+            synthesizer.speak(utterance)
+        }
     }
 
-    /// Speech ended: give other apps their full volume back.
-    private func finished() {
-        speaking = false
-        if !synthesizer.isSpeaking {
-            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    func stop() {
+        queue.async { [self] in
+            synthesizer.stopSpeaking(at: .immediate)
         }
+    }
+
+    /// Once: play through the speaker even when the ring/silent switch is on (in a clinic the
+    /// person's voice must always be heard). Podcasts pause and music mixes, so the session never
+    /// needs to be released between sentences.
+    private func prepareSession() {
+        guard !sessionReady else { return }
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .spokenAudio, options: [.interruptSpokenAudioAndMixWithOthers])
+        try? session.setActive(true)
+        sessionReady = true
     }
 }
