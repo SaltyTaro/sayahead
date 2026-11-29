@@ -226,3 +226,72 @@ Motion is press feedback and re-signing only, as listed above, plus a 200ms ease
 - **Don't** add coloured side stripes to notices or cards; status goes in the inset square.
 - **Don't** animate tile selection, or add motion beyond press feedback, hover fills, the progress fill, the band re-sign and the Show flip.
 - **Don't** use a second typeface, uppercase headings, or tracking on body text.
+
+## iPhone (SwiftUI)
+
+The iPhone app uses the same Terminal Yellow system. Apple's Human Interface Guidelines govern its
+structure; the brand shows through tint, colour, type, pictograms and content.
+
+**Code:** `ios/Sources/Design/` (Theme, Inset, SignBand, InfoStrip, DeparturesReadout,
+BoardSectionTitle, SignButtonStyle).
+**Colours:** `ios/Resources/Assets.xcassets`.
+
+### Colours
+
+| Role | Light | Dark | Use |
+|---|---|---|---|
+| AccentColor (the tint) | #111111 | #FFCC00 | Back buttons, links, switches. Ink by day, sign yellow by night. |
+| Sign / OnSign | #FFCC00 / #111111 | same | Band, room nav bar, selected tiles, the one primary button, readouts. Always black on yellow. |
+| Ink / InkGlyph | #111111 / #FFFFFF | #F2F2EE / #111111 | Inset squares, heavy rules, borders. The square inverts in dark mode. |
+| Ground / Panel | #F1F1EE / #FFFFFF | #0C0C0B / #1C1C1A | Page and card surfaces |
+| Line / LineStrong | #CFCFCA / #8A8A84 | #3A3A37 / #7A7A74 | Card and tile borders |
+| Frame | #1A1A1A | #242422 | The info strip, departures readouts, draft numbers, refusal chips |
+
+### Type
+
+- **Interface text:** San Francisco text styles with Dynamic Type.
+- **Display moments:** Hind Bold for Stop and Wait, the Home tagline, Show mode and the build
+  timer, via `.custom(_:size:relativeTo:)`, so it scales with Dynamic Type too.
+- **Hind's metrics:** the bundled Hind has Latin display metrics (`ios/Resources/Fonts/README.md`).
+- **Numerals:** times, durations, codes and draft numbers use monospaced digits.
+
+### Components
+
+- **Room navigation bar:** a solid sign-yellow bar in light style, so it joins the band in both
+  appearances.
+- **Sign band:** pinned under the bar on every room layout.
+  - Contents: Stop | Wait as black insets with Hind labels, and a 48-pt keyboard button.
+  - Layout: `ViewThatFits` drops the insets before anything wraps.
+  - Size: Dynamic Type is capped at AX2.
+- **Info strip:** a black strip under the band that re-signs. Drafting beats what staff said,
+  which beats what you said.
+- **Pinning:** the strip and composer stay pinned only in portrait at non-accessibility sizes.
+  Otherwise they scroll with the board.
+- **Tiles:**
+  - Normal: square, panel fill, 1.5-pt strong line.
+  - Selected: yellow, a 3-pt black border and a tick.
+  - Chips: in the message row, with a 3-pt ink border. Refusal chips are Frame with yellow type.
+- **Drafts:**
+  - A departures readout ("On this iPhone · 0.9 s · checked") sits above numbered cards.
+  - A tiles-only card is always offered.
+  - Hidden drafts sit in a disclosure, with plain reasons.
+- **Buttons:**
+  - `SignButtonStyle` comes in three kinds: primary (sign), ink and outline.
+  - Size and shape: 48 pt minimum, 2-pt corners.
+  - Press: 97% over 120 ms, instant with Reduce Motion.
+- **Show:** black screen with Hind Bold in sign yellow, fitted to the screen. Flip rotates 180°
+  (instant with Reduce Motion), and the screen stays awake.
+- **Lists and forms:** Home, Settings, the log, the board editor and Diagnostics are native
+  inset-grouped lists. They use Ground behind panels and inset pictograms in their rows.
+
+### Rules
+
+- **Native first:**
+  - Navigation stacks, sheets, swipe actions, pickers, sliders and `ContentUnavailableView` stay
+    system components.
+  - SF Symbols replace Phosphor on iOS.
+- **One yellow action per screen:** Draft, Speak, Build my board, Open board.
+- **Dark mode is first-class.** The band and Show stay yellow on black.
+- **App icon:**
+  - The mark on sign yellow, with a dark variant: a yellow bubble on #111111.
+  - Rendered from the web mark (`web/public/favicon.svg`) with headless Chrome.

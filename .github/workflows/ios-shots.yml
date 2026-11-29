@@ -26,7 +26,7 @@ jobs:
         working-directory: ios
     env:
       BUNDLE_ID: io.github.saltytaro.sayahead
-      ALL_SCREENS: home settings room room-chosen room-drafts say show prepare building review code log diagnostics
+      ALL_SCREENS: home settings room room-chosen room-drafts room-board room-topics say show prepare building review code log diagnostics
       XL_SCREENS: home room-drafts say settings
     steps:
       - uses: actions/checkout@v7

@@ -8,6 +8,9 @@ enum ScreenshotScenario: String, CaseIterable {
     case home, settings, room
     case roomChosen = "room-chosen"
     case roomDrafts = "room-drafts"
+    /// The board scrolled to the core tiles, and to the visit's topic cards.
+    case roomBoard = "room-board"
+    case roomTopics = "room-topics"
     case say, show, prepare, building, review, code, log, diagnostics
 
     static var current: ScreenshotScenario? {
@@ -46,6 +49,15 @@ struct ScreenshotRoot: View {
         case .roomDrafts:
             NavigationStack {
                 RoomView(visit: sample, room: .preview(chosen: chosen, heard: heard, outcome: outcome(chosen)))
+            }
+        case .roomBoard:
+            NavigationStack {
+                RoomView(visit: sample, room: .preview(chosen: chosen, heard: heard),
+                         initialAnchor: UnitPoint(x: 0.5, y: 0.32))
+            }
+        case .roomTopics:
+            NavigationStack {
+                RoomView(visit: sample, room: .preview(chosen: chosen, heard: heard), initialAnchor: .bottom)
             }
         case .say:
             SaySheet(text: Self.drafts[0], source: "on-device") { _, _, _ in }

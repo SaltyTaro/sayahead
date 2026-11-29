@@ -23,9 +23,12 @@ struct RoomView: View {
     @State private var lastSaid = ""
 
     private let resultsID = "results"
+    /// Where the board starts scrolled; only the screenshot scenarios set it.
+    private let initialAnchor: UnitPoint?
 
-    init(visit: Visit, room: RoomModel? = nil) {
+    init(visit: Visit, room: RoomModel? = nil, initialAnchor: UnitPoint? = nil) {
         self.visit = visit
+        self.initialAnchor = initialAnchor
         _room = StateObject(wrappedValue: room ?? RoomModel())
     }
 
@@ -105,6 +108,7 @@ struct RoomView: View {
                     }
                 }
                 .scrollDismissesKeyboard(.interactively)
+                .defaultScrollAnchor(initialAnchor)
                 .onChange(of: room.composing) { _, composing in
                     guard !composing, let outcome = room.outcome else { return }
                     if reduceMotion {
@@ -230,8 +234,10 @@ struct RoomView: View {
             Label("Speak as is", systemImage: "speaker.wave.2.fill")
                 .lineLimit(1)
         }
-        // Its natural width, so the primary Draft gets the rest of the row.
+        // Its natural width, never squeezed, so the primary Draft gets the rest of the row. When
+        // the row is too narrow, the composer's ViewThatFits stacks the buttons instead.
         .buttonStyle(SignButtonStyle(kind: .outline, fullWidth: false))
+        .fixedSize(horizontal: true, vertical: false)
         .disabled(!room.hasMessage)
         .accessibilityHint("Speaks your tiles and words without AI")
     }
