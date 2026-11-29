@@ -17,30 +17,44 @@ struct HomeView: View {
     var body: some View {
         NavigationStack(path: $path) {
             List {
-                // The sign: the app's mark and what SayAhead is for, on sign yellow.
-                HStack(alignment: .top, spacing: 14) {
-                    SayAheadMark()
-                        .frame(width: 56, height: 56)
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Say your own thing when the visit goes off script.")
-                            .font(.title2.bold())
-                            .foregroundStyle(Theme.onSign)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Text("Tap a few tiles, check the sentence, and speak it. Drafting works offline on this iPhone.")
-                            .font(.callout)
-                            .foregroundStyle(Theme.onSign)
+                // The sign is the way in: like the web's yellow "Try the sample visit", tapping it
+                // opens the sample visit. The mark is the app icon's, on the 16-pt gutter.
+                Button {
+                    path = [VisitStore.sampleID]
+                } label: {
+                    HStack(alignment: .top, spacing: 14) {
+                        SayAheadMark()
+                            .frame(width: 50)
+                            .padding(.top, 4)
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Say your own thing when the visit goes off script.")
+                                .font(.title2.bold())
+                                .fixedSize(horizontal: false, vertical: true)
+                            Text("Tap a few tiles, check the sentence, and speak it. Drafting works offline on this iPhone.")
+                                .font(.callout)
+                            HStack(spacing: 6) {
+                                Text("Try the sample visit")
+                                Image(systemName: "arrow.right").accessibilityHidden(true)
+                            }
+                            .font(.headline)
+                            .padding(.top, 6)
+                        }
                     }
+                    .foregroundStyle(Theme.onSign)
+                    .padding(.horizontal)
+                    .padding(.vertical, 18)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(.rect)
                 }
-                .padding(.horizontal)
-                .padding(.vertical, 18)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .buttonStyle(.pressable)
                 .overlay(alignment: .bottom) {
                     Rectangle().fill(Theme.onSign).frame(height: Theme.rule)
                 }
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Theme.sign)
                 .listRowSeparator(.hidden)
-                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Try the sample visit")
+                .accessibilityHint("Say your own thing when the visit goes off script.")
                 Section {
                     ForEach(visits.visits) { visit in
                         NavigationLink(value: visit.id) {
@@ -63,7 +77,7 @@ struct HomeView: View {
                         }
                     }
                 } header: {
-                    Text("Your visits")
+                    Text("Your visits").font(.subheadline.bold()).foregroundStyle(Theme.ink)
                 }
                 Section {
                     Button {
@@ -82,8 +96,12 @@ struct HomeView: View {
                         Text(importError).font(.callout).foregroundStyle(.red)
                             .listRowBackground(Theme.panel)
                     }
-                } footer: {
+                    // A row on Ground rather than a section footer, which draws its own background.
                     Text("Gemini reads the handout in the cloud, before the visit. What you say in the room stays on this iPhone.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.muted)
+                        .listRowBackground(Theme.ground)
+                        .listRowSeparator(.hidden)
                 }
             }
             // Square, ruled rows: the sign system has no rounded cards.

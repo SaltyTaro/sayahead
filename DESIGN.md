@@ -241,7 +241,7 @@ BoardSectionTitle, SignButtonStyle, SayAheadMark).
 | Role | Light | Dark | Use |
 |---|---|---|---|
 | AccentColor (the tint) | #111111 | #FFCC00 | Back buttons, links, switches. Ink by day, sign yellow by night. |
-| Sign / OnSign | #FFCC00 / #111111 | same | Band, room nav bar, Home's sign row, selected tiles, the one primary button, readouts. Always black on yellow. |
+| Sign / OnSign | #FFCC00 / #111111 | same | Band, room nav bar, Home's sign row (which opens the sample visit), selected tiles, the one primary button, readouts. Always black on yellow. |
 | Ink / InkGlyph | #111111 / #FFFFFF | #F2F2EE / #111111 | Inset squares, heavy rules, borders. The square inverts in dark mode. |
 | Muted | #4A4A46 | #B0B0AA | Secondary text and placeholders: 7.8:1 or better on Ground and Panel (the room needs AAA) |
 | Ground / Panel | #F1F1EE / #FFFFFF | #0C0C0B / #1C1C1A | Page and row surfaces |
@@ -285,7 +285,8 @@ BoardSectionTitle, SignButtonStyle, SayAheadMark).
   - Size and shape: 48 pt minimum, 2-pt corners.
   - Press: 97% over 120 ms, instant with Reduce Motion.
 - **Home:** a plain, square, ruled list on Ground.
-  - The first row is the sign: Home's yellow row carries the app's mark and the tagline in SF.
+  - The first row is the sign and the way in. Home's yellow row carries the app's mark and the
+    tagline in SF, and tapping it opens the sample visit (the web's yellow "Try the sample visit").
   - Visit and action rows carry inset pictograms.
 - **Show:** black screen with Hind Bold in sign yellow, fitted to the screen. Flip rotates 180°
   (instant with Reduce Motion), and the screen stays awake.

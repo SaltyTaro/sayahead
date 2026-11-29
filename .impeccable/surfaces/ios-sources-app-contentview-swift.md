@@ -34,6 +34,8 @@ FIRST VIEWPORT:
 - **Composer:** the message chips, own-words field, Speak as is, yellow Draft and Clear.
 - **Board:** scrolls below, with black-inset section titles and square tiles.
 
-FORM: established world, Terminal Yellow (`wayfinding-cartography-signage-terminal-yellow-wayfinding`), extended to a native surface whose structure Apple's guidelines govern. seed: none (pinned) "should we also implement the terminal yellow color scheme to the app" / "make the app good enough to launch in apple store".
+FORM: established world, Terminal Yellow (`wayfinding-cartography-signage-terminal-yellow-wayfinding`), extended to a native surface whose structure Apple's guidelines govern. seed: none (pinned)
+- **World:** "should we also implement the terminal yellow color scheme to the app" and "make the app good enough to launch in apple store".
+- **First-surface experience (2026-11-29):** asked whether the iPhone room keeps the web room's layout (the yellow band, Stop | Wait, and the black "Staff said" strip pinned at the top, the tiles and the Draft button under them, the board scrolling below), the user answered "Keep it".
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

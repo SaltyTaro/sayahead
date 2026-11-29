@@ -94,19 +94,20 @@ struct MessageChip: View {
     var body: some View {
         let refusal = item.isRefusal
         Button(action: remove) {
-            HStack(spacing: 8) {
+            // Sized so a typical three-tile message (Not yet · 3D scan · Noise) fits one row.
+            HStack(spacing: 6) {
                 if refusal {
                     Image(systemName: "hand.raised.fill")
-                        .font(.subheadline.bold())
+                        .font(.footnote.bold())
                         .accessibilityHidden(true)
                 }
-                Text(item.display).font(.title3.bold())
+                Text(item.display).font(.headline)
                 Image(systemName: "xmark")
-                    .font(.footnote.bold())
+                    .font(.caption.bold())
                     .accessibilityHidden(true)
             }
-            .padding(.leading, 14)
-            .padding(.trailing, 12)
+            .padding(.leading, 12)
+            .padding(.trailing, 10)
             .frame(minHeight: Theme.tap)
             .foregroundStyle(refusal ? Theme.sign : Theme.ink)
             .background(refusal ? Theme.frame : Theme.panel, in: .rect(cornerRadius: Theme.radius))
