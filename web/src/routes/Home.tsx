@@ -1,6 +1,6 @@
 // Home: your visits, the AI on this device, how SayAhead uses AI, and opening a shared code.
 import { useState, type FormEvent } from 'react';
-import { Cloud, Cpu, DeviceMobile, HandPalm, LockKey, Signpost, Wrench } from '@phosphor-icons/react';
+import { Cloud, Cpu, DeviceMobile, HandPalm, LockKey, Signpost, SpeakerHigh, Wrench } from '@phosphor-icons/react';
 import { deleteVisit, saveVisit, SAMPLE_ID, useVisits, type Visit } from '../data/visits';
 import { newId, plural, shortDate } from '../lib/format';
 import { totals } from '../bench/benchmark';
@@ -8,6 +8,7 @@ import { Link, navigate } from '../router';
 import { fetchSharedBoard, isValidCode, normalizeCode, ShareError, CODE_LENGTH } from '../share/share';
 import { useOnline } from '../net';
 import { DevicePanel } from '../ui/DevicePanel';
+import { VoicePanel } from '../ui/VoicePanel';
 import { AiStatus, Inset, TopBar } from '../ui/parts';
 
 function origin(visit: Visit): string {
@@ -70,6 +71,14 @@ export function Home() {
             AI on this device
           </h2>
           <DevicePanel />
+        </section>
+
+        <section className="section" aria-labelledby="voice-h">
+          <h2 id="voice-h">
+            <Inset icon={SpeakerHigh} size="sm" />
+            Your voice
+          </h2>
+          <VoicePanel />
         </section>
 
         <section className="section" aria-labelledby="how-h">

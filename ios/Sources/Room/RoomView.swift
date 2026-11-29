@@ -17,6 +17,7 @@ struct RoomView: View {
     @State private var showLog = false
     @State private var showWhyNot = false
     @State private var handoutPage: HandoutPage?
+    @State private var showVoiceHelp = false
 
     struct SayRequest: Identifiable {
         let id = UUID()
@@ -55,7 +56,18 @@ struct RoomView: View {
         .sheet(item: $handoutPage) { target in
             HandoutView(url: target.url, page: target.page, title: visit.pdfName ?? "Handout")
         }
+        .alert("A more natural voice", isPresented: $showVoiceHelp) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(Self.voiceHelp)
+        }
     }
+
+    static let voiceHelp =
+        "In Settings, search for “Voices”, open the Accessibility voices, and choose English. Download a "
+        + "voice marked Premium or Enhanced, such as Ava, Zoe or Evan. SayAhead then uses the most natural voice on "
+        + "this iPhone. Voices run on the iPhone, so they work offline.\n\n"
+        + "To speak in your own voice, set up Personal Voice in Settings, then Accessibility."
 
     // MARK: Layout
 
@@ -322,12 +334,28 @@ struct RoomView: View {
         ToolbarItem(placement: .topBarTrailing) {
             Menu {
                 Button { showLog = true } label: { Label("What I said", systemImage: "list.bullet.rectangle") }
-                if let name = speaker.personalVoiceName {
-                    Toggle(isOn: $speaker.usePersonalVoice) { Label("Use \(name)", systemImage: "person.wave.2") }
-                } else {
-                    Button { speaker.requestPersonalVoice() } label: {
-                        Label("Use my Personal Voice", systemImage: "person.wave.2")
+                Menu {
+                    Picker("Voice", selection: Binding(
+                        get: { speaker.voiceIdentifier ?? "" },
+                        set: { speaker.choose(voice: $0.isEmpty ? nil : $0) }
+                    )) {
+                        Text("Most natural on this iPhone").tag("")
+                        ForEach(speaker.voices, id: \.identifier) { voice in
+                            Text("\(voice.name) · \(Speaker.qualityLabel(voice))").tag(voice.identifier)
+                        }
                     }
+                    if let name = speaker.personalVoiceName {
+                        Toggle(isOn: $speaker.usePersonalVoice) { Label("Use \(name)", systemImage: "person.wave.2") }
+                    } else {
+                        Button { speaker.requestPersonalVoice() } label: {
+                            Label("Use my Personal Voice", systemImage: "person.wave.2")
+                        }
+                    }
+                    Button { showVoiceHelp = true } label: {
+                        Label("Get a more natural voice", systemImage: "arrow.down.circle")
+                    }
+                } label: {
+                    Label("Voice: \(speaker.currentVoiceName)", systemImage: "waveform")
                 }
             } label: {
                 Image(systemName: "ellipsis.circle")

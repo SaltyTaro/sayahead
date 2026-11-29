@@ -701,3 +701,36 @@
     width: 44px;
   }
 }
+
+/* The voice SayAhead speaks with. */
+.voice-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-5);
+  background: var(--panel);
+  border: 2px solid var(--line);
+}
+
+.voice-panel .field {
+  max-width: 640px;
+}
+
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.range {
+  flex: 1;
+  min-height: var(--tap);
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.range-row output {
+  min-width: 4ch;
+  font-size: var(--fs-21);
+  font-weight: 700;
+}

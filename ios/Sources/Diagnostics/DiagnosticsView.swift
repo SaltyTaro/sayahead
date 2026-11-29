@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import AVFoundation
 import FoundationModels
 import FirebaseAILogic
 import SayAheadCore
@@ -43,6 +44,8 @@ struct DiagnosticsView: View {
             // without FoundationModels and every hybrid call silently goes to the cloud.
             LabeledContent("Firebase on-device", value: String(describing: FirebaseAI.SystemLanguageModel.default.availability))
             LabeledContent("Firebase configured", value: FirebaseSetup.isConfigured ? "yes" : "no")
+            LabeledContent("Voice", value: Speaker.shared.currentVoiceName)
+            LabeledContent("English voices", value: "\(Speaker.shared.voices.count) (\(Speaker.shared.voices.filter { $0.quality != .default }.count) Premium or Enhanced)")
             LabeledContent("App Check token", value: FirebaseSetup.usesInjectedDebugToken
                            ? "registered (from the build)" : "this install (register it by hand)")
             if let token = FirebaseSetup.debugToken() {

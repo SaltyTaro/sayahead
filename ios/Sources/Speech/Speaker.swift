@@ -2,8 +2,12 @@ import AVFoundation
 import Foundation
 
 /// Speaks text with the system synthesizer. This is the operating system's text-to-speech, not a
-/// generative model: all AI inference in the app goes through Firebase AI Logic. If the person has
-/// a Personal Voice and allows it, the app speaks in their own voice.
+/// generative model: all AI inference in the app goes through Firebase AI Logic. Every voice runs on
+/// the iPhone, so speech works offline and the words never leave the device.
+///
+/// Voice choice, most human first: the person's Personal Voice if they turned it on, else the voice
+/// they picked, else the most natural English voice installed (Premium, then Enhanced). Asking for
+/// "an en-US voice" instead returns the small default voice, which sounds robotic.
 @MainActor
 final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     static let shared = Speaker()
@@ -17,13 +21,71 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         ?? AVSpeechUtteranceDefaultSpeechRate {
         didSet { UserDefaults.standard.set(rate, forKey: "speechRate") }
     }
+    /// The voice the person picked; nil means the most natural English voice installed.
+    @Published private(set) var voiceIdentifier: String? = UserDefaults.standard.string(forKey: "voiceIdentifier")
+    /// English voices on this iPhone, most natural first.
+    @Published private(set) var voices: [AVSpeechSynthesisVoice] = []
 
     private let synthesizer = AVSpeechSynthesizer()
+    private var voicesObserver: NSObjectProtocol?
 
     override init() {
         super.init()
         synthesizer.delegate = self
         refreshPersonalVoice()
+        refreshVoices()
+        // A voice downloaded in Settings shows up without restarting the app.
+        voicesObserver = NotificationCenter.default.addObserver(
+            forName: AVSpeechSynthesizer.availableVoicesDidChangeNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in
+                self?.refreshVoices()
+                self?.refreshPersonalVoice()
+            }
+        }
+    }
+
+    /// Picks a voice (nil for the most natural one) and says a short sample in it.
+    func choose(voice identifier: String?) {
+        voiceIdentifier = identifier
+        UserDefaults.standard.set(identifier, forKey: "voiceIdentifier")
+        usePersonalVoice = false
+        speak("Hello. Please give me a moment to answer.")
+    }
+
+    /// The voice speech uses now, for menus and Diagnostics.
+    var currentVoiceName: String {
+        guard let voice = currentVoice() else { return "System default" }
+        if voice.voiceTraits.contains(.isPersonalVoice) { return "\(voice.name) (Personal Voice)" }
+        return "\(voice.name) (\(Self.qualityLabel(voice)))"
+    }
+
+    static func qualityLabel(_ voice: AVSpeechSynthesisVoice) -> String {
+        switch voice.quality {
+        case .premium: return "Premium"
+        case .enhanced: return "Enhanced"
+        default: return "Standard"
+        }
+    }
+
+    /// True when no Premium or Enhanced English voice is installed yet.
+    var onlyStandardVoices: Bool {
+        !voices.contains { $0.quality == .premium || $0.quality == .enhanced }
+    }
+
+    private func refreshVoices() {
+        let region = AVSpeechSynthesisVoice.currentLanguageCode()
+        voices = AVSpeechSynthesisVoice.speechVoices()
+            .filter {
+                $0.language.hasPrefix("en")
+                    && !$0.voiceTraits.contains(.isNoveltyVoice)
+                    && !$0.voiceTraits.contains(.isPersonalVoice)
+            }
+            .sorted { a, b in
+                if a.quality.rawValue != b.quality.rawValue { return a.quality.rawValue > b.quality.rawValue }
+                if (a.language == region) != (b.language == region) { return a.language == region }
+                return a.name < b.name
+            }
     }
 
     func speak(_ text: String) {
@@ -68,8 +130,11 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
            let voice = AVSpeechSynthesisVoice.speechVoices().first(where: { $0.voiceTraits.contains(.isPersonalVoice) }) {
             return voice
         }
-        return AVSpeechSynthesisVoice(language: AVSpeechSynthesisVoice.currentLanguageCode().hasPrefix("en")
-                                      ? AVSpeechSynthesisVoice.currentLanguageCode() : "en-US")
+        if let id = voiceIdentifier, let chosen = AVSpeechSynthesisVoice(identifier: id) {
+            return chosen
+        }
+        return voices.first ?? AVSpeechSynthesisVoice(language: AVSpeechSynthesisVoice.currentLanguageCode().hasPrefix("en")
+                                                      ? AVSpeechSynthesisVoice.currentLanguageCode() : "en-US")
     }
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
