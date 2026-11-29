@@ -19,20 +19,22 @@ struct DiagnosticsView: View {
     @State private var boardBusy = false
     @State private var boardResult: String?
 
+    /// Pushed from Settings, so it lives inside Settings' navigation stack.
     var body: some View {
-        NavigationStack {
-            Form {
-                statusSection
-                if let resources = app.resources, let composer = app.composer {
-                    boardSection(resources: resources)
-                    probeSection(resources: resources, composer: composer)
-                    playgroundSection(resources: resources, composer: composer)
-                } else {
-                    Section("Problem") { Text(app.loadError ?? "Resources not loaded") }
-                }
+        Form {
+            statusSection
+            if let resources = app.resources, let composer = app.composer {
+                boardSection(resources: resources)
+                probeSection(resources: resources, composer: composer)
+                playgroundSection(resources: resources, composer: composer)
+            } else {
+                Section("Problem") { Text(app.loadError ?? "Resources not loaded") }
             }
-            .navigationTitle("Diagnostics")
         }
+        .scrollContentBackground(.hidden)
+        .background(Theme.ground)
+        .navigationTitle("Diagnostics")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     // MARK: Status

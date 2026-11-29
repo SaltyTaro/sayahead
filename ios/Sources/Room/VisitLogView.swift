@@ -20,16 +20,27 @@ struct VisitLogView: View {
             List {
                 Section {
                     if entries.isEmpty {
-                        Text("Nothing yet. What you say in this visit appears here, on this iPhone only.")
-                            .foregroundStyle(.secondary)
+                        ContentUnavailableView("Nothing yet", systemImage: "text.bubble",
+                                               description: Text("What you say in this visit appears here, on this iPhone only."))
+                            .listRowBackground(Theme.panel)
                     }
                     ForEach(entries.reversed()) { entry in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(entry.text)
-                            Text("\(entry.date.formatted(date: .omitted, time: .shortened)) · \(entry.detail)")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                        HStack(alignment: .firstTextBaseline, spacing: 12) {
+                            // The time column reads like a departures board.
+                            Text(entry.date.formatted(date: .omitted, time: .shortened))
+                                .font(.subheadline.bold().monospacedDigit())
+                                .foregroundStyle(Theme.sign)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 4)
+                                .background(Theme.frame, in: .rect(cornerRadius: Theme.radius))
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(entry.text).font(.body).foregroundStyle(Theme.ink)
+                                Text(entry.detail).font(.footnote).foregroundStyle(.secondary)
+                            }
                         }
+                        .padding(.vertical, 4)
+                        .listRowBackground(Theme.panel)
+                        .accessibilityElement(children: .combine)
                     }
                 }
                 Section {
@@ -37,22 +48,30 @@ struct VisitLogView: View {
                         Task { await makeRecap() }
                     } label: {
                         if working {
-                            HStack { ProgressView(); Text("Making the recap on this iPhone…") }
+                            HStack {
+                                ProgressView()
+                                Text("Making the recap on this iPhone…")
+                            }
                         } else {
                             Label("Make a recap", systemImage: "lock.iphone")
                         }
                     }
                     .disabled(entries.isEmpty || working)
+                    .listRowBackground(Theme.panel)
                     if let message {
-                        Text(message).font(.footnote).foregroundStyle(.secondary)
+                        Text(message).font(.callout).foregroundStyle(.secondary)
+                            .listRowBackground(Theme.panel)
                     }
                     if let recap {
-                        Text("Made on this iPhone in \(String(format: "%.1f", Double(recapMillis) / 1000)) s")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                        RecapList(title: "You asked", items: recap.asked)
-                        RecapList(title: "You said no or not yet to", items: recap.declined)
-                        RecapList(title: "To follow up", items: recap.followUps)
+                        Group {
+                            Text("Made on this iPhone in \(Theme.seconds(recapMillis))")
+                                .font(.footnote.monospacedDigit())
+                                .foregroundStyle(.secondary)
+                            RecapList(title: "You asked", items: recap.asked)
+                            RecapList(title: "You said no or not yet to", items: recap.declined)
+                            RecapList(title: "To follow up", items: recap.followUps)
+                        }
+                        .listRowBackground(Theme.panel)
                     }
                 } header: {
                     Text("Recap, on this iPhone only")
@@ -60,6 +79,8 @@ struct VisitLogView: View {
                     Text("Apple’s on-device model sorts what you said. It never uses the cloud: without the on-device model, the list above is your record.")
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Theme.ground)
             .navigationTitle("What I said")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -100,13 +121,28 @@ private struct RecapList: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(title).font(.subheadline.weight(.semibold))
+            Text(title).font(.headline)
             if items.isEmpty {
                 Text("Nothing.").foregroundStyle(.secondary)
             } else {
-                ForEach(items, id: \.self) { Text("• \($0)") }
+                ForEach(items, id: \.self) { item in
+                    Label(item, systemImage: "circle.fill")
+                        .labelStyle(BulletLabelStyle())
+                }
             }
         }
         .padding(.vertical, 2)
+    }
+}
+
+private struct BulletLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            configuration.icon
+                .font(.system(size: 6))
+                .foregroundStyle(Theme.ink)
+                .accessibilityHidden(true)
+            configuration.title
+        }
     }
 }

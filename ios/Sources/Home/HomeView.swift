@@ -10,6 +10,7 @@ struct HomeView: View {
     @State private var importError: String?
     @State private var picked: PickedPDF?
     @State private var enteringCode = false
+    @State private var showSettings = false
     /// Opened after the sheet that created it has gone away.
     @State private var openAfterSheet: String?
 
@@ -17,50 +18,78 @@ struct HomeView: View {
         NavigationStack(path: $path) {
             List {
                 Section {
-                    Text("Say your own thing when the visit goes off script. In the room, tap a few tiles, check the sentence, and speak it. Drafting works offline on this iPhone.")
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Say your own thing when the visit goes off script.")
+                            .font(Theme.display(30, relativeTo: .title))
+                            .foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text("Tap a few tiles, check the sentence, and speak it. Drafting works offline on this iPhone.")
+                            .font(.body)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.vertical, 4)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 8, trailing: 4))
                 }
-                Section("Your visits") {
+                Section {
                     ForEach(visits.visits) { visit in
                         NavigationLink(value: visit.id) {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(visit.title).font(.headline)
-                                Text(visit.summary).font(.footnote).foregroundStyle(.secondary)
+                            Label {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(visit.title).font(.headline).foregroundStyle(Theme.ink)
+                                    Text(visit.summary).font(.subheadline).foregroundStyle(.secondary)
+                                }
+                            } icon: {
+                                Inset(symbol: symbol(for: visit))
                             }
-                            .padding(.vertical, 4)
+                            .labelStyle(InsetLabelStyle())
+                            .padding(.vertical, 6)
                         }
+                        .listRowBackground(Theme.panel)
                         .swipeActions {
                             Button(visit.id == VisitStore.sampleID ? "Reset" : "Delete", role: .destructive) {
                                 visits.delete(id: visit.id)
                             }
                         }
                     }
+                } header: {
+                    Text("Your visits")
                 }
                 Section {
                     Button {
                         importing = true
                     } label: {
-                        Label("Prepare from a clinic PDF", systemImage: "doc.badge.plus")
+                        actionLabel("Prepare from a clinic PDF", symbol: "doc.badge.plus")
                     }
+                    .listRowBackground(Theme.panel)
                     Button {
                         enteringCode = true
                     } label: {
-                        Label("Open a board from a code", systemImage: "number.square")
+                        actionLabel("Open a board from a code", symbol: "number")
                     }
+                    .listRowBackground(Theme.panel)
                     if let importError {
-                        Text(importError).font(.footnote).foregroundStyle(.red)
+                        Text(importError).font(.callout).foregroundStyle(.red)
+                            .listRowBackground(Theme.panel)
                     }
                 } footer: {
                     Text("Gemini reads the handout in the cloud, before the visit. What you say in the room stays on this iPhone.")
                 }
             }
+            .listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
+            .background(Theme.ground)
             .navigationTitle("SayAhead")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Settings", systemImage: "gearshape") { showSettings = true }
+                }
+            }
             .navigationDestination(for: String.self) { id in
                 if let visit = visits.visit(id: id) {
                     RoomView(visit: visit)
                 } else {
-                    Text("This visit was deleted.").foregroundStyle(.secondary)
+                    ContentUnavailableView("This visit was deleted", systemImage: "trash")
                 }
             }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.pdf]) { result in
@@ -97,6 +126,25 @@ struct HomeView: View {
                     enteringCode = false
                 }
             }
+            .sheet(isPresented: $showSettings) { SettingsView() }
+        }
+    }
+
+    private func actionLabel(_ title: String, symbol: String) -> some View {
+        Label {
+            Text(title).font(.headline).foregroundStyle(Theme.ink)
+        } icon: {
+            Inset(symbol: symbol)
+        }
+        .labelStyle(InsetLabelStyle())
+        .frame(minHeight: 44)
+    }
+
+    private func symbol(for visit: Visit) -> String {
+        switch visit.origin {
+        case .sample: "signpost.right"
+        case .pdf: "doc.text"
+        case .code: "number"
         }
     }
 

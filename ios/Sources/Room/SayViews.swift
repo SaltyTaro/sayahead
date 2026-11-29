@@ -19,83 +19,132 @@ struct SaySheet: View {
         _text = State(initialValue: text)
     }
 
+    private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    private var origin: String {
+        var label = switch source {
+        case nil: "Tiles only, no AI"
+        case .some("on-device"): "Drafted on this iPhone"
+        default: "Drafted in the cloud"
+        }
+        if text != original { label += " · edited" }
+        return label
+    }
+
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: 16) {
-                TextEditor(text: $text)
-                    .font(.title2)
-                    .frame(minHeight: 140)
-                    .padding(8)
-                    .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
-                HStack(spacing: 12) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(origin)
+                        .font(.footnote.bold())
+                        .foregroundStyle(.secondary)
+                    TextEditor(text: $text)
+                        .font(.title2)
+                        .scrollContentBackground(.hidden)
+                        .frame(minHeight: 140)
+                        .padding(10)
+                        .background(Theme.panel, in: .rect(cornerRadius: Theme.radius))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.ink, lineWidth: 2)
+                        }
+                        .accessibilityLabel("Your words")
                     Button {
-                        speaker.speak(text)
-                        onSpoken(text, text != original)
+                        speaker.speak(trimmed)
+                        onSpoken(trimmed, trimmed != original)
                         dismiss()
                     } label: {
-                        Label("Speak", systemImage: "speaker.wave.2.fill")
-                            .font(.title3.weight(.bold))
-                            .frame(maxWidth: .infinity, minHeight: 56)
+                        Label("Speak", systemImage: "speaker.wave.2.fill").font(.title3.bold())
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.signPrimary)
+                    .disabled(trimmed.isEmpty)
                     Button {
-                        onSpoken(text, text != original)
+                        onSpoken(trimmed, trimmed != original)
                         showing = true
                     } label: {
-                        Label("Show", systemImage: "text.viewfinder")
-                            .font(.title3.weight(.bold))
-                            .frame(maxWidth: .infinity, minHeight: 56)
+                        Label("Show on screen", systemImage: "text.viewfinder").font(.title3.bold())
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.signOutline)
+                    .disabled(trimmed.isEmpty)
                 }
-                Spacer()
+                .padding()
             }
-            .padding()
+            .background(Theme.ground)
             .navigationTitle("Your words")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Back") { dismiss() } }
             }
             .fullScreenCover(isPresented: $showing, onDismiss: { dismiss() }) {
-                ShowView(text: text)
+                ShowView(text: trimmed)
             }
         }
     }
 }
 
-/// Large, high-contrast text for the person across the room. It can be flipped to face them.
+/// The sign band becomes the whole screen: your words in sign yellow on black, as large as they
+/// fit, for the person across the room. It can be flipped to face them.
 struct ShowView: View {
     let text: String
+
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var flipped = false
 
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
             Text(text)
-                .font(.system(size: 200, weight: .bold, design: .rounded))
+                .font(Theme.display(200, relativeTo: .largeTitle))
                 .minimumScaleFactor(0.1)
-                .foregroundStyle(.yellow)
+                .foregroundStyle(Theme.sign)
                 .multilineTextAlignment(.center)
-                .padding(24)
+                .padding(.horizontal, 24)
+                .padding(.top, 24)
+                .padding(.bottom, 96)
                 .rotationEffect(.degrees(flipped ? 180 : 0))
-                .animation(.easeInOut(duration: 0.25), value: flipped)
+                .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: flipped)
+                .dynamicTypeSize(.large)
         }
         .overlay(alignment: .bottom) {
             HStack(spacing: 16) {
-                Button { flipped.toggle() } label: {
-                    Label("Flip", systemImage: "arrow.up.arrow.down").frame(minWidth: 120, minHeight: 50)
+                Button {
+                    flipped.toggle()
+                } label: {
+                    Label("Flip", systemImage: "arrow.up.arrow.down")
                 }
-                Button { dismiss() } label: {
-                    Label("Done", systemImage: "xmark").frame(minWidth: 120, minHeight: 50)
+                Button {
+                    dismiss()
+                } label: {
+                    Label("Done", systemImage: "xmark")
                 }
             }
-            .buttonStyle(.bordered)
-            .tint(.white)
-            .padding(.bottom, 24)
+            .buttonStyle(ShowButtonStyle())
+            .padding(.horizontal)
+            .padding(.bottom, 20)
         }
         .statusBarHidden()
+        .persistentSystemOverlays(.hidden)
         .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+    }
+}
+
+/// White-outlined controls on the black Show screen.
+private struct ShowButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline)
+            .foregroundStyle(.white)
+            .frame(minWidth: 132, minHeight: 56)
+            .background(configuration.isPressed ? Color.white.opacity(0.15) : Color.clear,
+                        in: .rect(cornerRadius: Theme.radius))
+            .overlay {
+                RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(.white, lineWidth: 2)
+            }
+            .contentShape(.rect)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
+            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }

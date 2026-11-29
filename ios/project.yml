@@ -31,9 +31,19 @@ targets:
       path: Info.plist
       properties:
         CFBundleDisplayName: SayAhead
-        CFBundleShortVersionString: "0.1.0"
-        CFBundleVersion: "1"
-        UILaunchScreen: {}
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "2"
+        # A sign-yellow launch screen with the mark, from the asset catalog.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchMark
+          UIImageRespectsSafeAreaInsets: true
+        # Hind for display text (SIL Open Font License, Resources/Fonts/Hind-OFL.txt).
+        UIAppFonts:
+          - Hind-Bold.ttf
+          - Hind-SemiBold.ttf
+        # Only standard HTTPS: exempt from export documentation.
+        ITSAppUsesNonExemptEncryption: false
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationLandscapeLeft
@@ -47,7 +57,10 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.saltytaro.sayahead
         SWIFT_VERSION: "5.0"
-        TARGETED_DEVICE_FAMILY: "1,2"
+        # iPhone only for now.
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         CODE_SIGNING_ALLOWED: "NO"
         APPCHECK_DEBUG_TOKEN: ""
     dependencies:

@@ -63,6 +63,8 @@ struct BoardEditorView: View {
                 Text("Things staff may say. In the room, tapping one tells the AI what you are answering. Swipe to remove.")
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(Theme.ground)
     }
 }
 

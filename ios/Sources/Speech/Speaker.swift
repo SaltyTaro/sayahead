@@ -21,8 +21,26 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         ?? AVSpeechUtteranceDefaultSpeechRate {
         didSet { UserDefaults.standard.set(rate, forKey: "speechRate") }
     }
-    /// The voice the person picked; nil means the most natural English voice installed.
-    @Published private(set) var voiceIdentifier: String? = UserDefaults.standard.string(forKey: "voiceIdentifier")
+    /// The voice the person picked, by identifier; "" means the most natural English voice
+    /// installed. Picking one turns Personal Voice off and says a short sample.
+    @Published var voiceChoice: String = UserDefaults.standard.string(forKey: "voiceIdentifier") ?? "" {
+        didSet {
+            guard voiceChoice != oldValue else { return }
+            UserDefaults.standard.set(voiceChoice.isEmpty ? nil : voiceChoice, forKey: "voiceIdentifier")
+            usePersonalVoice = false
+            speak(Self.sample)
+        }
+    }
+
+    static let sample = "Hello. Please give me a moment to answer."
+
+    /// How to get a more natural voice. Settings names it under Accessibility; searching finds it
+    /// on every iOS version.
+    static let voiceHelp =
+        "In Settings, search for “Voices”, open the Accessibility voices, and choose English. Download a "
+        + "voice marked Premium or Enhanced, such as Ava, Zoe or Evan. SayAhead then uses the most natural "
+        + "voice on this iPhone. Voices run on the iPhone, so they work offline. "
+        + "To speak in your own voice, set up Personal Voice in Settings, then Accessibility."
     /// English voices on this iPhone, most natural first.
     @Published private(set) var voices: [AVSpeechSynthesisVoice] = []
 
@@ -43,14 +61,6 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
                 self?.refreshPersonalVoice()
             }
         }
-    }
-
-    /// Picks a voice (nil for the most natural one) and says a short sample in it.
-    func choose(voice identifier: String?) {
-        voiceIdentifier = identifier
-        UserDefaults.standard.set(identifier, forKey: "voiceIdentifier")
-        usePersonalVoice = false
-        speak("Hello. Please give me a moment to answer.")
     }
 
     /// The voice speech uses now, for menus and Diagnostics.
@@ -130,7 +140,7 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
            let voice = AVSpeechSynthesisVoice.speechVoices().first(where: { $0.voiceTraits.contains(.isPersonalVoice) }) {
             return voice
         }
-        if let id = voiceIdentifier, let chosen = AVSpeechSynthesisVoice(identifier: id) {
+        if !voiceChoice.isEmpty, let chosen = AVSpeechSynthesisVoice(identifier: voiceChoice) {
             return chosen
         }
         return voices.first ?? AVSpeechSynthesisVoice(language: AVSpeechSynthesisVoice.currentLanguageCode().hasPrefix("en")

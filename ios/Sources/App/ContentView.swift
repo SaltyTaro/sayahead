@@ -2,11 +2,14 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        TabView {
+        #if DEBUG
+        if let scenario = ScreenshotScenario.current {
+            ScreenshotRoot(scenario: scenario)
+        } else {
             HomeView()
-                .tabItem { Label("Visits", systemImage: "bubble.left.and.text.bubble.right") }
-            DiagnosticsView()
-                .tabItem { Label("Diagnostics", systemImage: "stethoscope") }
         }
+        #else
+        HomeView()
+        #endif
     }
 }

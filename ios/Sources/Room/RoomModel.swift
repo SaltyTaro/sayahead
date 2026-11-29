@@ -54,3 +54,16 @@ final class RoomModel: ObservableObject {
         composing = false
     }
 }
+
+#if DEBUG
+extension RoomModel {
+    /// A room part-way through a message, for the CI screenshot scenarios.
+    static func preview(chosen: [ChosenItem], heard: String, outcome: ComposeOutcome? = nil) -> RoomModel {
+        let model = RoomModel()
+        model.chosen = chosen
+        model.heard = heard
+        model.outcome = outcome
+        return model
+    }
+}
+#endif

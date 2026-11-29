@@ -9,15 +9,22 @@ struct PrepareView: View {
     @EnvironmentObject private var app: AppModel
     @Environment(\.dismiss) private var dismiss
 
-    private enum Phase {
+    enum Phase {
         case ready
         case building(Date)
         case review(BoardBuilder.Built)
         case failed(String)
     }
 
-    @State private var phase: Phase = .ready
-    @State private var board = VisitBoard(title: "", topics: [], youMayHear: [])
+    @State private var phase: Phase
+    @State private var board: VisitBoard
+
+    init(pdf: PickedPDF, phase: Phase = .ready, board: VisitBoard? = nil, onSave: @escaping (Visit) -> Void) {
+        self.pdf = pdf
+        self.onSave = onSave
+        _phase = State(initialValue: phase)
+        _board = State(initialValue: board ?? VisitBoard(title: "", topics: [], youMayHear: []))
+    }
 
     var body: some View {
         NavigationStack {
@@ -28,14 +35,17 @@ struct PrepareView: View {
                 case .building(let started):
                     buildingView(started)
                 case .review(let built):
-                    BoardEditorView(board: $board, note: "Built in the cloud by \(built.model) in \(String(format: "%.1f", Double(built.millis) / 1000)) s. Check that it matches your visit; nothing here is medical advice.")
+                    BoardEditorView(board: $board, note: "Built in the cloud by \(built.model) in \(Theme.seconds(built.millis)). Check that it matches your visit; nothing here is medical advice.")
                 case .failed(let message):
-                    VStack(spacing: 16) {
-                        Image(systemName: "exclamationmark.triangle").font(.largeTitle)
-                        Text(message).multilineTextAlignment(.center)
-                        Button("Try again") { Task { await build() } }.buttonStyle(.borderedProminent)
+                    ContentUnavailableView {
+                        Label("The board wasn’t built", systemImage: "exclamationmark.triangle")
+                    } description: {
+                        Text(message)
+                    } actions: {
+                        Button("Try again") { Task { await build() } }
+                            .buttonStyle(SignButtonStyle(kind: .primary, fullWidth: false))
                     }
-                    .padding()
+                    .background(Theme.ground)
                 }
             }
             .navigationTitle("Prepare a visit")
@@ -58,39 +68,74 @@ struct PrepareView: View {
     }
 
     private var readyView: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Label(pdf.name, systemImage: "doc.richtext").font(.headline)
-            Text("Gemini reads this handout in the cloud and makes a board of the words and questions this visit is likely to need. You can check and change everything before the visit.")
-            Text("Use the clinic’s general handout, not your medical record. The board leaves out names, dates of birth, phone numbers and ID numbers.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-            Button {
-                Task { await build() }
-            } label: {
-                Label("Build my board", systemImage: "cloud")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity, minHeight: 50)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(pdf.name).font(.headline).foregroundStyle(Theme.ink)
+                        Text(Int64(pdf.data.count).formatted(.byteCount(style: .file)))
+                            .font(.subheadline.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Inset(symbol: "doc.text", size: .large)
+                }
+                .labelStyle(InsetLabelStyle())
+                .padding(14)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Theme.panel, in: .rect(cornerRadius: Theme.radius))
+                .overlay {
+                    RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.line, lineWidth: 1)
+                }
+                Text("Gemini reads this handout in the cloud and makes a board of the words and questions this visit is likely to need. You can check and change everything before the visit.")
+                    .font(.body)
+                Label {
+                    Text("Use the clinic’s general handout, not your medical record. The board leaves out names, dates of birth, phone numbers and ID numbers.")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                } icon: {
+                    Inset(symbol: "lock", size: .small)
+                }
+                .labelStyle(InsetLabelStyle())
+                Button {
+                    Task { await build() }
+                } label: {
+                    Label("Build my board", systemImage: "cloud.fill")
+                }
+                .buttonStyle(.signPrimary)
             }
-            .buttonStyle(.borderedProminent)
+            .padding()
+        }
+        .background(Theme.ground)
+    }
+
+    /// The build timer reads like a departures board while Gemini works.
+    private func buildingView(_ started: Date) -> some View {
+        VStack(spacing: 20) {
+            Spacer()
+            Text("Reading \(pdf.name) in the cloud")
+                .font(.headline)
+                .multilineTextAlignment(.center)
+            TimelineView(.periodic(from: started, by: 0.1)) { context in
+                Text(String(format: "%.1f s", context.date.timeIntervalSince(started)))
+                    .font(Theme.display(60, relativeTo: .largeTitle))
+                    .monospacedDigit()
+                    .foregroundStyle(Theme.sign)
+                    .padding(.horizontal, 28)
+                    .padding(.top, 18)
+                    .padding(.bottom, 8)
+                    .background(Theme.frame, in: .rect(cornerRadius: Theme.radius))
+            }
+            .accessibilityLabel("Building the board")
+            Text("This happens only now, before the visit. It usually takes 5 to 20 seconds.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
             Spacer()
         }
         .padding()
-    }
-
-    private func buildingView(_ started: Date) -> some View {
-        VStack(spacing: 16) {
-            ProgressView()
-            Text("Reading \(pdf.name) in the cloud").font(.headline)
-            TimelineView(.periodic(from: started, by: 0.1)) { context in
-                Text(String(format: "%.1f s", context.date.timeIntervalSince(started)))
-                    .font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
-            }
-            Text("This happens only now, before the visit. It usually takes 5 to 20 seconds.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-        }
-        .padding()
+        .frame(maxWidth: .infinity)
+        .background(Theme.ground)
     }
 
     private func build() async {
