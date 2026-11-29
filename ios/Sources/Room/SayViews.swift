@@ -38,7 +38,7 @@ struct SaySheet: View {
                 VStack(alignment: .leading, spacing: 14) {
                     Text(origin)
                         .font(.footnote.bold())
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.muted)
                     TextEditor(text: $text)
                         .font(.title2)
                         .scrollContentBackground(.hidden)

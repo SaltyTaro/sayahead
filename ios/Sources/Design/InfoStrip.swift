@@ -3,7 +3,7 @@ import SwiftUI
 /// The black strip under the band. It re-signs at each decision point: what staff just said,
 /// drafting, or what you said last.
 struct InfoStrip: View {
-    enum Sign: Equatable {
+    enum Sign: Hashable {
         case heard(String)
         case drafting(onDevice: Bool)
         case said(String)
@@ -14,7 +14,8 @@ struct InfoStrip: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Inset(symbol: symbol, size: .regular, tone: .sign)
+            // A status inset on a black strip is white, as on the web's black bars.
+            Inset(symbol: symbol, size: .regular, tone: .white)
             content
                 .frame(maxWidth: .infinity, alignment: .leading)
             if case .heard = sign, let clearHeard {

@@ -20,7 +20,7 @@ struct DraftCard: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     if let tag {
-                        Text(tag).font(.footnote.bold()).foregroundStyle(.secondary)
+                        Text(tag).font(.footnote.bold()).foregroundStyle(Theme.muted)
                     }
                     Text(text)
                         .font(prominent ? .title3.bold() : .body)

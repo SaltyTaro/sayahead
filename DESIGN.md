@@ -86,7 +86,7 @@ The world rejects two things by name: the white-and-blue rounded-card clinic app
 - White Phosphor fill pictograms in black square insets.
 - One face (Hind), sentence case, tabular numerals for times, codes and counts.
 
-The iOS app (`ios/`) follows native SwiftUI conventions and is out of scope for this document.
+The iPhone app (`ios/`) carries the same world in native SwiftUI terms. See **iPhone (SwiftUI)** at the end.
 
 ## Colors
 
@@ -134,7 +134,7 @@ A signage palette: one saturated yellow, a near-black ink and frame, and warm-ne
 - **Show** (700, fitted 20-480px by binary search, 1.08, -0.01em): your words, as large as the screen allows.
 
 ### Named Rules
-**The One Face Rule.** Hind only, sentence case only. Uppercase is reserved for visit share codes, which are typed back by hand.
+**The One Face Rule.** Hind only, sentence case only, on the web. Uppercase is reserved for visit share codes, which are typed back by hand. On iPhone, San Francisco carries interface text and Hind is limited to the sign band and Show mode (see iPhone).
 
 **The Tabular Clock Rule.** Times, durations, codes, counts and draft numbers always use tabular numerals.
 
@@ -233,7 +233,7 @@ The iPhone app uses the same Terminal Yellow system. Apple's Human Interface Gui
 structure; the brand shows through tint, colour, type, pictograms and content.
 
 **Code:** `ios/Sources/Design/` (Theme, Inset, SignBand, InfoStrip, DeparturesReadout,
-BoardSectionTitle, SignButtonStyle).
+BoardSectionTitle, SignButtonStyle, SayAheadMark).
 **Colours:** `ios/Resources/Assets.xcassets`.
 
 ### Colours
@@ -241,17 +241,19 @@ BoardSectionTitle, SignButtonStyle).
 | Role | Light | Dark | Use |
 |---|---|---|---|
 | AccentColor (the tint) | #111111 | #FFCC00 | Back buttons, links, switches. Ink by day, sign yellow by night. |
-| Sign / OnSign | #FFCC00 / #111111 | same | Band, room nav bar, selected tiles, the one primary button, readouts. Always black on yellow. |
+| Sign / OnSign | #FFCC00 / #111111 | same | Band, room nav bar, Home's sign row, selected tiles, the one primary button, readouts. Always black on yellow. |
 | Ink / InkGlyph | #111111 / #FFFFFF | #F2F2EE / #111111 | Inset squares, heavy rules, borders. The square inverts in dark mode. |
-| Ground / Panel | #F1F1EE / #FFFFFF | #0C0C0B / #1C1C1A | Page and card surfaces |
-| Line / LineStrong | #CFCFCA / #8A8A84 | #3A3A37 / #7A7A74 | Card and tile borders |
+| Muted | #4A4A46 | #B0B0AA | Secondary text and placeholders: 7.8:1 or better on Ground and Panel (the room needs AAA) |
+| Ground / Panel | #F1F1EE / #FFFFFF | #0C0C0B / #1C1C1A | Page and row surfaces |
+| Line / LineStrong | #CFCFCA / #8A8A84 | #3A3A37 / #7A7A74 | Rules and tile borders |
 | Frame | #1A1A1A | #242422 | The info strip, departures readouts, draft numbers, refusal chips |
 
 ### Type
 
-- **Interface text:** San Francisco text styles with Dynamic Type.
-- **Display moments:** Hind Bold for Stop and Wait, the Home tagline, Show mode and the build
-  timer, via `.custom(_:size:relativeTo:)`, so it scales with Dynamic Type too.
+- **Interface text:** San Francisco text styles with Dynamic Type, including the Home tagline and
+  the build timer.
+- **Hind Bold:** only in the sign band (Stop and Wait) and Show mode, as the user chose. It scales
+  with Dynamic Type via `.custom(_:size:relativeTo:)`.
 - **Hind's metrics:** the bundled Hind has Latin display metrics (`ios/Resources/Fonts/README.md`).
 - **Numerals:** times, durations, codes and draft numbers use monospaced digits.
 
@@ -260,29 +262,37 @@ BoardSectionTitle, SignButtonStyle).
 - **Room navigation bar:** a solid sign-yellow bar in light style, so it joins the band in both
   appearances.
 - **Sign band:** pinned under the bar on every room layout.
-  - Contents: Stop | Wait as black insets with Hind labels, and a 48-pt keyboard button.
+  - Contents: Stop | Wait as black insets with Hind labels, and a 48-pt keyboard button with a
+    fixed-size glyph.
   - Layout: `ViewThatFits` drops the insets before anything wraps.
   - Size: Dynamic Type is capped at AX2.
-- **Info strip:** a black strip under the band that re-signs. Drafting beats what staff said,
-  which beats what you said.
+- **Info strip:** black, with a white status inset (as on the web's black bars).
+  - It re-signs as the old sign fades and the new one rises 8 pt; Reduce Motion makes it a fade.
+  - Order: drafting beats what staff said, which beats what you said.
 - **Pinning:** the strip and composer stay pinned only in portrait at non-accessibility sizes.
   Otherwise they scroll with the board.
 - **Tiles:**
   - Normal: square, panel fill, 1.5-pt strong line.
   - Selected: yellow, a 3-pt black border and a tick.
-  - Chips: in the message row, with a 3-pt ink border. Refusal chips are Frame with yellow type.
+- **Message chips:** 3-pt ink border. Refusal chips are Frame with yellow type, a 3-pt yellow border
+  and a raised-hand glyph, so they never read by colour alone.
 - **Drafts:**
-  - A departures readout ("On this iPhone · 0.9 s · checked") sits above numbered cards.
+  - A departures readout ("On this iPhone · 1.4 s · checked") sits above numbered cards.
   - A tiles-only card is always offered.
   - Hidden drafts sit in a disclosure, with plain reasons.
 - **Buttons:**
   - `SignButtonStyle` comes in three kinds: primary (sign), ink and outline.
   - Size and shape: 48 pt minimum, 2-pt corners.
   - Press: 97% over 120 ms, instant with Reduce Motion.
+- **Home:** a plain, square, ruled list on Ground.
+  - The first row is the sign: Home's yellow row carries the app's mark and the tagline in SF.
+  - Visit and action rows carry inset pictograms.
 - **Show:** black screen with Hind Bold in sign yellow, fitted to the screen. Flip rotates 180°
   (instant with Reduce Motion), and the screen stays awake.
-- **Lists and forms:** Home, Settings, the log, the board editor and Diagnostics are native
-  inset-grouped lists. They use Ground behind panels and inset pictograms in their rows.
+- **Settings, the log, the board editor and Diagnostics:** native grouped lists and forms on Ground.
+  These are settings-shaped content, where the platform's grouped style belongs.
+- **Haptics:** a medium impact when something is spoken, and success when drafts are ready, for a
+  person who may not hear the speaker.
 
 ### Rules
 
@@ -292,6 +302,8 @@ BoardSectionTitle, SignButtonStyle).
   - SF Symbols replace Phosphor on iOS.
 - **One yellow action per screen:** Draft, Speak, Build my board, Open board.
 - **Dark mode is first-class.** The band and Show stay yellow on black.
-- **App icon:**
-  - The mark on sign yellow, with a dark variant: a yellow bubble on #111111.
-  - Rendered from the web mark (`web/public/favicon.svg`) with headless Chrome.
+- **Rasters:**
+  - App icon: the mark on sign yellow, with a dark variant (a yellow bubble on #111111).
+  - LaunchMark: the mark on a transparent ground, for the yellow launch screen.
+  - Provenance: all are rendered from the web mark (`web/public/favicon.svg`) with headless
+    Chrome. In the app, `SayAheadMark` draws the same geometry natively.

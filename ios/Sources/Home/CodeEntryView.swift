@@ -24,7 +24,7 @@ struct CodeEntryView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("On your laptop, open the board in SayAhead, choose “Send to my phone”, and type the code it shows.")
                         .font(.body)
-                    TextField("K7P 3QX", text: $code)
+                    TextField("Code", text: $code, prompt: Text("K7P 3QX").foregroundStyle(Theme.muted))
                         .font(.system(.largeTitle, design: .monospaced).bold())
                         .multilineTextAlignment(.center)
                         .textInputAutocapitalization(.characters)
@@ -59,7 +59,7 @@ struct CodeEntryView: View {
                     .disabled(busy || !ready)
                     Text("Codes work for 48 hours. Only the board’s words are shared, never what you say.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.muted)
                 }
                 .padding()
             }

@@ -17,27 +17,37 @@ struct HomeView: View {
     var body: some View {
         NavigationStack(path: $path) {
             List {
-                Section {
-                    VStack(alignment: .leading, spacing: 10) {
+                // The sign: the app's mark and what SayAhead is for, on sign yellow.
+                HStack(alignment: .top, spacing: 14) {
+                    SayAheadMark()
+                        .frame(width: 56, height: 56)
+                    VStack(alignment: .leading, spacing: 6) {
                         Text("Say your own thing when the visit goes off script.")
-                            .font(Theme.display(30, relativeTo: .title))
-                            .foregroundStyle(Theme.ink)
+                            .font(.title2.bold())
+                            .foregroundStyle(Theme.onSign)
                             .fixedSize(horizontal: false, vertical: true)
                         Text("Tap a few tiles, check the sentence, and speak it. Drafting works offline on this iPhone.")
-                            .font(.body)
-                            .foregroundStyle(.secondary)
+                            .font(.callout)
+                            .foregroundStyle(Theme.onSign)
                     }
-                    .padding(.vertical, 4)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 8, trailing: 4))
                 }
+                .padding(.horizontal)
+                .padding(.vertical, 18)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .overlay(alignment: .bottom) {
+                    Rectangle().fill(Theme.onSign).frame(height: Theme.rule)
+                }
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Theme.sign)
+                .listRowSeparator(.hidden)
+                .accessibilityElement(children: .combine)
                 Section {
                     ForEach(visits.visits) { visit in
                         NavigationLink(value: visit.id) {
                             Label {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(visit.title).font(.headline).foregroundStyle(Theme.ink)
-                                    Text(visit.summary).font(.subheadline).foregroundStyle(.secondary)
+                                    Text(visit.summary).font(.subheadline).foregroundStyle(Theme.muted)
                                 }
                             } icon: {
                                 Inset(symbol: symbol(for: visit))
@@ -76,7 +86,9 @@ struct HomeView: View {
                     Text("Gemini reads the handout in the cloud, before the visit. What you say in the room stays on this iPhone.")
                 }
             }
-            .listStyle(.insetGrouped)
+            // Square, ruled rows: the sign system has no rounded cards.
+            .listStyle(.plain)
+            .listRowSeparatorTint(Theme.line)
             .scrollContentBackground(.hidden)
             .background(Theme.ground)
             .navigationTitle("SayAhead")

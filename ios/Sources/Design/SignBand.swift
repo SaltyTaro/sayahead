@@ -18,7 +18,8 @@ struct SignBand: View {
             Button(action: type) {
                 Label("Type my own words", systemImage: "keyboard")
                     .labelStyle(.iconOnly)
-                    .font(.title2.bold())
+                    // Fixed so the glyph never outgrows its 48-pt square at large text sizes.
+                    .font(.system(size: 22, weight: .bold))
                     .foregroundStyle(Theme.onSign)
                     .frame(width: Theme.tap, height: Theme.tap)
                     .overlay {

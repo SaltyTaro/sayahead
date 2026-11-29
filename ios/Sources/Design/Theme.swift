@@ -2,8 +2,8 @@ import SwiftUI
 
 /// The Terminal Yellow sign system on iPhone. Colours live in the asset catalog with dark-mode
 /// variants. Yellow means "act here", "selected" or "your words", never decoration. Interface text
-/// is San Francisco with Dynamic Type; Hind appears only in display moments (Stop and Wait, your
-/// words in Show, departures readouts).
+/// is San Francisco with Dynamic Type; Hind is used only in the sign band (Stop and Wait) and in
+/// Show mode, as the user chose.
 enum Theme {
     static let sign = Color("Sign")
     /// Text and rules on sign yellow. The same in both appearances: signs are black on yellow.
@@ -16,6 +16,8 @@ enum Theme {
     static let panel = Color("Panel")
     static let line = Color("Line")
     static let lineStrong = Color("LineStrong")
+    /// Secondary text at 7:1 or better on Ground and Panel in both appearances (the room needs AAA).
+    static let muted = Color("Muted")
     /// The black of the info strip and the departures readouts.
     static let frame = Color("Frame")
     static let frameLine = Color("FrameLine")

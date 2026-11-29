@@ -18,11 +18,11 @@ struct BoardEditorView: View {
                 Section {
                     TextField("Topic", text: $topic.label).font(.headline)
                     TextField("What it is, in plain words", text: $topic.gloss, axis: .vertical)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.muted)
                     if !topic.pages.isEmpty {
                         Text("Handout page \(topic.pages.map(String.init).joined(separator: ", "))")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.muted)
                     }
                     StringListEditor(title: "Words to tap", items: $topic.words, limit: 5, placeholder: "Add a word")
                     StringListEditor(title: "Questions to tap", items: $topic.questions, limit: 3,

@@ -40,7 +40,7 @@ struct VisitLogView: View {
                                 .background(Theme.frame, in: .rect(cornerRadius: Theme.radius))
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(entry.text).font(.body).foregroundStyle(Theme.ink)
-                                Text(entry.detail).font(.footnote).foregroundStyle(.secondary)
+                                Text(entry.detail).font(.footnote).foregroundStyle(Theme.muted)
                             }
                         }
                         .padding(.vertical, 4)
@@ -64,14 +64,14 @@ struct VisitLogView: View {
                     .disabled(entries.isEmpty || working)
                     .listRowBackground(Theme.panel)
                     if let message {
-                        Text(message).font(.callout).foregroundStyle(.secondary)
+                        Text(message).font(.callout).foregroundStyle(Theme.muted)
                             .listRowBackground(Theme.panel)
                     }
                     if let recap {
                         Group {
                             Text("Made on this iPhone in \(Theme.seconds(recapMillis))")
                                 .font(.footnote.monospacedDigit())
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Theme.muted)
                             RecapList(title: "You asked", items: recap.asked)
                             RecapList(title: "You said no or not yet to", items: recap.declined)
                             RecapList(title: "To follow up", items: recap.followUps)
@@ -128,7 +128,7 @@ private struct RecapList: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.headline)
             if items.isEmpty {
-                Text("Nothing.").foregroundStyle(.secondary)
+                Text("Nothing.").foregroundStyle(Theme.muted)
             } else {
                 ForEach(items, id: \.self) { item in
                     Label(item, systemImage: "circle.fill")

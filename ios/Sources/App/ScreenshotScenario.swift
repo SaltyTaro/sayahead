@@ -95,7 +95,7 @@ struct ScreenshotRoot: View {
             firstAttempt: nil,
             source: .onDevice,
             modelVersion: Composer.onDeviceModelVersion,
-            millis: 940,
+            millis: 1400,
             error: nil,
             guardrailRefusal: false,
             template: TemplateSentence.make(chosen: chosen, typed: "")

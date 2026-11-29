@@ -75,7 +75,7 @@ struct PrepareView: View {
                         Text(pdf.name).font(.headline).foregroundStyle(Theme.ink)
                         Text(Int64(pdf.data.count).formatted(.byteCount(style: .file)))
                             .font(.subheadline.monospacedDigit())
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.muted)
                     }
                 } icon: {
                     Inset(symbol: "doc.text", size: .large)
@@ -92,7 +92,7 @@ struct PrepareView: View {
                 Label {
                     Text("Use the clinic’s general handout, not your medical record. The board leaves out names, dates of birth, phone numbers and ID numbers.")
                         .font(.callout)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.muted)
                 } icon: {
                     Inset(symbol: "lock", size: .small)
                 }
@@ -127,18 +127,16 @@ struct PrepareView: View {
                 .multilineTextAlignment(.center)
             TimelineView(.periodic(from: started, by: 0.1)) { context in
                 Text(String(format: "%.1f s", context.date.timeIntervalSince(started)))
-                    .font(Theme.display(60, relativeTo: .largeTitle))
-                    .monospacedDigit()
+                    .font(.system(size: 56, weight: .bold).monospacedDigit())
                     .foregroundStyle(Theme.sign)
                     .padding(.horizontal, 28)
-                    .padding(.top, 18)
-                    .padding(.bottom, 8)
+                    .padding(.vertical, 12)
                     .background(Theme.frame, in: .rect(cornerRadius: Theme.radius))
             }
             .accessibilityLabel("Building the board")
             Text("This happens only now, before the visit. It usually takes 5 to 20 seconds.")
                 .font(.callout)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.muted)
                 .multilineTextAlignment(.center)
             Spacer(minLength: 0)
         }

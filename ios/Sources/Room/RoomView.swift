@@ -21,6 +21,8 @@ struct RoomView: View {
     @State private var showVoiceHelp = false
     @State private var handoutPage: HandoutPage?
     @State private var lastSaid = ""
+    /// Counts everything spoken, to drive the haptic tap.
+    @State private var spoken = 0
 
     private let resultsID = "results"
     /// Where the board starts scrolled; only the screenshot scenarios set it.
@@ -68,6 +70,7 @@ struct RoomView: View {
                 log.add(text, how: request.source == nil ? .tiles : .draft, source: request.source,
                         edited: edited, shown: shown, visit: visit.id)
                 lastSaid = text
+                spoken += 1
                 room.clear()
             }
             .presentationDetents([.medium, .large])
@@ -121,6 +124,12 @@ struct RoomView: View {
             }
         }
         .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: stripSign)
+        // A tap you can feel: something was spoken, and drafts are ready. In a noisy room the
+        // person may not hear the speaker.
+        .sensoryFeedback(.impact(weight: .medium), trigger: spoken)
+        .sensoryFeedback(trigger: room.composing) { wasComposing, isComposing in
+            wasComposing && !isComposing && room.outcome != nil ? .success : nil
+        }
     }
 
     /// The strip and composer stay pinned under the band only when there is room: not in landscape
@@ -133,8 +142,12 @@ struct RoomView: View {
     @ViewBuilder
     private var strip: some View {
         if let sign = stripSign {
+            // The strip re-signs like the web band: the old sign fades, the new one rises 8 pt.
             InfoStrip(sign: sign, clearHeard: room.heard.isEmpty ? nil : clearHeard)
-                .transition(.opacity)
+                .id(sign)
+                .transition(reduceMotion
+                            ? .opacity
+                            : .asymmetric(insertion: .opacity.combined(with: .offset(y: 8)), removal: .opacity))
         }
     }
 
@@ -165,6 +178,7 @@ struct RoomView: View {
         speaker.speak(tile.say)
         log.add(tile.say, how: .immediate, visit: visit.id)
         lastSaid = tile.say
+        spoken += 1
     }
 
     // MARK: Composer
@@ -175,7 +189,7 @@ struct RoomView: View {
                 Label {
                     Text("Tap tiles below. They line up here.")
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.muted)
                 } icon: {
                     Inset(symbol: "arrow.down", size: .small)
                 }
@@ -188,7 +202,8 @@ struct RoomView: View {
                     }
                 }
             }
-            TextField("Your own words (optional)", text: $room.typed, axis: .vertical)
+            TextField("Your own words", text: $room.typed,
+                      prompt: Text("Your own words").foregroundStyle(Theme.muted), axis: .vertical)
                 .lineLimit(1...3)
                 .font(.body)
                 .padding(.horizontal, 12)
@@ -203,14 +218,14 @@ struct RoomView: View {
                 .submitLabel(.done)
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 10) {
-                    speakAsIsButton
+                    speakAsIsButton(fill: false)
                     draftButton(composer: composer)
                     clearButton
                 }
-                VStack(spacing: 10) {
+                VStack(alignment: .leading, spacing: 10) {
                     draftButton(composer: composer)
                     HStack(spacing: 10) {
-                        speakAsIsButton
+                        speakAsIsButton(fill: true)
                         clearButton
                     }
                 }
@@ -223,23 +238,29 @@ struct RoomView: View {
         }
     }
 
-    private var speakAsIsButton: some View {
-        Button {
+    /// In the one-row layout it keeps its natural width, never squeezed, so the primary Draft gets
+    /// the rest; when the composer stacks the buttons, it fills its row beside Clear.
+    @ViewBuilder
+    private func speakAsIsButton(fill: Bool) -> some View {
+        let button = Button {
             let text = room.template
             speaker.speak(text)
             log.add(text, how: room.chosen.isEmpty ? .typed : .tiles, visit: visit.id)
             lastSaid = text
+            spoken += 1
             room.clear()
         } label: {
             Label("Speak as is", systemImage: "speaker.wave.2.fill")
                 .lineLimit(1)
         }
-        // Its natural width, never squeezed, so the primary Draft gets the rest of the row. When
-        // the row is too narrow, the composer's ViewThatFits stacks the buttons instead.
-        .buttonStyle(SignButtonStyle(kind: .outline, fullWidth: false))
-        .fixedSize(horizontal: true, vertical: false)
+        .buttonStyle(SignButtonStyle(kind: .outline, fullWidth: fill))
         .disabled(!room.hasMessage)
         .accessibilityHint("Speaks your tiles and words without AI")
+        if fill {
+            button
+        } else {
+            button.fixedSize(horizontal: true, vertical: false)
+        }
     }
 
     private func draftButton(composer: Composer) -> some View {
@@ -267,7 +288,7 @@ struct RoomView: View {
         if room.composing {
             HStack(spacing: 12) {
                 ProgressView()
-                Text("Drafting…").font(.body).foregroundStyle(.secondary)
+                Text("Drafting…").font(.body).foregroundStyle(Theme.muted)
             }
             .frame(maxWidth: .infinity, minHeight: Theme.tap, alignment: .leading)
             .padding([.horizontal, .top])
@@ -284,7 +305,7 @@ struct RoomView: View {
                          ? "No draft kept everything you chose, so none is offered. Your tiles-only sentence is below."
                          : "AI isn’t available right now. Your tiles-only sentence below still works.")
                         .font(.callout)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.muted)
                 }
                 DraftCard(number: "—", text: outcome.template, tag: "Tiles only, no AI", prominent: false) {
                     say = SayRequest(text: outcome.template, source: nil)
@@ -302,7 +323,7 @@ struct RoomView: View {
             VStack(alignment: .leading, spacing: 12) {
                 ForEach(Array(drafts.enumerated()), id: \.offset) { _, draft in
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(draft.text).strikethrough().foregroundStyle(.secondary)
+                        Text(draft.text).strikethrough().foregroundStyle(Theme.muted)
                         Text(HiddenReason.sentence(draft.failures)).font(.callout)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -382,7 +403,7 @@ struct RoomView: View {
                 pageButton(topic)
             }
             if !topic.gloss.isEmpty {
-                Text(topic.gloss).font(.callout).foregroundStyle(.secondary)
+                Text(topic.gloss).font(.callout).foregroundStyle(Theme.muted)
             }
             FlowLayout(spacing: 8) {
                 ForEach(topic.words, id: \.self) { word in
@@ -423,7 +444,7 @@ struct RoomView: View {
             } else {
                 Text("p. \(pages)")
                     .font(.subheadline.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.muted)
             }
         }
     }

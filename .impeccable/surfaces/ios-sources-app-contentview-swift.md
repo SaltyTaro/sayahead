@@ -14,7 +14,7 @@ The SayAhead iPhone app (SwiftUI, iOS 26+, iPhone only): Home and Settings, Prep
 - **Bar:** App Store quality.
 - **Devices:** iPhone only (iPad turned off).
 - **Diagnostics:** moves into Settings.
-- **Type:** SF Pro for interface text, Hind for display moments only.
+- **Type:** SF Pro for interface text. Hind only for the sign band words (Stop and Wait) and Show mode.
 - **Code review:** swiftui-pro reviews the Swift.
 
 ## Direction contract

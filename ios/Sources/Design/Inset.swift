@@ -14,6 +14,8 @@ struct Inset: View {
         case black
         /// A yellow square with a black glyph, for the primary action.
         case sign
+        /// A white square with a black glyph, for status on a black strip.
+        case white
     }
 
     let symbol: String
@@ -37,6 +39,7 @@ struct Inset: View {
         case .ink: Theme.ink
         case .black: Theme.onSign
         case .sign: Theme.sign
+        case .white: .white
         }
     }
 
@@ -44,7 +47,7 @@ struct Inset: View {
         switch tone {
         case .ink: Theme.inkGlyph
         case .black: .white
-        case .sign: Theme.onSign
+        case .sign, .white: Theme.onSign
         }
     }
 

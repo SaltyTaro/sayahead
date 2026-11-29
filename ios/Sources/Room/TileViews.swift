@@ -85,7 +85,8 @@ struct TileButton: View {
     }
 }
 
-/// A tile in the message row. Tapping it takes it out. Refusals are black with yellow type.
+/// A tile in the message row. Tapping it takes it out. Refusals are black with yellow type, a
+/// yellow border and a raised hand, so a "not yet" never reads by colour alone.
 struct MessageChip: View {
     let item: ChosenItem
     let remove: () -> Void
@@ -94,6 +95,11 @@ struct MessageChip: View {
         let refusal = item.isRefusal
         Button(action: remove) {
             HStack(spacing: 8) {
+                if refusal {
+                    Image(systemName: "hand.raised.fill")
+                        .font(.subheadline.bold())
+                        .accessibilityHidden(true)
+                }
                 Text(item.display).font(.title3.bold())
                 Image(systemName: "xmark")
                     .font(.footnote.bold())
@@ -105,7 +111,8 @@ struct MessageChip: View {
             .foregroundStyle(refusal ? Theme.sign : Theme.ink)
             .background(refusal ? Theme.frame : Theme.panel, in: .rect(cornerRadius: Theme.radius))
             .overlay {
-                RoundedRectangle(cornerRadius: Theme.radius).strokeBorder(Theme.ink, lineWidth: Theme.rule)
+                RoundedRectangle(cornerRadius: Theme.radius)
+                    .strokeBorder(refusal ? Theme.sign : Theme.ink, lineWidth: Theme.rule)
             }
         }
         .buttonStyle(.pressable)

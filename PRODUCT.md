@@ -6,6 +6,8 @@
 
 web
 
+The iPhone app (`ios/`, SwiftUI) is a second surface with its own surface brief.
+
 ## Users
 
 **Primary:** literate adults who speak through text-to-speech some or all of the time. That
@@ -95,8 +97,8 @@ tapped survives, and Stop or Wait never waits on AI.
 **Platforms**
 
 - Both the web app and the iOS app import PDFs and build boards (decided 2026-11-26).
-- The iOS app is a sibling SwiftUI surface and keeps Apple's native conventions. This record's
-  design scope is the web app.
+- The iOS app is a sibling SwiftUI surface. It keeps Apple's native conventions and carries the
+  same Terminal Yellow world. DESIGN.md covers both, with an iPhone section.
 
 **Measured on an iPhone 16 (2026-11-21)**
 
