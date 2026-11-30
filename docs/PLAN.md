@@ -1,7 +1,7 @@
 # SayAhead build plan
 
-The working plan for the #BuildHybridAI 2026 entry. Deadline: **Mon 2026-11-30, 2:00 PM PT**
-(Tue Dec 1, 03:30 IST). This repo stays private until the morning of Nov 30, then goes public
+This is the working plan for the #BuildHybridAI 2026 entry. The deadline is **Mon 2026-11-30,
+2:00 PM PT** (Tue Dec 1, 03:30 IST). The repo was private while the app was built and went public
 for judging.
 
 ## The product in one paragraph
@@ -15,12 +15,12 @@ person taps a few tiles, for example *Not yet · 3D scan · Noise*. The on-devic
 shows it in large text. A refusal the person tapped is never lost in the rewrite. *Wait*, *Stop*
 and *Speak as typed* work with no model at all.
 
-**Who it is for:** literate adults who use AAC or text-to-speech some or all of the time. That
-includes autistic adults who are sometimes non-speaking, and people with ALS/MND, cerebral palsy
-or post-stroke dysarthria. It is not designed for symbol-only AAC users or for aphasia.
+SayAhead is for literate adults who use AAC or text-to-speech some or all of the time. That
+includes autistic adults who are sometimes non-speaking, and people with ALS/MND, cerebral palsy or
+post-stroke dysarthria. It is not designed for symbol-only AAC users or for aphasia.
 
-**What we never do:** generate medical information, answer medical questions, or speak for the
-person without their confirmation. The model only phrases what the person chose to say.
+We never generate medical information, answer medical questions, or speak for the person without
+their confirmation. The model only phrases what the person chose to say.
 
 ## Why hybrid, feature by feature
 
@@ -35,23 +35,23 @@ These are the three modes Firebase's guidance asks us to show, each with a reaso
 check in the demo. The UI shows where every AI result came from (on-device or cloud) and how long
 it took.
 
-Measured on the iPhone 16 on 2026-11-21: warm cloud calls took 1.7–2.4 s and on-device calls
-1.0–2.4 s. Speed is **not** the selling point. Offline use, privacy and cost are.
+In measurements on the iPhone 16 on 2026-11-21, warm cloud calls took 1.7 to 2.4 s and on-device
+calls took 1.0 to 2.4 s. Speed is not the selling point; offline use, privacy and cost are.
 
 ## Platforms
 
-- **iOS (primary):** SwiftUI, iOS 26+, Firebase iOS SDK **12.19.3** (the `HybridModel` API was
-  removed in 13.0.0). On-device inference uses Apple Foundation Models, and speech uses the system
-  `AVSpeechSynthesizer`. Personal Voice is used when the person has set one up. The app is built
+- iOS is the primary platform: SwiftUI, iOS 26+ and Firebase iOS SDK 12.19.3 (the `HybridModel`
+  API was removed in 13.0.0). On-device inference uses Apple Foundation Models, and speech uses the
+  system `AVSpeechSynthesizer`, with Personal Voice when the person has set one up. The app is built
   in GitHub Actions on the `xcode-27` runner (no Mac) and sideloaded with Sideloadly.
-- **Web (Chrome desktop):** TypeScript, React and Vite, using the Firebase JS SDK 13.x. On-device
-  inference uses Gemini Nano through the Chrome Prompt API, and speech uses `speechSynthesis`.
-  Hosted on Firebase Hosting. The flow is to prepare the board on a laptop and use it on the phone,
-  and the composer also works on the laptop.
-- **Sync (web to phone):** the person shares a board with a 6-character code. The board goes into
-  Firestore and expires after 48 hours. There is no sign-in: App Check and the rules (create once,
-  read by exact code, no listing, no updates) protect it. It holds only the handout vocabulary,
-  never the visit log.
+- The web app targets Chrome on desktop and is built with TypeScript, React and Vite, using the
+  Firebase JS SDK 13.x. On-device inference uses Gemini Nano through the Chrome Prompt API, and
+  speech uses `speechSynthesis`. It is hosted on Firebase Hosting. The flow is to prepare the board
+  on a laptop and use it on the phone, and the composer also works on the laptop.
+- To sync from web to phone, the person shares a board with a 6-character code. The board goes
+  into Firestore and expires after 48 hours. There is no sign-in: App Check and the rules (create
+  once, read by exact code, no listing, no updates) protect it. It holds only the handout
+  vocabulary, never the visit log.
 
 ## Repository layout
 
@@ -68,55 +68,48 @@ web/           Vite + React + TypeScript app
 docs/          plan, architecture, measurement log
 ```
 
-The meaning guard and the template fallback are implemented twice (Swift and TypeScript). Both are
-tested against the same vectors in `shared/eval/guard-cases.json`.
+The meaning guard and the template fallback are implemented twice, in Swift and TypeScript, and
+both versions are tested against the same vectors in `shared/eval/guard-cases.json`.
 
 ## Milestones
 
 | When | Milestone | Done means |
 |---|---|---|
 | **Fri Nov 21** | M0 Groundwork | Private repo and CI green. Firebase iOS and web apps registered. Shared contract written. First iOS build carries the **guardrail probe** (clinic phrases through the on-device model). |
-| Sat Nov 22 – Sun Nov 23 | M1 iOS room flow | Core tiles, bundled sample board, composer, meaning guard, TTS, Show mode, source badge. Verified on the iPhone in airplane mode. |
-| Sun Nov 23 – Mon Nov 24 | M2 iOS prepare flow | PDF import, cloud board generation, review and edit, page links, persistence. |
-| Mon Nov 24 – Wed Nov 26 | M3 Web | Same prepare and room flows in Chrome with Gemini Nano. Share code over Firestore. Hosted. |
-| Wed Nov 26 – Thu Nov 27 | M4 Depth | On-device-only visit recap, visit log, benchmark mode (taps and time for 12 messages), polish. **Re-sideload by Nov 27** (free-ID signing expires). |
-| Fri Nov 28 – Sun Nov 29 | M5 Ship | README, architecture diagram, demo script, recording, Devpost text. |
+| Sat Nov 22 to Sun Nov 23 | M1 iOS room flow | Core tiles, bundled sample board, composer, meaning guard, TTS, Show mode, source badge. Verified on the iPhone in airplane mode. |
+| Sun Nov 23 to Mon Nov 24 | M2 iOS prepare flow | PDF import, cloud board generation, review and edit, page links, persistence. |
+| Mon Nov 24 to Wed Nov 26 | M3 Web | Same prepare and room flows in Chrome with Gemini Nano. Share code over Firestore. Hosted. |
+| Wed Nov 26 to Thu Nov 27 | M4 Depth | On-device-only visit recap, visit log, benchmark mode (taps and time for 12 messages), polish. **Re-sideload by Nov 27** (free-ID signing expires). |
+| Fri Nov 28 to Sun Nov 29 | M5 Ship | README, architecture diagram, demo script, recording, Devpost text. |
 | **Mon Nov 30 AM** | Submit | Repo public, video on YouTube early (processing takes hours), submit well before 2 PM PT. |
 
 ### Status on 2026-11-26
 
-- **M0 to M2 done.** The iOS room and prepare flows are built. The IPA from CI run 45789544432 is
-  waiting to be sideloaded.
-- **M3 web done, except hosting.**
-  - Built: room, prepare, review, share code, log, recap, diagnostics and the PWA.
-  - Checked: axe reports 0 violations.
-  - Hosting waits for an OK, because the URL is public.
-- **M4 done.**
-  - Both platforms: visit log and on-device-only recap.
-  - Web: the 12-message benchmark at `/benchmark` (`shared/eval/benchmark.json`), and taps and time
-    in every log entry.
-- **Open:**
-  - Gemini Nano timings in desktop Chrome.
-  - Re-sideload before Nov 27.
-  - App Check enforcement.
-  - Hosting deploy.
-  - M5 (video, Devpost).
-- **Risk found:** the free tier rate-limits the cloud model (HTTP 429 after about 50 calls in two
+- M0 to M2 are done. The iOS room and prepare flows are built, and the IPA from CI run 45789544432
+  is waiting to be sideloaded.
+- M3 Web is done except for hosting. The room, prepare, review, share code, log, recap, diagnostics
+  and the PWA are built, and axe reports 0 violations. Hosting was deployed later, on Nov 29.
+- M4 is done. Both platforms have the visit log and the on-device-only recap. The web app also has
+  the 12-message benchmark at `/benchmark` (`shared/eval/benchmark.json`), and every log entry
+  records taps and time.
+- Still open: Gemini Nano timings in desktop Chrome, the re-sideload before Nov 27, App Check
+  enforcement, the Hosting deploy, and M5 (video, Devpost).
+- A risk turned up: the free tier rate-limits the cloud model (HTTP 429 after about 50 calls in two
   minutes). See the risk table.
 
 ## Demo shape (3 minutes, only the first 3 are judged)
 
-1. **0:00–0:30.** The person is at the dentist with the phone in airplane mode. The dentist says
+1. 0:00 to 0:30: the person is at the dentist with the phone in airplane mode. The dentist says
    "We can do the 3D scan now." The person taps *Not yet · 3D scan · Noise*, gets an on-device
    draft in about 1 s, and speaks it. The badge reads *on-device*.
-2. **0:30–1:15.** Rewind to the night before. The person imports the clinic PDF in Chrome, the
-   cloud builds the board with page links, they review it and share it to the phone with a code.
-3. **1:15–2:15.** Depth: Stop and Wait with no model, refusal preservation, Show mode, and the
+2. 0:30 to 1:15: rewind to the night before. The person imports the clinic PDF in Chrome and the
+   cloud builds the board with page links. They review it and share it to the phone with a code.
+3. 1:15 to 2:15 shows depth: Stop and Wait with no model, refusal preservation, Show mode, and the
    on-device recap. A cloud fallback runs on a device without an on-device model.
-4. **2:15–3:00.** Measured result (taps and seconds compared with type-to-speak), the hybrid
-   table, and who it is for.
+4. 2:15 to 3:00 covers the measured result (taps and seconds compared with type-to-speak), the
+   hybrid table, and who it is for.
 
-## Rules checklist (from the 2026-11-20 snapshot in the buildhybridai repo)
+## Rules checklist (from a 2026-11-20 snapshot of the Devpost rules)
 
 - All AI inference goes through Firebase AI Logic. No other model APIs. System text-to-speech
   isn't a model API.
@@ -139,4 +132,4 @@ tested against the same vectors in `shared/eval/guard-cases.json`.
 | Free-ID signing expires about Nov 27 | Known | Re-sideload on Nov 27, before recording |
 | Gemini Nano not ready in a judge's Chrome | Expected | Hybrid falls back to the cloud, and the web app explains how to enable on-device |
 | Scope creep | Ongoing | Every milestone ends in something demoable. M4 is cut first if time runs short |
-| Cloud quota during judging (billing is off, so the free tier applies) | **Seen on 2026-11-26:** 429 after about 50 calls in 2 minutes | The person sees "the cloud model is busy right now" and the tiles-only sentence. Turn on billing (Blaze) for the judging window if the user agrees |
+| Cloud quota during judging (billing is off, so the free tier applies) | **Seen on 2026-11-26:** 429 after about 50 calls in 2 minutes | The person sees "the cloud model is busy right now" and the tiles-only sentence. Billing (Blaze) could be turned on for the judging window |

@@ -1,5 +1,6 @@
 // Send a board to another device with a 6-character code. The board (handout vocabulary only,
-// never the visit log) is stored in Firestore for 48 hours; a TTL policy deletes it afterwards.
+// never the visit log) is stored in Firestore and can be read for 48 hours. After that the rules
+// refuse every read. A TTL deletion policy would need a billing account, so it isn't set up.
 // Rules: create once, read by exact code, no listing, no updates (firestore.rules).
 import type { VisitBoard } from '../core/models';
 import { normalizeBoard } from '../ai/board';
@@ -80,7 +81,7 @@ export async function fetchSharedBoard(code: string): Promise<VisitBoard> {
   try {
     snapshot = await lite.getDoc(lite.doc(db, 'shares', code));
   } catch (error) {
-    // Expired shares are unreadable by rule before the TTL deletes them.
+    // The rules refuse reads of expired shares, so an old code looks the same as an unknown one.
     if ((error as { code?: string }).code === 'permission-denied') {
       throw new ShareError('not-found', 'That code has expired or doesn’t exist.');
     }
